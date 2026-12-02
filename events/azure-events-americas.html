@@ -294,6 +294,8 @@
   .duo-reg:focus-visible { outline: 3px solid #27307a; outline-offset: 3px; }
   .duo-note { margin: 0; font-size: 13.5px; color: #586275; }
   .duo-note-one { display: none; }
+  .duo-band.duo-done .duo-actions { display: none; }
+  .duo-band.duo-done .duo-head { margin-bottom: 30px; }
 
   .duo-stage { position: relative; isolation: isolate; display: flex; max-width: 1140px; margin: 0 auto; border-radius: 28px; overflow: hidden; color: #fff;
     background:
@@ -395,7 +397,7 @@
     .duo-stage .btn.duo-cta, .duo-reg { width: 100%; justify-content: center; }
   }
 
-  /* Lesser spotlight bands (FabCon recap, Azure SRE Agent series): shared eyebrow, header, and "lite" card styles */
+  /* Lesser spotlight bands (Azure SRE Agent series): shared eyebrow, header, and "lite" card styles */
   .spotlight-lite { padding: 32px 0 26px; background: linear-gradient(135deg, #eef4fb 0%, #eaf2f8 55%, #eef6f4 100%); border-bottom: 1px solid #dbe6ef; }
   .spotlight-lite .section-header { margin-bottom: 22px; }
   .spotlight-lite-eyebrow { display: inline-block; text-transform: uppercase; letter-spacing: 2px; font-size: 11.5px; font-weight: 700; color: #0a558c; background: #d7e9f7; padding: 5px 13px; border-radius: 20px; margin-bottom: 13px; }
@@ -408,95 +410,6 @@
   .event-card--lite .btn:hover { background: #0a4a78; }
   .event-card--lite .lite-series { font-size: 13px; color: #605e5c; margin-bottom: 14px; }
   .event-card--lite .lite-series strong { color: #0a558c; font-weight: 600; }
-
-  /* Fabric-themed lite card (green accents) — the FabCon band's Fabric webinar tickets */
-  .tag-fabric { background: #cfe9e5; color: #0b6a5f; }
-  .event-card--fabric { border-top-color: #0b6a5f; }
-  .event-card--fabric .btn { background: #0b6a5f; }
-  .event-card--fabric .btn:hover { background: #094e46; }
-  .event-card--fabric .btn.btn--rec { background: #0b6a5f; }
-
-  /* Featured FabCon + SQLCon recap band — dark "arena" look (navy → teal) with Fabric-green and SQL-blue glows, a ticket-style
-     card with a local-time date badge and live countdown. The band hides itself once its session is over and past events are hidden. */
-  .spotlight-lite.fabcon-band { position: relative; overflow: hidden; padding: 64px 0 60px; background: linear-gradient(135deg, #061a2b 0%, #0a2c40 45%, #0b4a45 100%); border-bottom: 0; }
-  .fabcon-bg { position: absolute; inset: 0; pointer-events: none; }
-  .fabcon-glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; }
-  .fabcon-glow--green { width: 460px; height: 460px; background: #1ec08f; top: -180px; left: -120px; }
-  .fabcon-glow--blue { width: 420px; height: 420px; background: #2b88d8; bottom: -200px; right: 4%; opacity: 0.45; }
-  .fabcon-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1.6px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 78% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse 60% 70% at 78% 45%, #000 0%, transparent 70%); }
-  .fabcon-watermark { position: absolute; left: -6px; bottom: -34px; font-size: 156px; font-weight: 800; letter-spacing: 8px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.08); white-space: nowrap; user-select: none; }
-  .fabcon-band .container { position: relative; z-index: 1; }
-  .fabcon-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; max-width: 1080px; margin: 0 auto; }
-  .fabcon-copy { color: #d6ebe6; }
-  .fabcon-band .spotlight-lite-eyebrow { color: #7ff0c9; background: rgba(127,240,201,0.12); border: 1px solid rgba(127,240,201,0.35); margin-bottom: 18px; }
-  .fabcon-title { font-size: 44px; line-height: 1.1; font-weight: 800; color: #fff; letter-spacing: -0.5px; margin-bottom: 16px; }
-  .fabcon-kicker { display: block; font-size: 15px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; background: linear-gradient(90deg, #5ee6b0 0%, #4cc9f0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .fabcon-intro { font-size: 16.5px; color: #c3dcd6; max-width: 560px; margin-bottom: 26px; }
-  .fabcon-points { list-style: none; display: grid; gap: 14px; }
-  .fabcon-points li { display: flex; align-items: center; gap: 14px; font-size: 15px; color: #e6f4f0; }
-  .fabcon-points li strong { color: #fff; }
-  .fabcon-points .pt-icon { flex: 0 0 38px; height: 38px; display: grid; place-items: center; font-size: 18px; border-radius: 11px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); }
-  .fabcon-band .events { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
-  .event-card--fabcon { position: relative; border: 0; border-radius: 18px; padding: 30px 28px 26px; background: linear-gradient(90deg, #0b6a5f 0%, #1ec08f 50%, #2b88d8 100%) top left / 100% 6px no-repeat, #fff; box-shadow: 0 26px 60px rgba(0,0,0,0.38); }
-  .event-card--fabcon:hover { box-shadow: 0 32px 70px rgba(0,0,0,0.45); }
-  .fabcon-head { padding-right: 92px; }
-  .event-card--fabcon .lite-series strong { color: #0b6a5f; }
-  .event-card--fabcon h3 { font-size: 23px; font-weight: 700; color: #0b3d38; }
-  .fabcon-date { position: absolute; top: -24px; right: 24px; width: 76px; text-align: center; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
-  .fabcon-date span { display: block; }
-  .fabcon-date .m { background: linear-gradient(135deg, #0b6a5f, #12846f); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 2px; padding: 5px 0 4px; }
-  .fabcon-date .d { font-size: 32px; font-weight: 800; color: #0b4a45; line-height: 1.1; padding-top: 4px; }
-  .fabcon-date .w { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #797775; padding-bottom: 7px; }
-  .fabcon-countdown { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-size: 13px; font-weight: 700; color: #0b6a5f; background: #e3f5f0; border: 1px solid #bfe6dc; border-radius: 20px; padding: 5px 13px; margin: 2px 0 16px; }
-  .fabcon-countdown .cd-dot { width: 8px; height: 8px; border-radius: 50%; background: #1ec08f; }
-  .fabcon-countdown.is-live { color: #a4262c; background: #fde7e9; border-color: #f4bcc1; }
-  .fabcon-countdown.is-live .cd-dot { background: #d13438; }
-  .fabcon-countdown.is-over { color: #605e5c; background: #f3f2f1; border-color: #e1dfdd; }
-  .fabcon-countdown.is-over .cd-dot { background: #a19f9d; }
-  .event-card--fabcon .btn { background: linear-gradient(135deg, #0b6a5f 0%, #12846f 100%); padding: 13px 26px; font-size: 15.5px; border-radius: 8px; box-shadow: 0 10px 22px rgba(11,106,95,0.35); transition: transform 0.15s ease, box-shadow 0.15s ease; }
-  .event-card--fabcon .btn:hover { background: linear-gradient(135deg, #094e46 0%, #0b6a5f 100%); transform: translateY(-1px); box-shadow: 0 14px 28px rgba(11,106,95,0.42); }
-  .event-card--fabcon.event-card--past .btn { background: #a19f9d; box-shadow: none; }
-  .event-card--fabcon.event-card--past .btn.btn--rec { background: #0b6a5f; }
-  @media (prefers-reduced-motion: no-preference) {
-    .fabcon-glow--green { animation: fabconFloat 14s ease-in-out infinite alternate; }
-    .fabcon-glow--blue { animation: fabconFloat 18s ease-in-out infinite alternate-reverse; }
-    .fabcon-countdown:not(.is-over) .cd-dot { animation: fabconPulse 1.8s ease-out infinite; }
-  }
-  @keyframes fabconFloat { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, 40px) scale(1.12); } }
-  @keyframes fabconPulse { 0% { box-shadow: 0 0 0 0 rgba(30,192,143,0.55); } 80%, 100% { box-shadow: 0 0 0 9px rgba(30,192,143,0); } }
-  @media (max-width: 980px) { .fabcon-layout { grid-template-columns: minmax(0, 620px); justify-content: center; gap: 44px; } .fabcon-title { font-size: 36px; } .fabcon-watermark { font-size: 110px; } }
-  @media (max-width: 640px) { .spotlight-lite.fabcon-band { padding: 48px 0 44px; } .fabcon-title { font-size: 30px; } .fabcon-kicker { font-size: 13px; letter-spacing: 2px; } .event-card--fabcon { padding: 28px 22px 24px; } .fabcon-watermark { font-size: 80px; bottom: -18px; } }
-  body.hide-past .fabcon-band:not(:has(.event-card:not(.event-card--past))) { display: none; }
-  /* Second Fabric webinar, right after the recap: a wide ticket under the recap in the same ticket style */
-  .fabcon-next { max-width: 1080px; margin: 46px auto 0; }
-  .fabcon-next-label { display: flex; align-items: center; gap: 16px; margin-bottom: 34px; font-size: 12.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #7ff0c9; text-align: center; }
-  .fabcon-next-label::before, .fabcon-next-label::after { content: ''; flex: 1 1 0; height: 1px; background: linear-gradient(90deg, rgba(127,240,201,0), rgba(127,240,201,0.5)); }
-  .fabcon-next-label::after { background: linear-gradient(90deg, rgba(127,240,201,0.5), rgba(127,240,201,0)); }
-  .fabcon-next .events { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
-  .event-card--fabcon-wide { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; grid-template-areas: "date body side"; column-gap: 30px; align-items: center; padding: 28px 32px; }
-  .event-card--fabcon-wide .fabcon-date { position: static; grid-area: date; align-self: start; box-shadow: 0 10px 24px rgba(11,74,69,0.22); }
-  .fabcon-wide-body { grid-area: body; min-width: 0; }
-  .event-card--fabcon-wide .fabcon-head { padding-right: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 12px; }
-  .event-card--fabcon-wide .fabcon-head .event-tag, .event-card--fabcon-wide .fabcon-head .lite-series { margin-bottom: 0; }
-  .event-card--fabcon-wide h3 { margin-bottom: 9px; }
-  .event-card--fabcon-wide p { margin-bottom: 0; }
-  .fabcon-wide-side { grid-area: side; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .event-card--fabcon-wide .fabcon-countdown { margin: 0; align-self: center; }
-  .event-card--fabcon-wide .card-actions { margin-top: 0; align-items: center; }
-  /* Keep the recap ticket on screen (grayed) while the second webinar is still upcoming; the band hides once both are over */
-  body.hide-past .fabcon-band .event-card--fabcon.event-card--past:not(.event-card--fabcon-wide):not(.card-hidden) { display: flex; }
-  /* Toolbar filters: hide the band when nothing in it matches, and drop the recap column when only the second webinar matches */
-  .fabcon-band:not(:has(.event-card:not(.card-hidden))) { display: none; }
-  .fabcon-band:has(.fabcon-layout .event-card.card-hidden) .fabcon-layout { grid-template-columns: minmax(0, 760px); justify-content: center; }
-  .fabcon-next:not(:has(.event-card:not(.card-hidden))) { display: none; }
-  @media (max-width: 860px) {
-    .event-card--fabcon-wide { grid-template-columns: minmax(0, 1fr); grid-template-areas: "body" "side"; row-gap: 20px; padding: 30px 24px 24px; }
-    .event-card--fabcon-wide .fabcon-date { position: absolute; top: -24px; right: 24px; }
-    .event-card--fabcon-wide .fabcon-head { display: block; padding-right: 92px; }
-    .event-card--fabcon-wide .fabcon-head .event-tag { margin-bottom: 13px; }
-    .event-card--fabcon-wide .fabcon-head .lite-series { margin-bottom: 14px; }
-    .fabcon-wide-side { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
-  }
 
   /* Featured GitHub AI in Practice series (Insight + GitHub): a GitHub-dark band in both color schemes. Left: the series intro and a
      git-graph schedule that doubles as navigation. Right: a stacked-deck carousel of all six sessions (front card active, the next two
@@ -610,6 +523,68 @@
   .spotlight-lite--sre .event-card--lite.event-card--past[data-recording] { opacity: 1; filter: none; }
   .spotlight-lite--sre .event-card--lite.event-card--past .btn.btn--rec { background: #0a558c; }
   .spotlight-lite--sre .event-card--lite.event-card--past .btn.btn--rec:hover { background: #0a4a78; }
+
+  /* Featured "Lift and Shift Happens: SQL Server Migration War Stories" (Microsoft SQL series, episode 1): the top band of the page, a
+     deep-indigo stage with amber and magenta glows, a poster-date ticket with a live countdown, and the six topics as chips. It hides
+     itself once the session is over and past events are hidden, or when the toolbar filters leave nothing in it. */
+  .lsh-band { position: relative; overflow: hidden; isolation: isolate; scroll-margin-top: 124px; padding: 68px 0 64px; color: #fff; background: linear-gradient(135deg, #0d0a26 0%, #1a1250 48%, #2c1566 100%); }
+  .lsh-band::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(640px 420px at 6% 8%, rgba(255,185,0,0.24), transparent 62%), radial-gradient(660px 480px at 96% 98%, rgba(236,72,153,0.34), transparent 62%), radial-gradient(420px 320px at 62% 40%, rgba(80,120,255,0.18), transparent 70%); }
+  .lsh-band::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1.5px); background-size: 24px 24px; -webkit-mask-image: linear-gradient(115deg, transparent 38%, #000 100%); mask-image: linear-gradient(115deg, transparent 38%, #000 100%); }
+  .lsh-band .container { position: relative; z-index: 1; }
+  .lsh-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: center; }
+  .lsh-eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 5px 15px 5px 5px; margin-bottom: 18px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #ffe29a; background: rgba(255,185,0,0.1); border: 1px solid rgba(255,185,0,0.42); }
+  .lsh-new { padding: 4px 11px; border-radius: 999px; font-size: 11px; letter-spacing: 1.4px; color: #1b1400; background: linear-gradient(90deg, #ffb900, #ffd966); }
+  .lsh-title { font-size: 48px; line-height: 1.06; font-weight: 800; letter-spacing: -0.7px; color: #fff; margin: 0 0 18px; text-wrap: balance; }
+  .lsh-title span { display: block; }
+  .lsh-title .lsh-t1 { background: linear-gradient(90deg, #ffb900 0%, #ffd966 55%, #ff9fc8 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding-bottom: 0.12em; }
+  .lsh-title .lsh-t2 { font-size: 0.66em; font-weight: 700; letter-spacing: -0.3px; line-height: 1.15; color: #fff; }
+  .lsh-intro { font-size: 17px; line-height: 1.62; color: #dcd6f7; max-width: 600px; margin: 0 0 14px; }
+  .lsh-intro strong { color: #fff; }
+  .lsh-topics { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 22px 0 22px; padding: 0; max-width: 620px; }
+  .lsh-topics li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.35; color: #f1eeff; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); }
+  .lsh-topics .lsh-ic { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; font-size: 15px; background: rgba(255,185,0,0.16); }
+  .lsh-warn { margin: 0; max-width: 600px; padding: 4px 0 4px 16px; border-left: 3px solid #ffb900; font-size: 15px; line-height: 1.55; color: #ffe9b0; }
+  .lsh-band .events { display: block; margin: 0; }
+  .event-card.event-card--lsh { position: relative; padding: 36px 28px 26px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: #fff; background: linear-gradient(90deg, #ffb900, #ff6b9d) top left / 100% 6px no-repeat, rgba(255,255,255,0.08); box-shadow: 0 30px 70px rgba(5,2,30,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .event-card.event-card--lsh:hover { transform: none; box-shadow: 0 30px 70px rgba(5,2,30,0.55); }
+  .event-card--lsh .lsh-date { position: absolute; top: -24px; right: 24px; width: 78px; text-align: center; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.4); }
+  .event-card--lsh .lsh-date span { display: block; }
+  .event-card--lsh .lsh-date .m { background: linear-gradient(135deg, #ffb900, #ff9f1a); color: #1b1400; font-size: 12px; font-weight: 800; letter-spacing: 2px; padding: 5px 0 4px; }
+  .event-card--lsh .lsh-date .d { font-size: 34px; font-weight: 800; color: #1a1250; line-height: 1.1; padding-top: 4px; }
+  .event-card--lsh .lsh-date .w { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #6b6890; padding-bottom: 7px; }
+  .event-card--lsh .lsh-tag { background: rgba(255,185,0,0.16); color: #ffe29a; border: 1px solid rgba(255,185,0,0.4); }
+  .event-card--lsh .lite-series { font-size: 13px; color: #cfc9f0; margin-bottom: 14px; padding-right: 92px; }
+  .event-card--lsh .lite-series strong { color: #fff; font-weight: 700; }
+  .lsh-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .lsh-countdown { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 0 0 16px; padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #ffe29a; background: rgba(255,185,0,0.14); border: 1px solid rgba(255,185,0,0.4); }
+  .lsh-countdown .cd-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffb900; }
+  .lsh-countdown.is-live { color: #ffb4b8; background: rgba(209,52,56,0.22); border-color: rgba(244,188,193,0.4); }
+  .lsh-countdown.is-live .cd-dot { background: #ff5a5f; }
+  .lsh-countdown.is-over { color: #bdbad6; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); }
+  .lsh-countdown.is-over .cd-dot { background: #8f8cae; }
+  .event-card--lsh .event-meta { color: #f1eeff; font-size: 15px; font-weight: 600; }
+  .event-card--lsh .event-meta-sub { color: #cfc9f0; font-size: 13.5px; font-weight: 500; margin-bottom: 18px; }
+  .lsh-presenter { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.12); }
+  .lsh-avatar { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; font-size: 16px; font-weight: 800; color: #1b1400; background: linear-gradient(135deg, #ffb900, #ff6b9d); }
+  .lsh-who b { display: block; font-size: 15.5px; color: #fff; }
+  .lsh-who span { display: block; font-size: 12.5px; line-height: 1.4; color: #cfc9f0; }
+  .lsh-who .lsh-with { margin-top: 3px; color: #ffe29a; }
+  .event-card--lsh .card-actions { align-items: stretch; }
+  .event-card--lsh .btn.lsh-cta { padding: 14px 26px; border-radius: 12px; font-size: 16.5px; font-weight: 800; color: #1b1400; background: linear-gradient(100deg, #ffb900 0%, #ffd24d 100%); box-shadow: 0 14px 30px rgba(255,185,0,0.32); transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease; }
+  .event-card--lsh .btn.lsh-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(255,185,0,0.42); filter: brightness(1.06); background: linear-gradient(100deg, #ffb900 0%, #ffd24d 100%); }
+  .event-card--lsh .btn.lsh-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .event-card.event-card--lsh.event-card--past { opacity: 1; filter: none; }
+  .event-card--lsh.event-card--past .btn.lsh-cta { background: #6b6890; color: #fff; box-shadow: none; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lsh-new { animation: lshGlow 2.4s ease-in-out infinite; }
+    .lsh-countdown:not(.is-over) .cd-dot { animation: lshPulse 1.8s ease-out infinite; }
+  }
+  @keyframes lshGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,185,0,0.55); } 50% { box-shadow: 0 0 0 7px rgba(255,185,0,0); } }
+  @keyframes lshPulse { 0% { box-shadow: 0 0 0 0 rgba(255,185,0,0.6); } 80%, 100% { box-shadow: 0 0 0 9px rgba(255,185,0,0); } }
+  .lsh-band:not(:has(.event-card:not(.card-hidden))) { display: none; }
+  body.hide-past .lsh-band:not(:has(.event-card:not(.event-card--past))) { display: none; }
+  @media (max-width: 980px) { .lsh-layout { grid-template-columns: minmax(0, 620px); justify-content: center; gap: 44px; } .lsh-title { font-size: 40px; } }
+  @media (max-width: 640px) { .lsh-band { padding: 48px 0 44px; } .lsh-title { font-size: 33px; } .lsh-topics { grid-template-columns: minmax(0, 1fr); } .event-card.event-card--lsh { padding: 34px 20px 22px; } }
 
   /* SQL 2016 Ends. Azure Begins. band (Presidio + Microsoft): one card, every location and date as its own row. A dark Azure band in both color schemes. */
   .sqlx-band { position: relative; overflow: hidden; padding: 64px 0 60px; color: #fff; background: linear-gradient(135deg, #04213d 0%, #093f73 50%, #0b5fa8 100%); }
@@ -736,7 +711,7 @@
     .tag-conference { background: rgba(209,52,56,0.2); color: #ff9da1; }
 .tag-immersion { background: rgba(0,150,136,0.22); color: #7fdcd2; }
     .tag-ttt { background: rgba(255,200,0,0.14); color: #f2cf6b; }
-    .tag-diad, .tag-fabric { background: rgba(30,165,143,0.2); color: #7fe0cb; }
+    .tag-diad { background: rgba(30,165,143,0.2); color: #7fe0cb; }
     .tag-faiad { background: rgba(80,120,230,0.2); color: #a9c1ff; }
     .tag-agiad { background: rgba(170,70,155,0.22); color: #f0a6e3; }
     .tag-cdiad { background: rgba(214,100,40,0.2); color: #ffb48a; }
@@ -823,7 +798,7 @@
     .duo-reg:focus-visible { outline-color: #fff; }
     .duo-stage { box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
 
-    /* Featured webinar bands (SRE; the FabCon and GitHub bands are dark in both schemes) */
+    /* Featured webinar bands (SRE; the GitHub band is dark in both schemes) */
     .spotlight-lite { background: linear-gradient(135deg, #111e2b 0%, #12202a 55%, #11211d 100%); border-bottom-color: #22303c; }
     .spotlight-lite-eyebrow { color: #8cc8f5; background: rgba(20,110,180,0.26); }
     .spotlight-lite .section-header h2 { color: #9fd0f7; }
@@ -832,25 +807,12 @@
     .event-card--lite .lite-series strong { color: #8cc8f5; }
     .event-card--lite .btn:hover { background: #0c66a8; }
     .spotlight-lite--sre .event-card--lite.event-card--past .btn.btn--rec:hover { background: #0c66a8; }
-    .event-card--fabric { border-top-color: #1ea58f; }
 
     /* SQL 2016 band: the band itself is dark in both schemes, only the white booking card needs a dark surface */
     .event-card--sqlx { background: linear-gradient(90deg, #0078d4, #50e6ff) top left / 100% 6px no-repeat, #1e2127; box-shadow: 0 30px 70px rgba(0,0,0,0.6); }
     .event-card--sqlx .session-loc { color: #f3f3f3; }
     .event-card--sqlx .session-addr { color: #a9adb4; }
     .event-card--sqlx .session-hours::before { color: #5a5f68; }
-
-    /* FabCon band (already dark) — only its white ticket card needs a dark surface */
-    .event-card--fabcon { background: linear-gradient(90deg, #0b6a5f 0%, #1ec08f 50%, #2b88d8 100%) top left / 100% 6px no-repeat, #1e2127; box-shadow: 0 26px 60px rgba(0,0,0,0.6); }
-    .event-card--fabcon h3 { color: #c6f1e6; }
-    .event-card--fabcon .lite-series strong { color: #7fe0cb; }
-    .fabcon-date { background: #262a31; box-shadow: 0 12px 28px rgba(0,0,0,0.5); }
-    .fabcon-date .d { color: #a8ecdb; }
-    .fabcon-date .w { color: #a9adb4; }
-    .fabcon-countdown { color: #7ff0c9; background: rgba(30,192,143,0.14); border-color: rgba(127,240,201,0.3); }
-    .fabcon-countdown.is-live { color: #ff9da1; background: rgba(209,52,56,0.18); border-color: rgba(244,188,193,0.3); }
-    .fabcon-countdown.is-over { color: #a9adb4; background: #23272e; border-color: #31363e; }
-    .event-card--fabcon.event-card--past .btn { background: #4a4d52; }
 
     /* Discovery Sessions */
     .section--discovery { background: linear-gradient(180deg, #14161a 0%, #17151f 100%); }
@@ -1090,6 +1052,111 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </div>
 
+<section class="lsh-band" id="lift-and-shift-happens" aria-labelledby="lsh-title">
+  <div class="container">
+    <div class="lsh-layout">
+      <div class="lsh-copy">
+        <span class="lsh-eyebrow"><span class="lsh-new">New</span>SQL series · Episode 1 · Live webinar</span>
+        <h2 class="lsh-title" id="lsh-title"><span class="lsh-t1">Lift and Shift Happens:</span> <span class="lsh-t2">SQL Server Migration War Stories</span></h2>
+        <p class="lsh-intro">Every SQL Server migration plan looks great on a slide. Then someone finds the linked server nobody documented, a CLR assembly from 2009, and an Agent job that only runs on the last Tuesday of the quarter.</p>
+        <p class="lsh-intro">Cameron Battagler sits down with <strong>David Pless</strong>, Principal Product Manager for SQL and Migration at Microsoft, to trade technical war stories from real migrations.</p>
+        <ul class="lsh-topics" aria-label="What we will cover">
+          <li><span class="lsh-ic" aria-hidden="true">🧭</span><span>Azure VMs, Managed Instance, SQL Database or Hyperscale: how to choose</span></li>
+          <li><span class="lsh-ic" aria-hidden="true">🧩</span><span>The compatibility gaps that cause the most trouble, and the workarounds</span></li>
+          <li><span class="lsh-ic" aria-hidden="true">🛠️</span><span>Unexpected tools for assessing SQL boxes</span></li>
+          <li><span class="lsh-ic" aria-hidden="true">📏</span><span>Right-sizing so you don’t overpay or underperform</span></li>
+          <li><span class="lsh-ic" aria-hidden="true">🔄</span><span>Online vs. offline cutover</span></li>
+          <li><span class="lsh-ic" aria-hidden="true">🚀</span><span>What modernization looks like once you land</span></li>
+        </ul>
+        <p class="lsh-warn"><strong>Fair warning:</strong> this is not a marketing slide session. It’s for DBAs, architects and engineers who want to get into the weeds. Bring your hardest questions and your weirdest SQL Server.</p>
+      </div>
+      <div class="events">
+        <div class="event-card event-card--lsh" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-09T20:00:00Z" data-end="2026-12-09T21:00:00Z" data-search="lift and shift happens sql server migration war stories sql series episode 1 david pless cameron battagler principal product manager sql migration azure vms managed instance sql database hyperscale compatibility gaps assessment right-sizing online offline cutover modernization dba architects engineers briefing virtual webinar microsoft teams december 9">
+          <div class="lsh-date" aria-hidden="true"><span class="m">DEC</span><span class="d">9</span><span class="w">WED</span></div>
+          <span class="event-tag lsh-tag">Live Webinar</span>
+          <div class="lite-series">SQL series · <strong>Episode 1</strong></div>
+          <h3 class="lsh-sr">Lift and Shift Happens: SQL Server Migration War Stories</h3>
+          <div class="lsh-countdown"><span class="cd-dot" aria-hidden="true"></span><span class="cd-text">Registration open</span></div>
+          <div class="event-meta"><span class="icon">📅</span> <span class="event-time" data-start="2026-12-09T20:00:00Z" data-end="2026-12-09T21:00:00Z"></span></div>
+          <div class="event-meta event-meta-sub"><span class="icon">💻</span> Online · 60 min · Free, open to everyone</div>
+          <div class="lsh-presenter">
+            <span class="lsh-avatar" aria-hidden="true">DP</span>
+            <div class="lsh-who"><b>David Pless</b><span>Principal Product Manager, SQL and Migration · Microsoft</span><span class="lsh-with">In conversation with Cameron Battagler</span></div>
+          </div>
+          <div class="card-actions"><a class="btn lsh-cta" href="https://msit.events.teams.microsoft.com/event/msit.c4218463-23bb-4b4a-80b2-d4c7d49528ae@72f988bf-86f1-41af-91ab-2d7cd011db47?source=copyLinkOneEventsShareDialog" target="_blank" rel="noopener" aria-label="Register for Lift and Shift Happens: SQL Server Migration War Stories">Register now <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+/* Lift and Shift Happens: the ticket's date badge and countdown follow the visitor's own time zone (refreshes every minute) */
+(function () {
+  var card = document.querySelector('.event-card--lsh');
+  if (!card) return;
+  var start = new Date(card.dataset.start), end = new Date(card.dataset.end || card.dataset.start);
+  if (isNaN(start.getTime())) return;
+  var badge = card.querySelector('.lsh-date');
+  if (badge) {
+    badge.querySelector('.m').textContent = start.toLocaleDateString(undefined, { month: 'short' }).replace('.', '').toUpperCase();
+    badge.querySelector('.d').textContent = String(start.getDate());
+    badge.querySelector('.w').textContent = start.toLocaleDateString(undefined, { weekday: 'short' }).replace('.', '').toUpperCase();
+  }
+  var pill = card.querySelector('.lsh-countdown'), txt = pill && pill.querySelector('.cd-text'), btn = card.querySelector('.lsh-cta');
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function tick() {
+    var now = new Date();
+    if (now >= end) {
+      card.classList.add('event-card--past');
+      if (txt) txt.textContent = 'This session has ended';
+      pill.classList.add('is-over'); pill.classList.remove('is-live');
+      if (btn) btn.textContent = 'Session ended';
+      return;
+    }
+    if (now >= start) { if (txt) txt.textContent = 'Live now'; pill.classList.add('is-live'); return; }
+    var mins = Math.ceil((start - now) / 60000), d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+    if (txt) txt.textContent = 'Starts in ' + (d > 0 ? plural(d, 'day', 'days') + ' ' + plural(h, 'hr', 'hrs') : h > 0 ? plural(h, 'hr', 'hrs') + ' ' + m + ' min' : m + ' min');
+  }
+  tick();
+  setInterval(tick, 60000);
+})();
+</script>
+
+<!-- SQL 2016 Ends. Azure Begins. (Presidio + Microsoft + AMD): ONE card, one row per location and date.
+     Dates, venues and links come from partner-events/*presidio-sql* ; naming, the 75-minute webinar length and the AMD co-host were
+     checked against Presidio's own registration pages (invite.presidio.com, BrightTALK) on 2026-11-05. Keep this band in sync with them. -->
+<section class="sqlx-band" id="sql-2016-azure-begins" aria-labelledby="sqlx-title">
+  <div class="container">
+    <div class="sqlx-layout">
+      <div class="sqlx-copy">
+        <span class="sqlx-eyebrow">⭐ Featured Partner Event</span>
+        <span class="sqlx-kicker">Presidio + Microsoft + AMD · live webinar and in-person roadshow</span>
+        <h2 class="sqlx-title" id="sqlx-title"><span class="sqlx-end">SQL 2016 Ends.</span> <span class="sqlx-grad">Azure Begins.</span></h2>
+        <p class="sqlx-intro">A focused session for IT and business leaders on what end of support means for your organization, your options for moving SQL workloads to Azure, and how to reduce risk now while keeping the door open to modernize on your timeline. Join the live webinar, or attend the roadshow stop nearest you.</p>
+        <ul class="sqlx-points">
+          <li><span class="sqlx-check" aria-hidden="true">✓</span><span>Understand what end of support means for your security, compliance, and audit posture</span></li>
+          <li><span class="sqlx-check" aria-hidden="true">✓</span><span>Choose your path: migrate first to Azure SQL, or modernize now, based on your priorities and readiness</span></li>
+          <li><span class="sqlx-check" aria-hidden="true">✓</span><span>In person, leave with a high-level Migration &amp; Modernization Roadmap and recommended next steps</span></li>
+        </ul>
+      </div>
+      <div class="events">
+        <div class="event-card event-card--multi event-card--sqlx" data-type="Briefing" data-modality="Virtual In-Person" data-month="11 12" data-partner="Presidio" data-search="sql 2016 ends. azure begins. live webinar + in-person roadshow presidio microsoft amd sql server end of support security compliance audit migrate first modernize now azure sql it and business leaders cio cto ciso cfo online houston, tx irving, tx dallas burlington, ma boston malvern, pa philadelphia microsoft innovation hub briefing virtual in-person partner event free">
+          <span class="event-tag tag-briefing">Partner Event</span>
+          <h3><span class="sqlx-sr">SQL 2016 Ends. Azure Begins. </span>Live webinar + in-person roadshow</h3>
+          <div class="event-meta event-meta-sub"><span class="icon">📍</span> Online + 4 cities <span class="dot">·</span> Presidio, Microsoft &amp; AMD</div>
+          <ul class="session-list" aria-label="Sessions by location">
+          <li data-month="11" data-modality="Virtual"><span class="session-when"><span class="session-time" data-start="2026-11-12T16:00:00Z" data-end="2026-11-12T17:15:00Z"></span><span class="session-loc">💻 Online · live webinar</span><span class="session-addr">Presented by Presidio, Microsoft, and AMD</span></span><a class="btn btn--sm" href="https://www.brighttalk.com/webcast/15881/677870?utm_source=brighttalk-sharing&amp;utm_medium=web&amp;utm_campaign=linkshare" target="_blank" rel="noopener">Register</a></li>
+          <li data-month="12" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2026-12-01T16:00:00Z" data-end="2026-12-01T20:00:00Z"></span><span class="session-loc">📍 Houston, TX</span><span class="session-addr">Microsoft Innovation Hub · 750 Town and Country Blvd</span></span><a class="btn btn--sm" href="https://invite.presidio.com/sql2016endsazurebeginshousto" target="_blank" rel="noopener">Register</a></li>
+          <li data-month="12" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2026-12-02T16:00:00Z" data-end="2026-12-02T20:00:00Z"></span><span class="session-loc">📍 Irving, TX (Dallas area)</span><span class="session-addr">Microsoft Innovation Hub · 7000 State Highway 161</span></span><a class="btn btn--sm" href="https://invite.presidio.com/sql2016endsazurebeginsdallas" target="_blank" rel="noopener">Register</a></li>
+          <li data-month="12" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2026-12-08T15:00:00Z" data-end="2026-12-08T19:00:00Z"></span><span class="session-loc">📍 Burlington, MA (Boston area)</span><span class="session-addr">Microsoft Innovation Hub · 5 Wayside Rd</span></span><a class="btn btn--sm" href="https://invite.presidio.com/sql2016endsazurebeginsboston" target="_blank" rel="noopener">Register</a></li>
+          <li data-month="12" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2026-12-10T15:00:00Z" data-end="2026-12-10T19:00:00Z"></span><span class="session-loc">📍 Malvern, PA (Philadelphia area)</span><span class="session-addr">Microsoft Innovation Hub · 45 Liberty Blvd</span></span><a class="btn btn--sm" href="https://invite.presidio.com/sql2016endsazurebeginsphilad" target="_blank" rel="noopener">Register</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="duo-band" id="fabric-foundry-agents" aria-labelledby="duo-title">
   <div class="container">
     <header class="duo-head">
@@ -1132,7 +1199,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="card-actions"><a class="btn duo-cta" href="https://www.proarch.com/events/microsoft-fabric-foundry-ai-agents-webinar?utm_campaign=53802148-ProArch%20AI-Services&amp;utm_source=Microsoft%20Sellers&amp;utm_medium=Microsoft%20Sellers" target="_blank" rel="noopener" aria-label="Save my seat: register for Part 1, Building the Data Foundation for Enterprise AI">Save my seat <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="duo-bridge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="duo-arrow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a7a69"/><stop offset="1" stop-color="#4a35c4"/></linearGradient></defs><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="url(#duo-arrow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="event-card duo-panel duo-panel--2" data-type="Training" data-modality="Virtual" data-month="11" data-partner="ProArch" data-start="2026-11-18T19:00:00Z" data-search="build enterprise ai agents with fabric and foundry two-part webinar series proarch microsoft part 2 webinar 02 microsoft foundry turning enterprise data into an intelligent ai agent azure ai foundry fabric iq foundry agents semantic models ontologies fabric data agents business context enterprise knowledge tools governance identity security observability human approval governed actions venkatesh rajupalepu pj bhakta srinivas kasu training virtual webinar november 18 partner">
+      <div class="event-card duo-panel duo-panel--2" data-type="Training" data-modality="Virtual" data-month="11" data-partner="ProArch" data-recording="https://www.proarch.com/events/microsoft-fabric-foundry-ai-agents-webinar-part-2" data-start="2026-11-18T19:00:00Z" data-search="build enterprise ai agents with fabric and foundry two-part webinar series proarch microsoft part 2 webinar 02 microsoft foundry turning enterprise data into an intelligent ai agent azure ai foundry fabric iq foundry agents semantic models ontologies fabric data agents business context enterprise knowledge tools governance identity security observability human approval governed actions venkatesh rajupalepu pj bhakta srinivas kasu training virtual webinar november 18 partner">
         <div class="duo-top">
           <span class="duo-part">Part 2 of 2</span>
           <span class="duo-prod">Microsoft Foundry</span>
@@ -1187,7 +1254,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var over = now >= x.end, live = !over && now >= x.start, rec = !!x.card.dataset.recording;
       if (over) x.card.classList.add('event-card--past');
       if (x.txt) {
-        if (over) x.txt.textContent = rec ? 'Recording available' : 'This session has ended';
+        if (over) x.txt.textContent = rec ? 'On demand' : 'This session has ended';
         else if (live) x.txt.textContent = 'Live now';
         else {
           var mins = Math.ceil((x.start - now) / 60000), d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
@@ -1197,99 +1264,10 @@ document.addEventListener('DOMContentLoaded', function () {
       if (x.pill) { x.pill.classList.toggle('is-live', live); x.pill.classList.toggle('is-over', over); }
       if (over && !rec && x.btn) x.btn.textContent = 'Session ended';
     });
-  }
-  tick();
-  setInterval(tick, 60000);
-})();
-</script>
-
-<section class="spotlight-lite fabcon-band">
-  <div class="fabcon-bg" aria-hidden="true">
-    <span class="fabcon-glow fabcon-glow--green"></span>
-    <span class="fabcon-glow fabcon-glow--blue"></span>
-    <span class="fabcon-dots"></span>
-    <span class="fabcon-watermark">BARCELONA</span>
-  </div>
-  <div class="container">
-    <div class="fabcon-layout">
-      <div class="fabcon-copy">
-        <span class="spotlight-lite-eyebrow">📊 Featured Fabric Webinars</span>
-        <h2 class="fabcon-title"><span class="fabcon-kicker">FabCon + SQLCon 2026 · Barcelona</span> What’s New and What Matters</h2>
-        <p class="fabcon-intro">Couldn’t make it to Barcelona? Get the takeaways that matter most in one focused hour — a technical recap of the key announcements, innovations, and platform advancements from FabCon + SQLCon 2026.</p>
-        <ul class="fabcon-points">
-          <li><span class="pt-icon" aria-hidden="true">🚀</span><span><strong>What’s new</strong> — key announcements, innovations, and platform advancements from Barcelona</span></li>
-          <li><span class="pt-icon" aria-hidden="true">📐</span><span><strong>What it means</strong> — the impact on modern data and analytics architectures</span></li>
-          <li><span class="pt-icon" aria-hidden="true">🧭</span><span><strong>What’s next</strong> — what you should be thinking about as you plan ahead</span></li>
-        </ul>
-      </div>
-      <div class="events">
-        <div class="event-card event-card--lite event-card--fabric event-card--fabcon" data-type="Briefing" data-modality="Virtual" data-month="10" data-search="fabcon sqlcon 2026 barcelona what's new and what matters whats new microsoft fabric sql conference recap key announcements innovations platform advancements takeaways modern data analytics architectures fabric webinar briefing virtual microsoft teams october 8">
-          <div class="fabcon-date" aria-hidden="true"><span class="m">OCT</span><span class="d">8</span><span class="w">THU</span></div>
-          <div class="fabcon-head">
-            <span class="event-tag tag-fabric">Fabric Webinar</span>
-            <div class="lite-series">Event recap · <strong>FabCon + SQLCon 2026 Barcelona</strong></div>
-          </div>
-          <h3>What’s New and What Matters</h3>
-          <div class="event-meta"><span class="icon">📅</span> <span class="event-time" data-start="2026-10-08T16:00:00Z" data-end="2026-10-08T17:00:00Z"></span></div>
-          <div class="event-meta event-meta-sub"><span class="icon">💻</span> Virtual · 60 min · Microsoft Teams</div>
-          <div class="fabcon-countdown"><span class="cd-dot" aria-hidden="true"></span><span class="cd-text">Live on Microsoft Teams</span></div>
-          <p>One focused hour on what changed in Barcelona and what it means for your data and analytics platform.</p>
-          <div class="card-actions"><a class="btn" href="https://msit.events.teams.microsoft.com/event/msit.cb62d4d2-c87a-4f36-9a6e-2d37b776797d@72f988bf-86f1-41af-91ab-2d7cd011db47?source=copyLinkOneEventsShareDialog" target="_blank" rel="noopener">Register now <span aria-hidden="true">→</span></a></div>
-        </div>
-      </div>
-    </div>
-    <div class="fabcon-next">
-      <div class="fabcon-next-label"><span>Up next · right after the recap</span></div>
-      <div class="events">
-        <div class="event-card event-card--lite event-card--fabric event-card--fabcon event-card--fabcon-wide" data-type="Briefing" data-modality="Virtual" data-month="10" data-search="planning in microsoft fabric from insights to action webinar supriya kashyap liran edelist lumel technologies power bi forecast planning sheets powertable writeback billing pricing live demo q&amp;a briefing virtual microsoft teams october 8">
-          <div class="fabcon-date" aria-hidden="true"><span class="m">OCT</span><span class="d">8</span><span class="w">THU</span></div>
-          <div class="fabcon-wide-body">
-            <div class="fabcon-head">
-              <span class="event-tag tag-fabric">Fabric Webinar</span>
-              <div class="lite-series">Fabric deep dive · <strong>Live demo + Q&amp;A</strong></div>
-            </div>
-            <h3>Planning in Microsoft Fabric: From Insights to Action</h3>
-            <div class="event-meta"><span class="icon">📅</span> <span class="event-time" data-start="2026-10-08T17:00:00Z" data-end="2026-10-08T18:00:00Z"></span></div>
-            <div class="event-meta event-meta-sub"><span class="icon">💻</span> Virtual · 60 min · Supriya Kashyap (Microsoft) &amp; Dr. Liran Edelist (Lumel)</div>
-            <p>A customer-focused look at Planning in Fabric: priority use cases, how the workload integrates with Power BI and Fabric data, and the pricing and billing model — followed by a practical demo of environment setup, building a forecast with Planning Sheets, collaboration and writeback, and PowerTable for reference data. Closes with live Q&amp;A.</p>
-          </div>
-          <div class="fabcon-wide-side">
-            <div class="fabcon-countdown"><span class="cd-dot" aria-hidden="true"></span><span class="cd-text">Live on Microsoft Teams</span></div>
-            <div class="card-actions"><a class="btn" href="https://msit.events.teams.microsoft.com/event/msit.1bfe949c-8a23-4de3-b47e-d392ae2e0591@72f988bf-86f1-41af-91ab-2d7cd011db47?source=copyLinkOneEventsShareDialog" target="_blank" rel="noopener">Register now <span aria-hidden="true">→</span></a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<script>
-/* FabCon band: each ticket's date badge + countdown in the visitor's local time zone (refreshes every minute) */
-(function () {
-  var timers = [];
-  Array.from(document.querySelectorAll('.fabcon-band .event-card')).forEach(function (card) {
-    var t = card.querySelector('.event-time[data-start]');
-    if (!t) return;
-    var start = new Date(t.dataset.start), end = new Date(t.dataset.end || t.dataset.start);
-    if (isNaN(start.getTime())) return;
-    var badge = card.querySelector('.fabcon-date');
-    if (badge) {
-      badge.querySelector('.m').textContent = start.toLocaleDateString(undefined, { month: 'short' }).replace('.', '').toUpperCase();
-      badge.querySelector('.d').textContent = String(start.getDate());
-      badge.querySelector('.w').textContent = start.toLocaleDateString(undefined, { weekday: 'short' }).replace('.', '').toUpperCase();
-    }
-    var pill = card.querySelector('.fabcon-countdown'), txt = pill && pill.querySelector('.cd-text');
-    if (txt) timers.push({ start: start, end: end, pill: pill, txt: txt });
-  });
-  if (!timers.length) return;
-  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-  function tick() {
-    var now = new Date();
-    timers.forEach(function (x) {
-      if (now >= x.end) { x.txt.textContent = 'This session has ended'; x.pill.classList.add('is-over'); x.pill.classList.remove('is-live'); return; }
-      if (now >= x.start) { x.txt.textContent = 'Live now'; x.pill.classList.add('is-live'); return; }
-      var mins = Math.ceil((x.start - now) / 60000), d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
-      x.txt.textContent = 'Starts in ' + (d > 0 ? plural(d, 'day', 'days') + ' ' + plural(h, 'hr', 'hrs') : h > 0 ? plural(h, 'hr', 'hrs') + ' ' + m + ' min' : m + ' min');
-    });
+    var done = parts.every(function (x) { return now >= x.end; });
+    band.classList.toggle('duo-done', done);
+    var tag = band.querySelector('.duo-new');
+    if (tag) tag.textContent = done ? 'On demand' : 'New';
   }
   tick();
   setInterval(tick, 60000);
@@ -1531,41 +1509,6 @@ document.addEventListener('DOMContentLoaded', function () {
   play();
 })();
 </script>
-
-<!-- SQL 2016 Ends. Azure Begins. (Presidio + Microsoft + AMD): ONE card, one row per location and date.
-     Dates, venues and links come from partner-events/*presidio-sql* ; naming, the 75-minute webinar length and the AMD co-host were
-     checked against Presidio's own registration pages (invite.presidio.com, BrightTALK) on 2026-11-05. Keep this band in sync with them. -->
-<section class="sqlx-band" id="sql-2016-azure-begins" aria-labelledby="sqlx-title">
-  <div class="container">
-    <div class="sqlx-layout">
-      <div class="sqlx-copy">
-        <span class="sqlx-eyebrow">⭐ Featured Partner Event</span>
-        <span class="sqlx-kicker">Presidio + Microsoft + AMD · live webinar and in-person roadshow</span>
-        <h2 class="sqlx-title" id="sqlx-title"><span class="sqlx-end">SQL 2016 Ends.</span> <span class="sqlx-grad">Azure Begins.</span></h2>
-        <p class="sqlx-intro">A focused session for IT and business leaders on what end of support means for your organization, your options for moving SQL workloads to Azure, and how to reduce risk now while keeping the door open to modernize on your timeline. Join the live webinar, or attend the roadshow stop nearest you.</p>
-        <ul class="sqlx-points">
-          <li><span class="sqlx-check" aria-hidden="true">✓</span><span>Understand what end of support means for your security, compliance, and audit posture</span></li>
-          <li><span class="sqlx-check" aria-hidden="true">✓</span><span>Choose your path: migrate first to Azure SQL, or modernize now, based on your priorities and readiness</span></li>
-          <li><span class="sqlx-check" aria-hidden="true">✓</span><span>In person, leave with a high-level Migration &amp; Modernization Roadmap and recommended next steps</span></li>
-        </ul>
-      </div>
-      <div class="events">
-        <div class="event-card event-card--multi event-card--sqlx" data-type="Briefing" data-modality="Virtual In-Person" data-month="11 12" data-partner="Presidio" data-search="sql 2016 ends. azure begins. live webinar + in-person roadshow presidio microsoft amd sql server end of support security compliance audit migrate first modernize now azure sql it and business leaders cio cto ciso cfo online houston, tx irving, tx dallas burlington, ma boston malvern, pa philadelphia microsoft innovation hub briefing virtual in-person partner event free">
-          <span class="event-tag tag-briefing">Partner Event</span>
-          <h3><span class="sqlx-sr">SQL 2016 Ends. Azure Begins. </span>Live webinar + in-person roadshow</h3>
-          <div class="event-meta event-meta-sub"><span class="icon">📍</span> Online + 4 cities <span class="dot">·</span> Presidio, Microsoft &amp; AMD</div>
-          <ul class="session-list" aria-label="Sessions by location">
-          <li data-month="11" data-modality="Virtual"><span class="session-when"><span class="session-time" data-start="2026-11-12T16:00:00Z" data-end="2026-11-12T17:15:00Z"></span><span class="session-loc">💻 Online · live webinar</span><span class="session-addr">Presented by Presidio, Microsoft, and AMD</span></span><a class="btn btn--sm" href="https://www.brighttalk.com/webcast/15881/677870?utm_source=brighttalk-sharing&amp;utm_medium=web&amp;utm_campaign=linkshare" target="_blank" rel="noopener">Register</a></li>
-          <li data-month="12" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2026-12-01T16:00:00Z" data-end="2026-12-01T20:00:00Z"></span><span class="session-loc">📍 Houston, TX</span><span class="session-addr">Microsoft Innovation Hub · 750 Town and Country Blvd</span></span><a class="btn btn--sm" href="https://invite.presidio.com/sql2016endsazurebeginshousto" target="_blank" rel="noopener">Register</a></li>
-          <li data-month="12" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2026-12-02T16:00:00Z" data-end="2026-12-02T20:00:00Z"></span><span class="session-loc">📍 Irving, TX (Dallas area)</span><span class="session-addr">Microsoft Innovation Hub · 7000 State Highway 161</span></span><a class="btn btn--sm" href="https://invite.presidio.com/sql2016endsazurebeginsdallas" target="_blank" rel="noopener">Register</a></li>
-          <li data-month="12" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2026-12-08T15:00:00Z" data-end="2026-12-08T19:00:00Z"></span><span class="session-loc">📍 Burlington, MA (Boston area)</span><span class="session-addr">Microsoft Innovation Hub · 5 Wayside Rd</span></span><a class="btn btn--sm" href="https://invite.presidio.com/sql2016endsazurebeginsboston" target="_blank" rel="noopener">Register</a></li>
-          <li data-month="12" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2026-12-10T15:00:00Z" data-end="2026-12-10T19:00:00Z"></span><span class="session-loc">📍 Malvern, PA (Philadelphia area)</span><span class="session-addr">Microsoft Innovation Hub · 45 Liberty Blvd</span></span><a class="btn btn--sm" href="https://invite.presidio.com/sql2016endsazurebeginsphilad" target="_blank" rel="noopener">Register</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="spotlight-lite spotlight-lite--sre">
   <div class="container">
