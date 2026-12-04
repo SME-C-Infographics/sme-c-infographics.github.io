@@ -1595,7 +1595,7 @@ footer a:hover { text-decoration: underline; }
       <div class="overview-text reveal">
         <h3>One connected experience for DevOps, Cloud Architects, and SecOps</h3>
         <p>Rather than evaluating vulnerabilities and misconfigurations in isolation, Defender for Cloud uses a cloud security graph to understand how resources connect, surfacing attack paths an adversary could realistically follow.</p>
-        <p>Defender for Cloud is expanding to the Microsoft Defender portal. The portal experience is in public preview; Azure portal remains necessary for AWS and GCP onboarding and some management tasks.</p>
+        <p>Defender for Cloud is expanding to the Microsoft Defender portal. Connecting Azure commercial environments and managing their plans there is in public preview; the Azure portal remains necessary for AWS and GCP onboarding and some management tasks.</p>
         <div>
           <span class="benefit-pill"><span class="dot"></span>Multicloud & hybrid</span>
           <span class="benefit-pill"><span class="dot"></span>Agentless + agent-based</span>
@@ -1638,7 +1638,7 @@ footer a:hover { text-decoration: underline; }
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </div>
         <h3>DevSecOps & AI Security</h3>
-        <p>Catch risk before it reaches production. Scans Terraform, Bicep, ARM, Kubernetes, and container images across GitHub, Azure DevOps, and GitLab; Defender for Cloud also provides AI posture management and threat protection for supported generative AI services.</p>
+        <p>Catch risk before it reaches production. Defender for Cloud surfaces findings for code, infrastructure-as-code, and container images across supported DevOps environments; scanning capabilities and prerequisites vary by platform. It also provides AI posture management and threat protection for supported generative AI services.</p>
       </div>
       <div class="pillar-card pillar-3 reveal reveal-delay-3">
         <div class="pillar-icon">
@@ -1955,7 +1955,7 @@ footer a:hover { text-decoration: underline; }
           <div class="capability-list">
             <div class="capability"><div><strong>Anomalous access detection</strong><span>Flags sign-ins from unusual users, applications, locations, or IPs, even when credentials look valid.</span></div></div>
             <div class="capability"><div><strong>Stolen-credential protection</strong><span>Designed to surface suspicious activity caused by stolen keys, secrets, or certificates, before the blast radius grows.</span></div></div>
-            <div class="capability"><div><strong>Rich alert context</strong><span>Every alert includes the Object ID, User Principal Name, and source IP to accelerate investigation and response.</span></div></div>
+            <div class="capability"><div><strong>Rich alert context</strong><span>Alerts can include an Object ID, User Principal Name, or IP address; available fields depend on the type of access.</span></div></div>
             <div class="capability"><div><strong>Native integration</strong><span>Alerts surface in the Key Vault Security page, Workload protections, and Defender for Cloud alerts, plus optional email notifications.</span></div></div>
             <div class="capability"><div><strong>No agents, no overhead</strong><span>Enable at the subscription level; existing and new vaults are protected automatically.</span></div></div>
           </div>
@@ -2062,10 +2062,10 @@ footer a:hover { text-decoration: underline; }
             <span class="plan-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
             Defender for Storage
           </h3>
-          <p>Azure-native, agentless protection that prevents three major impacts: malicious file uploads, sensitive data exfiltration, and data corruption. Enable at the subscription level; existing and new accounts included automatically.</p>
+          <p>Azure-native, agentless protection that helps detect malicious uploads, sensitive data exfiltration, and data corruption. Enable at the subscription level; existing and new accounts are included automatically unless excluded.</p>
           <div class="capability-list">
             <div class="capability"><div><strong>Activity monitoring</strong><span>Data-plane and control-plane telemetry without diagnostic logs.</span></div></div>
-            <div class="capability"><div><strong>Malware scanning</strong><span>Near real-time scanning on-upload, powered by Microsoft Defender AV, with automated quarantine.</span></div></div>
+            <div class="capability"><div><strong>Malware scanning</strong><span>Near real-time scanning after blob upload, powered by Microsoft Defender AV, with configurable automated remediation.</span></div></div>
             <div class="capability"><div><strong>Sensitive data threat detection</strong><span>Sensitive data discovery helps identify PII, secrets, and credentials in blobs.</span></div></div>
             <div class="capability"><div><strong>Cost-predictable</strong><span>Per storage account pricing with configurable monthly scanning caps.</span></div></div>
           </div>
@@ -2077,7 +2077,7 @@ footer a:hover { text-decoration: underline; }
         </div>
         <div class="coverage-visual">
           <div class="coverage-layer">
-            <div class="coverage-layer-title">Prevents</div>
+            <div class="coverage-layer-title">Helps detect</div>
             <div class="coverage-items">
               <span class="coverage-pill">Malicious uploads</span>
               <span class="coverage-pill">Data exfiltration</span>
@@ -2275,7 +2275,7 @@ footer a:hover { text-decoration: underline; }
           <img src="https://ts1.mm.bing.net/th?id=OIP.RL1Ox4fOLgqaQ2Rtn9y1cwHaHa&pid=15.1" alt="Microsoft Defender for Endpoint logo">
         </div>
         <h4>Defender for Endpoint</h4>
-        <p>EDR and vulnerability management for every protected server; no separate agent to deploy or manage.</p>
+        <p>EDR and vulnerability management for supported servers, with automatic Defender for Endpoint onboarding available.</p>
       </div>
       <div class="ecosystem-card eco-foundry reveal reveal-delay-3">
         <div class="ecosystem-icon">
@@ -2310,11 +2310,11 @@ footer a:hover { text-decoration: underline; }
         <div>
           <span class="trial-eyebrow">Free 30-Day Trial</span>
           <h2>Start protecting your cloud in minutes</h2>
-          <p class="lead">Enable Defender for Cloud on your Azure subscription and get a 30-day trial for each newly enabled Defender plan, subject to plan usage limits.</p>
+          <p class="lead">Enable Defender for Cloud on your Azure subscription and get a 30-day trial for each newly enabled Azure Defender plan, subject to plan usage limits. AWS accounts and GCP projects each receive one trial regardless of plan.</p>
           <ul class="trial-features">
-            <li><span class="check-icon">✓</span>30-day trial for each newly enabled Defender plan</li>
+            <li><span class="check-icon">✓</span>30-day trial for each newly enabled Azure Defender plan</li>
             <li><span class="check-icon">✓</span>Trials can end when a plan's usage limit is reached</li>
-            <li><span class="check-icon">✓</span>No separate agent install; native Azure integration</li>
+            <li><span class="check-icon">✓</span>Native Azure integration; agent requirements vary by feature</li>
             <li><span class="check-icon">✓</span>Flexible pricing: pay-as-you-go or commitment tiers</li>
             <li><span class="check-icon">✓</span>Your account team helps with onboarding & setup</li>
           </ul>
@@ -2473,22 +2473,22 @@ const quizData = [
     options: [
       "Only running container images",
       "Only container images in ACR",
-      "Infrastructure-as-Code templates, open-source dependencies, and secrets across GitHub, Azure DevOps, and GitLab",
+      "Findings for infrastructure-as-code, dependencies, and secrets across supported DevOps platforms",
       "Only Azure-hosted repositories"
     ],
     correct: 2,
-    explain: "DevSecOps Security scans Terraform, Bicep, ARM, Kubernetes manifests, Dockerfiles, plus OSS dependencies and secrets, across GitHub, Azure DevOps, and GitLab."
+    explain: "Defender for Cloud surfaces findings for infrastructure-as-code, dependencies, and secrets across supported DevOps platforms. Scanning capabilities and prerequisites vary by platform."
   },
   {
     q: "What's included in the Defender for Cloud free trial?",
     options: [
       "14 days of limited access",
-      "A 30-day trial for each newly enabled Defender plan, subject to plan usage limits",
+      "A 30-day trial for each newly enabled Azure plan, subject to plan usage limits",
       "Access to Defender for Servers only",
       "No trial is available"
     ],
     correct: 1,
-    explain: "Each newly enabled Defender plan gets a 30-day trial, which can end earlier if the plan's usage limit is reached."
+    explain: "Each newly enabled Azure plan gets a 30-day trial, which can end earlier if the plan's usage limit is reached. AWS accounts and GCP projects each receive one trial regardless of plan."
   }
 ];
 
