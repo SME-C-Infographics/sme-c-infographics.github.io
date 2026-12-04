@@ -434,13 +434,14 @@
         <tbody>
           <tr><td>Avg I/O Latency</td><td>5&ndash;10 ms</td><td>3&ndash;5 ms <span class="imp">~2x faster</span></td></tr>
           <tr><td>Data IOPS</td><td>500&ndash;7,500 per file</td><td>Up to 80k / instance <span class="imp">higher cap</span></td></tr>
-          <tr><td>Max Log Rate</td><td>120 MB/s</td><td>192 MB/s <span class="imp">+60%</span></td></tr>
+          <tr><td>Max Log Rate</td><td>120 MiB/s</td><td>220 MiB/s <span class="imp">up to</span></td></tr>
           <tr><td>Max Storage</td><td>16 TB</td><td>32 TB <span class="imp">2x</span></td></tr>
           <tr><td>Max DBs / Instance</td><td>100</td><td>500 <span class="imp">5x density</span></td></tr>
           <tr><td>Max vCores</td><td>80</td><td>128 <span class="imp">+60%</span></td></tr>
-          <tr><td>Max Files</td><td>280 / instance</td><td>4,096 / database <span class="imp">15x</span></td></tr>
+          <tr><td>Max Files</td><td>280 / instance</td><td>4,096 / database</td></tr>
         </tbody>
       </table>
+      <p style="font-size:.85rem;color:#555;margin-top:.75rem;">Limits depend on configuration: 128 vCores requires premium-series hardware, and storage and IOPS limits vary with instance size.</p>
     </div>
   </div>
 </section>
@@ -539,7 +540,7 @@
       <p class="section-sub">Multiple entry points for discovering, assessing, and migrating your SQL workloads to Azure.</p>
     </div>
     <div class="tools-grid">
-      <div class="tool-card reveal"><div class="tool-ico">&#128270;</div><h4>Azure Arc</h4><p>Discover and assess SQL workloads at scale. Free for all editions, SQL Server 2014+.</p></div>
+      <div class="tool-card reveal"><div class="tool-ico">&#128270;</div><h4>Azure Arc</h4><p>Discover and assess SQL workloads at scale. Migration assessment is free for all editions of eligible SQL Server 2014+ instances.</p></div>
       <div class="tool-card reveal" style="transition-delay:.05s"><div class="tool-ico">&#128506;</div><h4>Azure Migrate</h4><p>Central hub for datacenter migration with end-to-end tracking and insights.</p></div>
       <div class="tool-card reveal" style="transition-delay:.1s"><div class="tool-ico">&#128259;</div><h4>Azure DMS</h4><p>Database Migration Service for seamless, connected migration to Azure.</p></div>
       <div class="tool-card reveal" style="transition-delay:.15s"><div class="tool-ico">&#128187;</div><h4>SSMS 22</h4><p>Built-in migration component to assess and migrate to Azure SQL directly from SSMS.</p></div>
@@ -548,14 +549,14 @@
     <!-- Arc Assessment -->
     <div class="arc-box reveal" style="margin-top:2rem;">
       <h3>SQL Migration Assessment with Azure Arc</h3>
-      <p style="font-size:.92rem;opacity:.9;">Assessment is baked in when you enable SQL Server with Azure Arc&mdash;comprehensive, actionable, and always up to date.</p>
+      <p style="font-size:.92rem;opacity:.9;">Assessment is available by default for eligible SQL Server instances enabled by Azure Arc&mdash;comprehensive and actionable.</p>
       <div class="arc-features">
         <div class="arc-feat"><strong>Enabled by Default</strong><p>Assessment runs automatically when you Arc-enable SQL Server.</p></div>
         <div class="arc-feat"><strong>Comprehensive &amp; Actionable</strong><p>Evaluate readiness for Azure SQL, identify risks with mitigation actions.</p></div>
         <div class="arc-feat"><strong>Best-Fit Recommendations</strong><p>Guidance on IaaS vs. PaaS, service tier, sizing, and migration tooling.</p></div>
-        <div class="arc-feat"><strong>Continuous Reporting</strong><p>Discovery and readiness reports are instant, automatic, and ongoing.</p></div>
+        <div class="arc-feat"><strong>Ongoing Reporting</strong><p>Assessments run automatically each week; you can also run one on demand.</p></div>
       </div>
-      <div class="arc-free">Free &bull; All SQL editions &bull; SQL Server 2014+ on Windows Server 2016 or later</div>
+      <div class="arc-free">Free &bull; All SQL editions &bull; SQL Server 2014+ on Windows Server 2016 or later &bull; Failover cluster instances not supported</div>
     </div>
 
     <!-- Azure Migrate Hub -->
@@ -625,7 +626,7 @@
           <tr><td>Best practices assessment</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
           <tr><td>Inventory management</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
           <tr><td>Auto patching</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
-          <tr><td>Auto backup</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+          <tr><td>Auto backup</td><td class="dash">&mdash;</td><td class="check">&#10003; (preview)</td><td class="check">&#10003;</td></tr>
           <tr><td>Monitoring</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
           <tr><td>Defender for SQL Server</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
           <tr><td>TDE with Azure Key Vault</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
@@ -637,6 +638,7 @@
           <tr><td>Backup LTR to Azure</td><td class="dash">&mdash;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
         </tbody>
       </table>
+      <p style="font-size:.85rem;color:#555;margin-top:.75rem;">Availability varies by edition, license, platform, and configuration; some features incur additional charges.</p>
     </div>
   </div>
 </section>
