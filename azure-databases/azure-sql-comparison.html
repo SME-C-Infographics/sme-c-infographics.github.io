@@ -661,7 +661,7 @@
         <ul>
           <li>Migrating on-prem SQL Server with zero code changes</li>
           <li>Workloads requiring OS-level access or custom agents</li>
-          <li>Apps using SQL Server features not yet in PaaS (CLR, linked servers to non-SQL sources, etc.)</li>
+          <li>Apps using SQL Server features unavailable in PaaS (FILESTREAM, linked servers to non-SQL sources, etc.)</li>
           <li>Running SSIS, SSRS, or SSAS alongside the engine</li>
         </ul>
 
@@ -734,7 +734,7 @@
         <ul>
           <li>A fully managed, <em>database-scoped</em> service built on the latest stable SQL Server engine</li>
           <li>Automated patching, backups, tuning, and configurable geo-replication</li>
-          <li>Single databases and elastic pools, with provisioned or serverless compute options</li>
+          <li>Single databases with provisioned or serverless compute, or provisioned elastic pools</li>
         </ul>
 
         <h4 class="db-accent">Best For</h4>
@@ -806,19 +806,19 @@
           <tr>
             <td>Linked Servers</td>
             <td><span class="check">✔ Any provider</span></td>
-            <td><span class="partial">◐ SQL Server and Azure SQL Database only</span></td>
+            <td><span class="partial">◐ SQL Server, Azure SQL and Synapse SQL pools</span></td>
             <td><span class="no">✘ No</span></td>
           </tr>
           <tr>
             <td>CLR / .NET Integration</td>
             <td><span class="check">✔ Unrestricted</span></td>
-            <td><span class="check">✔ Safe assemblies</span></td>
+            <td><span class="partial">◐ Assemblies from binary; restrictions apply</span></td>
             <td><span class="no">✘ No</span></td>
           </tr>
           <tr>
             <td>Service Broker</td>
             <td><span class="check">✔ Yes</span></td>
-            <td><span class="check">✔ Yes (within instance)</span></td>
+            <td><span class="check">✔ Yes (cross-instance between managed instances)</span></td>
             <td><span class="no">✘ No</span></td>
           </tr>
           <tr>
@@ -836,14 +836,14 @@
           <tr>
             <td>Automated Backups</td>
             <td><span class="partial">◐ You configure</span></td>
-            <td><span class="check">✔ Built-in, up to 35 days</span></td>
-            <td><span class="check">✔ Built-in, up to 35 days</span></td>
+            <td><span class="check">✔ Built-in PITR, up to 35 days; long-term retention available</span></td>
+            <td><span class="check">✔ Built-in PITR, up to 35 days; long-term retention available</span></td>
           </tr>
           <tr>
             <td>Auto-Tuning</td>
-            <td><span class="no">✘ Manual</span></td>
-            <td><span class="partial">◐ Limited</span></td>
-            <td><span class="check">✔ Automatic indexing &amp; plan correction</span></td>
+            <td><span class="partial">◐ Plan correction (SQL Server 2017+)</span></td>
+            <td><span class="partial">◐ Plan correction</span></td>
+            <td><span class="check">✔ Plan correction; optional automatic indexing</span></td>
           </tr>
           <tr>
             <td>High Availability</td>
@@ -855,7 +855,7 @@
             <td>Serverless Tier</td>
             <td><span class="no">✘ No</span></td>
             <td><span class="no">✘ No</span></td>
-            <td><span class="check">✔ Yes (auto-pause in General Purpose)</span></td>
+            <td><span class="check">✔ Yes (auto-pause in General Purpose; Hyperscale preview)</span></td>
           </tr>
           <tr>
             <td>Geo-Replication</td>
@@ -1016,8 +1016,8 @@
         <h3>Azure SQL Database</h3>
         <ul class="cost-items">
           <li>DTU-based or vCore-based tiers</li>
-          <li>Provisioned or serverless compute (serverless bills per second of compute used)</li>
-          <li>Backup storage (included up to 100%)</li>
+          <li>Provisioned or serverless compute (serverless billed per second, with a minimum while online)</li>
+          <li>Backup storage costs depend on purchasing model and tier</li>
           <li>Hyperscale: scale storage independently</li>
         </ul>
       </div>
@@ -1026,7 +1026,7 @@
 
   <!-- FOOTER -->
   <div class="footer">
-    <p>Azure SQL Decision Guide &bull; Created April 2026 &bull; Always validate against the latest <a href="https://learn.microsoft.com/azure/azure-sql/" target="_blank">Azure SQL documentation</a></p>
+    <p>Azure SQL Decision Guide &bull; Created April 2026 &bull; Always validate against the latest <a href="https://learn.microsoft.com/en-us/azure/azure-sql/?view=azuresql" target="_blank">Azure SQL documentation</a></p>
   </div>
 
 </div>
