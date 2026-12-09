@@ -843,7 +843,7 @@ footer p + p{margin-top:8px}
           40 licenses &mdash; but the queryable frame has grown past it to take in a
           second machine. Forty Enterprise cores with Software Assurance convert to
           40 Business Critical vCores; one secondary is readable at no extra charge,
-          so the same licenses answer twice the queries and Microsoft operates all
+          providing additional read-only capacity while Microsoft operates all
           four nodes. Add a standby region and it is
           <b>eight nodes on the same 40 licenses</b>.
         </p>
@@ -921,8 +921,8 @@ footer p + p{margin-top:8px}
     </div>
 
     <p class="notes" style="margin-top:18px;font-size:.82rem;color:var(--ink-3)">
-      Core blocks are drawn one per core. Slider values follow real provisionable vCore
-      sizes; see note 5.
+      Core blocks are drawn one per core. Slider values are illustrative; not every size
+      is available on every service tier or hardware series. See note 5.
     </p>
   </div>
 </section>
@@ -1101,8 +1101,8 @@ footer p + p{margin-top:8px}
         monitoring applications, disaster recovery drills, dynamic management views and
         backups. Not permitted: production application connections or regular read
         workloads. Only one secondary replica may be designated standby. Supported on
-        provisioned General Purpose and Business Critical single databases and on Managed
-        Instance failover groups &mdash; not on Hyperscale, not on serverless, not on elastic
+        provisioned General Purpose and Business Critical single databases on supported
+        hardware, and on Managed Instance failover groups &mdash; not on Hyperscale, not on serverless, not on elastic
         pools, and not in the DTU model.
       </p>
     </div>
@@ -1172,7 +1172,7 @@ footer p + p{margin-top:8px}
           <tr>
             <th scope="row"><span class="dot db"></span>Add a second region, full geo-DR with standby designation</th>
             <td class="n">8</td><td class="n">320</td><td class="n yes">40</td><td class="n">80</td><td class="n yes">0</td>
-            <td>99.995% in region, RTO under 60 seconds on failover</td>
+            <td>99.995% in region, typically under 60 seconds with customer-managed failover</td>
           </tr>
         </tbody>
       </table>
@@ -1240,15 +1240,15 @@ footer p + p{margin-top:8px}
             <th scope="row">Nodes in the high availability tier</th>
             <td>
               <span class="cap-chip num">Up to 8</span>
-              <p class="cap-d">Secondaries on Enterprise, 5 of them synchronous.</p>
+              <p class="cap-d">Secondaries on Enterprise; SQL Server 2019 and later support up to 4 synchronous secondaries plus the primary.</p>
             </td>
             <td>
               <span class="cap-chip num">1 or 4</span>
               <p class="cap-d">1 node on General Purpose, 4 on Business Critical.</p>
             </td>
             <td>
-              <span class="cap-chip num">1, 4 or 0&ndash;4</span>
-              <p class="cap-d">1 node on General Purpose, 4 on Business Critical, 0 to 4 configurable on Hyperscale.</p>
+              <span class="cap-chip num">1, 4 or 1&ndash;5</span>
+              <p class="cap-d">1 node on General Purpose, 4 on Business Critical; Hyperscale has 1 primary plus 0 to 4 configurable HA secondaries.</p>
             </td>
           </tr>
           <tr>
@@ -1259,7 +1259,7 @@ footer p + p{margin-top:8px}
             </td>
             <td>
               <span class="cap-chip yes"><svg aria-hidden="true"><use href="#g-yes"/></svg>Available</span>
-              <p class="cap-d">Zone redundancy for Next-gen General Purpose is in preview.</p>
+              <p class="cap-d">Next-gen General Purpose zone redundancy is generally available where Elastic SAN zone-redundant storage is supported.</p>
             </td>
             <td>
               <span class="cap-chip yes"><svg aria-hidden="true"><use href="#g-yes"/></svg>Available</span>
@@ -1323,7 +1323,7 @@ footer p + p{margin-top:8px}
             </td>
             <td>
               <span class="cap-chip yes"><svg aria-hidden="true"><use href="#g-yes"/></svg>Built in</span>
-              <p class="cap-d">7 days default, 1 to 35 configurable.</p>
+              <p class="cap-d">7 days default, 1 to 35 configurable; Basic supports 1 to 7 days.</p>
             </td>
           </tr>
           <tr>
@@ -1454,8 +1454,8 @@ footer p + p{margin-top:8px}
           excluded from running core counts.
         </li>
         <li>
-          <b>vCore sizes.</b> The slider follows real provisionable sizes, but the exact set
-          differs by service and hardware series. Azure SQL Database standard&#8209;series
+          <b>vCore sizes.</b> The exact set differs by service, tier and hardware series;
+          not every slider value is available for every deployment. Azure SQL Database standard&#8209;series
           steps 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 32, 40, 80, 128. Managed Instance
           standard&#8209;series offers 4, 8, 16, 24, 32, 40, 64, 80; premium&#8209;series
           extends to 128. Check the resource limits tables for your target service.
@@ -1466,10 +1466,10 @@ footer p + p{margin-top:8px}
           figures live in the Service Level Agreements for Microsoft Online Services document.
         </li>
         <li>
-          <b>Recovery objectives.</b> Built-in high availability and zone redundancy target a
-          recovery time under 30 seconds with no data loss. Failover groups and active
-          geo-replication target a recovery time under 60 seconds, with a recovery point that
-          depends on replication lag. Managed Instance publishes a geo-restore recovery time
+          <b>Recovery objectives.</b> High availability using zone redundancy typically recovers
+          in under 30 seconds with no data loss. Failover groups with customer-managed failover
+          and active geo-replication typically recover in under 60 seconds, with a recovery point
+          that depends on replication lag. Managed Instance publishes a geo-restore recovery time
           of 12 hours and a recovery point of 1 hour.
         </li>
         <li>
@@ -1493,6 +1493,11 @@ footer p + p{margin-top:8px}
         <a href="https://learn.microsoft.com/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview" target="_blank" rel="noopener">Business continuity overview, Azure SQL Database</a>
         <a href="https://learn.microsoft.com/azure/azure-sql/managed-instance/managed-instance-link-feature-overview" target="_blank" rel="noopener">Managed Instance link overview</a>
         <a href="https://learn.microsoft.com/azure/azure-sql/virtual-machines/windows/licensing-model-azure-hybrid-benefit-ahb-change" target="_blank" rel="noopener">Licensing model for SQL Server on Azure VMs</a>
+        <a href="https://learn.microsoft.com/azure/azure-sql/managed-instance/business-continuity-high-availability-disaster-recover-hadr-overview" target="_blank" rel="noopener">Business continuity overview, Managed Instance</a>
+        <a href="https://learn.microsoft.com/azure/azure-sql/database/automated-backups-overview" target="_blank" rel="noopener">Automated backups, Azure SQL Database</a>
+        <a href="https://learn.microsoft.com/azure/azure-sql/database/service-tier-hyperscale-frequently-asked-questions-faq" target="_blank" rel="noopener">Hyperscale frequently asked questions</a>
+        <a href="https://learn.microsoft.com/sql/sql-server/what-s-new-in-sql-server-2019" target="_blank" rel="noopener">SQL Server 2019 high availability</a>
+        <a href="https://learn.microsoft.com/sql/database-engine/availability-groups/windows/prereqs-migrating-log-shipping-to-always-on-availability-groups" target="_blank" rel="noopener">Log shipping with availability groups</a>
         <a href="https://www.microsoft.com/licensing/terms/" target="_blank" rel="noopener">Microsoft Product Terms</a>
       </div>
     </div>
@@ -1555,26 +1560,28 @@ footer p + p{margin-top:8px}
     steps.push({
       fam:"iaas", famLabel:"SQL SERVER ON HARDWARE OR AN AZURE VM",
       short:"Availability group",
-      title:"Always On availability group with two passive replicas.",
+      title:ent ? "Always On availability group with two passive replicas."
+                : "Basic availability group with a log-shipping DR copy.",
       desc:ent
         ? "One synchronous replica for high availability, one asynchronous replica in a second "+
           "region for disaster recovery. Under failover rights, both are free of SQL Server "+
           "license cost as long as they stay passive. Your license consumption does not move."
         : "Standard edition gives you basic availability groups: two replicas, one database per "+
-          "group, and a non-readable secondary. A second passive copy for disaster recovery is "+
-          "still covered by failover rights. Neither secondary consumes SQL Server licenses.",
+          "group, and a non-readable secondary. Use a separate log-shipping secondary for disaster "+
+          "recovery, and plan for its operation after HA failover. Both passive copies can be "+
+          "covered by failover rights.",
       regions:[
         { name:"PRIMARY REGION", nodes:[
           n("Primary instance", "Read-write, licensed by you", v, "pay", "rw", {c:"pay", t:"YOU LICENSE THIS"}),
           n("Passive HA replica", "Synchronous, no user connections", v, "free", null, {c:"free", t:"FREE UNDER FAILOVER RIGHTS"})
         ]},
         { name:"SECONDARY REGION", nodes:[
-          n("Passive DR replica", "Asynchronous, no user connections", v, "free", null, {c:"free", t:"FREE UNDER FAILOVER RIGHTS"})
+          n("Passive DR replica", ent ? "Asynchronous, no user connections" : "Log shipping, no user connections", v, "free", null, {c:"free", t:"FREE UNDER FAILOVER RIGHTS"})
         ]}
       ],
       storage:null,
       licenses:v, patch:3,
-      survive:{ node:["yes","Automatic failover to the synchronous replica"], zone:["yes","If you place the VMs in separate availability zones"], region:["yes","Manual failover to the disaster recovery replica"] },
+      survive:{ node:["yes","Automatic failover to the synchronous replica"], zone:["yes","If you place the VMs in separate availability zones"], region:["yes",ent ? "Manual failover to the disaster recovery replica" : "Manually recover the log-shipping secondary"] },
       sla:"99.99% for two or more VMs across availability zones, infrastructure only",
       rto:"Seconds on automatic failover",
       rpo:"Zero on the synchronous replica"
@@ -1631,7 +1638,7 @@ footer p + p{margin-top:8px}
       licenses:gpLic, patch:0,
       survive:{ node:["yes","Replacement compute reattaches the files"], zone:["part","Only when the instance is zone redundant"], region:["no","Add a failover group, see step 8"] },
       sla:"99.99%",
-      rto:"Typically under 30 seconds",
+      rto:"Zone redundant: typically under 30 seconds",
       rpo:"Zero"
     });
 
@@ -1653,7 +1660,7 @@ footer p + p{margin-top:8px}
       licenses:bcLic, patch:0,
       survive:{ node:["yes","Automatic failover inside the cluster"], zone:["part","Only when the instance is zone redundant"], region:["no","Add a failover group, see step 8"] },
       sla:"99.99%, or 99.995% when zone redundant",
-      rto:"Typically under 30 seconds",
+      rto:"Zone redundant: typically under 30 seconds",
       rpo:"Zero"
     });
 
@@ -1702,7 +1709,7 @@ footer p + p{margin-top:8px}
       fam:"db", famLabel:"AZURE SQL DATABASE OR MANAGED INSTANCE",
       short:"Second region, full geo-DR",
       title:"The entire second region carries no SQL license cost.",
-      desc:"A failover group replicates the whole instance to a second region. If that secondary "+
+      desc:"A failover group replicates an instance or selected databases to a second region. If that secondary "+
            "serves disaster recovery only, with no applications connected and no read workloads, "+
            "you designate it a standby replica and Microsoft provides the vCores licensed to the "+
            "primary at no extra charge under failover rights. Not one node of it &mdash; all of it. "+
@@ -1727,7 +1734,7 @@ footer p + p{margin-top:8px}
       licenses:bcLic, patch:0,
       survive:{ node:["yes","Automatic failover inside the cluster"], zone:["yes","Replicas are placed in separate availability zones"], region:["yes","Failover group promotes the second region"] },
       sla:"99.995% in region; no separate published figure for the failover group",
-      rto:"Typically under 60 seconds on failover group failover",
+      rto:"Typically under 60 seconds with customer-managed failover",
       rpo:"Depends on replication lag"
     });
 
