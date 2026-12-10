@@ -524,6 +524,104 @@
   .spotlight-lite--sre .event-card--lite.event-card--past .btn.btn--rec { background: #0a558c; }
   .spotlight-lite--sre .event-card--lite.event-card--past .btn.btn--rec:hover { background: #0a4a78; }
 
+
+  /* Featured "Your SQL Data Knows the Answer. Now You Can Ask It." (Fabric x SQL Data Agents): the top band of the page. Styled after the
+     campaign's own site (cynchang82.github.io/2027-data-agent-roadshow): electric violet grid, ink outlines, hard offset shadows, retro
+     window chrome, mint / pink / yellow accents. Two steps: the live webinar (see it) and the in-person roadshow (build it). The band hides
+     itself when past events are hidden and every date is over, or when the toolbar filters leave nothing in it. */
+  .rsb-band { --rsb-ink: #170552; --rsb-mint: #00e39a; --rsb-pink: #ff6af2; --rsb-yellow: #f3ff1f; --rsb-sky: #86dcff; --rsb-lav: #8b5cff; --rsb-muted: #4b3d86;
+    --rsb-display: "Bahnschrift","Arial Narrow","Roboto Condensed","Helvetica Neue",Impact,sans-serif; --rsb-mono: "Consolas","Lucida Console","Courier New",monospace;
+    position: relative; overflow: hidden; isolation: isolate; scroll-margin-top: 124px; padding: 60px 0 68px; color: #fff; background-color: #4a14f0;
+    background-image: linear-gradient(rgba(255,255,255,0.2) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.2) 2px, transparent 2px); background-size: 96px 96px; background-position: -2px -2px; }
+  .rsb-band .container { position: relative; z-index: 1; }
+  .rsb-head { max-width: 980px; margin: 0 auto 38px; text-align: center; }
+  .rsb-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px; border: 3px solid var(--rsb-ink); background: var(--rsb-yellow); color: var(--rsb-ink); font-family: var(--rsb-mono); font-size: 12.5px; font-weight: 700; box-shadow: 4px 4px 0 var(--rsb-ink); }
+  .rsb-pill b { background: var(--rsb-ink); color: var(--rsb-yellow); padding: 3px 9px; font-size: 11.5px; letter-spacing: 0.08em; }
+  .rsb-pill span { padding-right: 8px; letter-spacing: 0.02em; }
+  .rsb-title { margin: 28px 0 20px; font-family: var(--rsb-display); font-stretch: condensed; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.92; font-size: clamp(40px, 6.2vw, 80px); color: #fff; }
+  .rsb-title .rsb-hl { display: inline-block; margin-top: 12px; padding: 4px 14px 0; color: var(--rsb-ink); background: var(--rsb-mint); border: 3px solid var(--rsb-ink); box-shadow: 1px 1px 0 var(--rsb-ink),2px 2px 0 var(--rsb-ink),3px 3px 0 var(--rsb-ink),4px 4px 0 var(--rsb-ink),5px 5px 0 var(--rsb-ink),6px 6px 0 var(--rsb-ink),7px 7px 0 var(--rsb-ink),8px 8px 0 var(--rsb-ink); transform: rotate(-1.5deg); }
+  .rsb-lede { max-width: 700px; margin: 0 auto; font-size: 18px; line-height: 1.6; color: #e2d8ff; }
+  .rsb-lede strong { color: #fff; }
+  .rsb-flow { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 8px; margin: 26px 0 0; padding: 0; }
+  .rsb-flow li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 3px solid var(--rsb-ink); color: var(--rsb-ink); background: #fff; font-family: var(--rsb-mono); font-size: 13px; font-weight: 700; box-shadow: 3px 3px 0 var(--rsb-ink); }
+  .rsb-flow li:nth-child(3) { background: var(--rsb-sky); }
+  .rsb-flow li:nth-child(5) { background: var(--rsb-pink); }
+  .rsb-flow li:nth-child(7) { background: var(--rsb-mint); }
+  .rsb-flow li.rsb-arrow { padding: 0 2px; border: 0; background: none; box-shadow: none; color: var(--rsb-yellow); font-size: 22px; font-weight: 900; }
+  .rsb-nos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 22px 0 0; font-family: var(--rsb-mono); font-size: 12.5px; font-weight: 700; }
+  .rsb-nos span { padding: 5px 10px; border: 2px solid #fff; color: #fff; }
+  .rsb-nos span::before { content: "\2715"; margin-right: 8px; color: var(--rsb-yellow); }
+
+  .rsb-band .events.rsb-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px; margin: 0 auto; max-width: 1140px; }
+  .rsb-band .event-card.rsb-card { position: relative; flex: 1 1 400px; max-width: 560px; min-width: 0; padding: 0; overflow: visible; border-radius: 6px; border: 3px solid var(--rsb-ink); background: #fff; color: var(--rsb-ink); box-shadow: 6px 6px 0 var(--rsb-ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .rsb-band .event-card.rsb-card:hover { transform: translate(-2px,-2px); box-shadow: 9px 9px 0 var(--rsb-ink); }
+  .rsb-card--2::before { content: "+"; position: absolute; z-index: 3; left: -54px; top: 50%; width: 52px; height: 52px; margin-top: -26px; display: grid; place-items: center; border: 3px solid var(--rsb-ink); border-radius: 50%; background: var(--rsb-yellow); color: var(--rsb-ink); font-size: 30px; font-weight: 900; line-height: 1; box-shadow: 3px 3px 0 var(--rsb-ink); }
+  .rsb-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-bottom: 3px solid var(--rsb-ink); border-radius: 3px 3px 0 0; font-family: var(--rsb-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--rsb-ink); }
+  .rsb-card--1 .rsb-bar { background: var(--rsb-pink); }
+  .rsb-card--2 .rsb-bar { background: var(--rsb-mint); }
+  .rsb-btns { display: flex; gap: 5px; }
+  .rsb-btns i { width: 16px; height: 16px; border: 2px solid var(--rsb-ink); background: #fff; display: grid; place-items: center; font-style: normal; font-size: 10px; line-height: 1; color: var(--rsb-ink); }
+  .rsb-body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+  .rsb-step { font-family: var(--rsb-display); font-stretch: condensed; font-weight: 800; text-transform: uppercase; font-size: 76px; line-height: 0.8; margin: 0 0 8px; -webkit-text-stroke: 3px var(--rsb-ink); }
+  .rsb-card--1 .rsb-step { color: var(--rsb-pink); }
+  .rsb-card--2 .rsb-step { color: var(--rsb-mint); }
+  .rsb-body h3 { margin: 0 0 10px; font-family: var(--rsb-display); font-stretch: condensed; font-weight: 800; text-transform: uppercase; font-size: 31px; line-height: 1; letter-spacing: -0.005em; color: var(--rsb-ink); }
+  .rsb-when { align-self: flex-start; margin: 0 0 14px; padding: 4px 9px; background: var(--rsb-ink); color: #fff; font-family: var(--rsb-mono); font-size: 12.5px; font-weight: 700; }
+  .rsb-body .event-meta, .rsb-body .event-meta-sub { color: var(--rsb-muted); font-size: 13.5px; margin-bottom: 6px; }
+  .rsb-body .event-meta-sub { margin-bottom: 14px; }
+  .rsb-body .event-meta .event-time { color: var(--rsb-ink); font-weight: 700; }
+  .rsb-list { list-style: none; display: grid; gap: 7px; margin: 0 0 18px; padding: 0; font-size: 14.5px; line-height: 1.45; color: var(--rsb-ink); }
+  .rsb-list li::before { content: "\2611"; margin-right: 9px; font-size: 16px; }
+  .rsb-host { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; padding: 10px 12px; border: 2px dashed var(--rsb-ink); background: #fbf7ff; font-size: 13px; line-height: 1.35; color: var(--rsb-muted); }
+  .rsb-host b { display: block; font-size: 14.5px; color: var(--rsb-ink); }
+  .rsb-avatar { flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--rsb-ink); border-radius: 50%; background: var(--rsb-yellow); color: var(--rsb-ink); font-size: 14px; font-weight: 800; }
+  .rsb-band .session-list { margin: 0 0 12px; gap: 10px; }
+  .rsb-band .session-list > li { padding: 10px 12px; border: 3px solid var(--rsb-ink); border-radius: 4px; background: #fbf7ff; box-shadow: 3px 3px 0 var(--rsb-ink); }
+  .rsb-band .session-list > li.session--past, .rsb-band .session-list > li.session--offmonth { display: none !important; }
+  .rsb-band .session-date { color: var(--rsb-ink); font-size: 14px; }
+  .rsb-band .session-hours { color: var(--rsb-muted); }
+  .rsb-band .session-loc { color: var(--rsb-ink); font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .rsb-band .session-addr { display: block; font-size: 12.5px; color: var(--rsb-muted); }
+  .rsb-tba { margin: 0 0 20px; padding: 10px 12px; border: 3px dashed var(--rsb-ink); border-radius: 4px; background: #fffde0; font-size: 13.5px; line-height: 1.45; color: var(--rsb-ink); }
+  .rsb-tba b { font-family: var(--rsb-mono); font-size: 12px; text-transform: uppercase; background: var(--rsb-yellow); border: 2px solid var(--rsb-ink); padding: 1px 7px; margin-right: 6px; }
+  .rsb-band .card-actions { align-items: flex-start; }
+  .rsb-band .btn.rsb-cta { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border: 3px solid var(--rsb-ink); border-radius: 6px; color: var(--rsb-ink); font-size: 16px; font-weight: 800; box-shadow: 5px 5px 0 var(--rsb-ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .rsb-card--1 .btn.rsb-cta { background: var(--rsb-pink); }
+  .rsb-card--2 .btn.rsb-cta { background: var(--rsb-mint); }
+  .rsb-band .btn.rsb-cta:hover { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--rsb-ink); filter: none; }
+  .rsb-band .btn.rsb-cta:focus-visible, .rsb-band .btn--sm:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .rsb-band .session-list .btn.btn--sm { padding: 7px 12px; border: 2px solid var(--rsb-ink); border-radius: 4px; background: var(--rsb-mint); color: var(--rsb-ink); font-size: 13px; font-weight: 800; box-shadow: 2px 2px 0 var(--rsb-ink); }
+  .rsb-band .session-list .btn.btn--sm:hover { background: var(--rsb-yellow); }
+  .rsb-band .event-card--past { opacity: 1; filter: none; }
+  .rsb-band .event-card--past .btn.rsb-cta { background: #c9c3e6; color: #4b3d86; box-shadow: none; pointer-events: none; }
+  .rsb-foot { margin: 34px 0 0; text-align: center; font-family: var(--rsb-mono); font-size: 13.5px; color: #e2d8ff; }
+  .rsb-foot b { color: var(--rsb-yellow); }
+  /* The page's dark-mode rules recolor .event-card h3 / p (near-white / light gray), which washes out text on these white cards: pin the band's own colors at a higher specificity in both color schemes */
+  .rsb-band .event-card.rsb-card h3 { color: #170552; }
+  .rsb-band .event-card.rsb-card p { color: #170552; }
+  .rsb-band .event-card.rsb-card .rsb-tba { color: #170552; font-weight: 600; }
+  .rsb-band .event-card.rsb-card .rsb-host { color: #2f2468; }
+  .rsb-band .event-card.rsb-card .rsb-host b, .rsb-band .event-card.rsb-card .rsb-list { color: #170552; }
+  .rsb-band .event-card.rsb-card .event-meta, .rsb-band .event-card.rsb-card .event-meta-sub, .rsb-band .event-card.rsb-card .session-hours, .rsb-band .event-card.rsb-card .session-addr { color: #2f2468; }
+  .rsb-band .event-card.rsb-card .event-meta .event-time, .rsb-band .event-card.rsb-card .session-date, .rsb-band .event-card.rsb-card .session-loc { color: #170552; }
+  .rsb-band p.rsb-foot { display: table; margin: 38px auto 0; padding: 12px 22px; border: 3px solid #170552; background: #f3ff1f; color: #170552; font-size: 15px; font-weight: 800; box-shadow: 5px 5px 0 #170552; }
+  .rsb-band p.rsb-foot b { color: #170552; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  .rsb-band p.rsb-lede { color: #fff; }
+  .rsb-band .event-card.rsb-card .event-tag { color: #170552; font-weight: 800; border: 2px solid #170552; border-radius: 4px; }
+  .rsb-band .event-card.rsb-card--1 .event-tag { background: #86dcff; }
+  .rsb-band .event-card.rsb-card--2 .event-tag { background: #ff6af2; }
+  .rsb-band:not(:has(.event-card:not(.card-hidden))) { display: none; }
+  body.hide-past .rsb-band:not(:has(.event-card:not(.event-card--past))) { display: none; }
+  .rsb-band:has(.rsb-card--1.card-hidden) .rsb-card--2::before, body.hide-past .rsb-band:has(.rsb-card--1.event-card--past) .rsb-card--2::before { display: none; }
+  .rsb-band:has(.rsb-card--2.card-hidden) .rsb-flow, .rsb-band:has(.rsb-card--2.card-hidden) .rsb-foot { display: none; }
+  @media (max-width: 920px) { .rsb-band .events.rsb-cards { gap: 52px; } .rsb-card--2::before { left: 50%; top: -52px; margin: 0 0 0 -26px; } .rsb-band .event-card.rsb-card { flex-basis: 100%; max-width: 620px; } }
+  @media (max-width: 640px) { .rsb-band { padding: 44px 0 52px; background-size: 64px 64px; } .rsb-body { padding: 18px 16px 20px; } .rsb-step { font-size: 60px; } .rsb-body h3 { font-size: 26px; } .rsb-lede { font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .rsb-band .event-card.rsb-card, .rsb-band .btn.rsb-cta { transition: none; } }
+  .event-card--lsh.event-card--past .btn.lsh-cta.btn--rec { background: linear-gradient(100deg, #ffb900 0%, #ffd24d 100%); color: #1b1400; box-shadow: 0 14px 30px rgba(255,185,0,0.32); pointer-events: auto; cursor: pointer; }
+  .event-card--lsh.event-card--past .btn.lsh-cta.btn--rec:hover { filter: brightness(1.06); }
+  .event-card--lsh .btn.lsh-cta.btn--rec::before { content: ''; flex: 0 0 auto; display: inline-block; margin-right: 10px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+  body.hide-past .lsh-band .event-card--lsh.event-card--past[data-recording]:not(.card-hidden) { display: flex; }
+
   /* Featured "Lift and Shift Happens: SQL Server Migration War Stories" (Microsoft SQL series, episode 1): the top band of the page, a
      deep-indigo stage with amber and magenta glows, a poster-date ticket with a live countdown, and the six topics as chips. It hides
      itself once the session is over and past events are hidden, or when the toolbar filters leave nothing in it. */
@@ -545,7 +643,7 @@
   .lsh-topics .lsh-ic { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; font-size: 15px; background: rgba(255,185,0,0.16); }
   .lsh-warn { margin: 0; max-width: 600px; padding: 4px 0 4px 16px; border-left: 3px solid #ffb900; font-size: 15px; line-height: 1.55; color: #ffe9b0; }
   .lsh-band .events { display: block; margin: 0; }
-  .event-card.event-card--lsh { position: relative; padding: 36px 28px 26px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: #fff; background: linear-gradient(90deg, #ffb900, #ff6b9d) top left / 100% 6px no-repeat, rgba(255,255,255,0.08); box-shadow: 0 30px 70px rgba(5,2,30,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .event-card.event-card--lsh { position: relative; padding: 28px 28px 26px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: #fff; background: linear-gradient(90deg, #ffb900, #ff6b9d) top left / 100% 6px no-repeat, rgba(255,255,255,0.08); box-shadow: 0 30px 70px rgba(5,2,30,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .event-card.event-card--lsh:hover { transform: none; box-shadow: 0 30px 70px rgba(5,2,30,0.55); }
   .event-card--lsh .lsh-date { position: absolute; top: -24px; right: 24px; width: 78px; text-align: center; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.4); }
   .event-card--lsh .lsh-date span { display: block; }
@@ -553,7 +651,7 @@
   .event-card--lsh .lsh-date .d { font-size: 34px; font-weight: 800; color: #1a1250; line-height: 1.1; padding-top: 4px; }
   .event-card--lsh .lsh-date .w { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #6b6890; padding-bottom: 7px; }
   .event-card--lsh .lsh-tag { background: rgba(255,185,0,0.16); color: #ffe29a; border: 1px solid rgba(255,185,0,0.4); }
-  .event-card--lsh .lite-series { font-size: 13px; color: #cfc9f0; margin-bottom: 14px; padding-right: 92px; }
+  .event-card--lsh .lite-series { font-size: 13px; color: #cfc9f0; margin-bottom: 14px; }
   .event-card--lsh .lite-series strong { color: #fff; font-weight: 700; }
   .lsh-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .lsh-countdown { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 0 0 16px; padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #ffe29a; background: rgba(255,185,0,0.14); border: 1px solid rgba(255,185,0,0.4); }
@@ -582,7 +680,7 @@
   @keyframes lshGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,185,0,0.55); } 50% { box-shadow: 0 0 0 7px rgba(255,185,0,0); } }
   @keyframes lshPulse { 0% { box-shadow: 0 0 0 0 rgba(255,185,0,0.6); } 80%, 100% { box-shadow: 0 0 0 9px rgba(255,185,0,0); } }
   .lsh-band:not(:has(.event-card:not(.card-hidden))) { display: none; }
-  body.hide-past .lsh-band:not(:has(.event-card:not(.event-card--past))) { display: none; }
+  body.hide-past .lsh-band:not(:has(.event-card:not(.event-card--past), .event-card[data-recording])) { display: none; }
   @media (max-width: 980px) { .lsh-layout { grid-template-columns: minmax(0, 620px); justify-content: center; gap: 44px; } .lsh-title { font-size: 40px; } }
   @media (max-width: 640px) { .lsh-band { padding: 48px 0 44px; } .lsh-title { font-size: 33px; } .lsh-topics { grid-template-columns: minmax(0, 1fr); } .event-card.event-card--lsh { padding: 34px 20px 22px; } }
 
@@ -1052,11 +1150,83 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </div>
 
+<!-- Fabric x SQL Data Agents (Cynthia Chang): webinar Dec 16, 2026 3:00 PM ET (20:00Z) + in-person roadshow DC Jan 26 and NYC Jan 28, 2027 (9-5 ET).
+     Source and copy: cynchang82.github.io/2027-data-agent-roadshow. Roadshow stops register through the waitlist form. -->
+<section class="rsb-band" id="sql-data-agent-roadshow" aria-labelledby="rsb-title">
+  <div class="container">
+    <header class="rsb-head">
+      <span class="rsb-pill"><b>NEW</b><span>FABRIC × SQL DATA AGENTS · LIVE WEBINAR + 2027 ROADSHOW</span></span>
+      <h2 class="rsb-title" id="rsb-title">Your SQL data knows the answer.<br><span class="rsb-hl">Now you can ask it.</span></h2>
+      <p class="rsb-lede">See how to keep SQL where it is, mirror it into <strong>Microsoft Fabric</strong>, and put a <strong>Data Agent</strong> to work answering real business questions with the data you already have. Watch it live, then build your own in person.</p>
+      <ul class="rsb-flow" aria-label="How it works">
+        <li>🗄️ Your SQL</li><li class="rsb-arrow" aria-hidden="true">→</li><li>🔁 Mirror</li><li class="rsb-arrow" aria-hidden="true">→</li><li>◈ Fabric</li><li class="rsb-arrow" aria-hidden="true">→</li><li>✨ Data Agent</li>
+      </ul>
+      <div class="rsb-nos" aria-label="What this is not"><span>No migration</span><span>No application rewrite</span><span>No big-bang project</span></div>
+    </header>
+    <div class="events rsb-cards">
+      <div class="event-card rsb-card rsb-card--1" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-16T20:00:00Z" data-end="2026-12-16T21:00:00Z" data-search="your sql data knows the answer now you can ask it fabric sql data agents live webinar step 1 see it mirror sql into microsoft fabric data agent plain english business questions no migration cameron battagler principal architect microsoft teams briefing virtual webinar december 16 data analytics">
+        <div class="rsb-bar"><span>STEP_1 · webinar.reg</span><span class="rsb-btns" aria-hidden="true"><i>_</i><i>✕</i></span></div>
+        <div class="rsb-body">
+          <div class="rsb-step" aria-hidden="true">01</div>
+          <span class="event-tag tag-briefing" style="align-self:flex-start">Live Webinar</span>
+          <h3>See it: SQL mirrored into Fabric, live</h3>
+          <div class="event-meta"><span class="icon">📅</span> <span class="event-time" data-start="2026-12-16T20:00:00Z" data-end="2026-12-16T21:00:00Z"></span></div>
+          <div class="event-meta event-meta-sub"><span class="icon">💻</span> Online · 60 min · Microsoft Teams · Free</div>
+          <ul class="rsb-list" aria-label="What you will see">
+            <li>Live demo: SQL data mirrored into Fabric while your source system stays put</li>
+            <li>A Data Agent answering real business questions in plain English</li>
+            <li>Questions teams in insurance, retail, manufacturing, healthcare and financial services can start answering</li>
+            <li>How to pick one database and a handful of high-value questions to prove value fast</li>
+          </ul>
+          <div class="rsb-host"><span class="rsb-avatar" aria-hidden="true">CB</span><span><b>Cameron Battagler</b>Principal Architect · Microsoft<br>Recording shared with everyone who registers</span></div>
+          <div class="card-actions"><a class="btn rsb-cta" href="https://msit.events.teams.microsoft.com/event/msit.ef7a9e7b-c1ad-46d8-b7e0-38aa8c84072d@72f988bf-86f1-41af-91ab-2d7cd011db47?source=copyLinkOneEventsShareDialog" target="_blank" rel="noopener" aria-label="Register for the Your SQL Data Knows the Answer webinar on December 16">Register for the webinar <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      <div class="event-card event-card--multi rsb-card rsb-card--2" data-type="Workshop" data-modality="In-Person" data-month="1" data-search="data agent roadshow 2027 in-person hands-on full day workshop step 2 build it fabric sql data agent mirror your own sql database working data agent prototype washington dc arlington va new york city times square january 26 january 28 waitlist vote for your city microsoft office workshop in-person">
+        <div class="rsb-bar"><span>STEP_2 · roadshow.list</span><span class="rsb-btns" aria-hidden="true"><i>_</i><i>✕</i></span></div>
+        <div class="rsb-body">
+          <div class="rsb-step" aria-hidden="true">02</div>
+          <span class="event-tag tag-workshop" style="align-self:flex-start">In-Person Roadshow · 2027</span>
+          <h3>Build it: your first Data Agent, in one day</h3>
+          <div class="event-meta event-meta-sub"><span class="icon">📍</span> Hands-on · 2 cities <span class="dot">·</span> Microsoft Office · Free</div>
+          <ul class="rsb-list" aria-label="What you will do">
+            <li>Mirror your own SQL database into Fabric with Microsoft experts beside you</li>
+            <li>Create, teach, test and publish a Data Agent on your own data</li>
+            <li>Leave with a working prototype and clear next steps</li>
+          </ul>
+          <ul class="session-list" aria-label="Roadshow stops">
+            <li data-month="1" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2027-01-26T14:00:00Z" data-end="2027-01-26T22:00:00Z"></span><span class="session-loc">📍 Washington, DC (Arlington, VA)</span><span class="session-addr">Microsoft Office · 1300 Wilson Blvd, 14th Floor</span></span><a class="btn btn--sm" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbRwS7x2Af2XVDmGuTe6uEW4pUMEJYS0Q3SDhSWjI5VzI3UjYxSTRJTkRLQS4u&amp;route=shorturl" target="_blank" rel="noopener">Join waitlist</a></li>
+            <li data-month="1" data-modality="In-Person"><span class="session-when"><span class="session-time" data-start="2027-01-28T14:00:00Z" data-end="2027-01-28T22:00:00Z"></span><span class="session-loc">📍 New York City</span><span class="session-addr">Microsoft Office · 11 Times Square, 7th Floor</span></span><a class="btn btn--sm" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbRwS7x2Af2XVDmGuTe6uEW4pUMEJYS0Q3SDhSWjI5VzI3UjYxSTRJTkRLQS4u&amp;route=shorturl" target="_blank" rel="noopener">Join waitlist</a></li>
+          </ul>
+          <p class="rsb-tba"><b>Stop 03 · ???</b>Want the roadshow near you? Join the waitlist and vote for your city. Enough votes and we pack our bags.</p>
+          <div class="card-actions"><a class="btn rsb-cta" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbRwS7x2Af2XVDmGuTe6uEW4pUMEJYS0Q3SDhSWjI5VzI3UjYxSTRJTkRLQS4u&amp;route=shorturl" target="_blank" rel="noopener" aria-label="Join the 2027 Data Agent Roadshow waitlist">Join the roadshow waitlist <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+    <p class="rsb-foot">✦ Step 1 = <b>see it</b>. Step 2 = <b>build it</b>. Seats are limited, so sign up for both. ✦</p>
+  </div>
+</section>
+<script>
+/* Fabric x SQL Data Agents band: once the webinar has ended its button reads "Session ended" (the card then hides with the other past events) */
+(function () {
+  var card = document.querySelector('.rsb-card--1');
+  if (!card) return;
+  function tick() {
+    var end = new Date(card.dataset.end);
+    if (isNaN(end.getTime()) || new Date() < end) return;
+    card.classList.add('event-card--past');
+    var btn = card.querySelector('.rsb-cta');
+    if (btn) btn.textContent = 'Session ended';
+  }
+  tick(); setInterval(tick, 60000);
+})();
+</script>
+
 <section class="lsh-band" id="lift-and-shift-happens" aria-labelledby="lsh-title">
   <div class="container">
     <div class="lsh-layout">
       <div class="lsh-copy">
-        <span class="lsh-eyebrow"><span class="lsh-new">New</span>SQL series · Episode 1 · Live webinar</span>
+        <span class="lsh-eyebrow"><span class="lsh-new">On demand</span>SQL series · Episode 1 · Webinar recording</span>
         <h2 class="lsh-title" id="lsh-title"><span class="lsh-t1">Lift and Shift Happens:</span> <span class="lsh-t2">SQL Server Migration War Stories</span></h2>
         <p class="lsh-intro">Every SQL Server migration plan looks great on a slide. Then someone finds the linked server nobody documented, a CLR assembly from 2009, and an Agent job that only runs on the last Tuesday of the quarter.</p>
         <p class="lsh-intro">Cameron Battagler sits down with <strong>David Pless</strong>, Principal Product Manager for SQL and Migration at Microsoft, to trade technical war stories from real migrations.</p>
@@ -1071,14 +1241,12 @@ document.addEventListener('DOMContentLoaded', function () {
         <p class="lsh-warn"><strong>Fair warning:</strong> this is not a marketing slide session. It’s for DBAs, architects and engineers who want to get into the weeds. Bring your hardest questions and your weirdest SQL Server.</p>
       </div>
       <div class="events">
-        <div class="event-card event-card--lsh" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-09T20:00:00Z" data-end="2026-12-09T21:00:00Z" data-search="lift and shift happens sql server migration war stories sql series episode 1 david pless cameron battagler principal product manager sql migration azure vms managed instance sql database hyperscale compatibility gaps assessment right-sizing online offline cutover modernization dba architects engineers briefing virtual webinar microsoft teams december 9">
-          <div class="lsh-date" aria-hidden="true"><span class="m">DEC</span><span class="d">9</span><span class="w">WED</span></div>
-          <span class="event-tag lsh-tag">Live Webinar</span>
+        <div class="event-card event-card--lsh" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-09T20:00:00Z" data-end="2026-12-09T21:00:00Z" data-recording="https://msit.events.teams.microsoft.com/event/msit.c4218463-23bb-4b4a-80b2-d4c7d49528ae@72f988bf-86f1-41af-91ab-2d7cd011db47" data-search="lift and shift happens sql server migration war stories sql series episode 1 david pless cameron battagler principal product manager sql migration azure vms managed instance sql database hyperscale compatibility gaps assessment right-sizing online offline cutover modernization dba architects engineers briefing virtual webinar recording on demand microsoft teams">
+          <span class="event-tag lsh-tag">Webinar Recording</span>
           <div class="lite-series">SQL series · <strong>Episode 1</strong></div>
           <h3 class="lsh-sr">Lift and Shift Happens: SQL Server Migration War Stories</h3>
           <div class="lsh-countdown"><span class="cd-dot" aria-hidden="true"></span><span class="cd-text">Registration open</span></div>
-          <div class="event-meta"><span class="icon">📅</span> <span class="event-time" data-start="2026-12-09T20:00:00Z" data-end="2026-12-09T21:00:00Z"></span></div>
-          <div class="event-meta event-meta-sub"><span class="icon">💻</span> Online · 60 min · Free, open to everyone</div>
+          <div class="event-meta event-meta-sub"><span class="icon">💻</span> On demand · 60 min · Free, open to everyone</div>
           <div class="lsh-presenter">
             <span class="lsh-avatar" aria-hidden="true">DP</span>
             <div class="lsh-who"><b>David Pless</b><span>Principal Product Manager, SQL and Migration · Microsoft</span><span class="lsh-with">In conversation with Cameron Battagler</span></div>
@@ -1090,27 +1258,30 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </section>
 <script>
-/* Lift and Shift Happens: the ticket's date badge and countdown follow the visitor's own time zone (refreshes every minute) */
+/* Lift and Shift Happens: the session has run, so the card shows as a recording ("View recording"); before the session it still counts down in the visitor's own time zone */
 (function () {
   var card = document.querySelector('.event-card--lsh');
   if (!card) return;
   var start = new Date(card.dataset.start), end = new Date(card.dataset.end || card.dataset.start);
   if (isNaN(start.getTime())) return;
-  var badge = card.querySelector('.lsh-date');
-  if (badge) {
-    badge.querySelector('.m').textContent = start.toLocaleDateString(undefined, { month: 'short' }).replace('.', '').toUpperCase();
-    badge.querySelector('.d').textContent = String(start.getDate());
-    badge.querySelector('.w').textContent = start.toLocaleDateString(undefined, { weekday: 'short' }).replace('.', '').toUpperCase();
-  }
-  var pill = card.querySelector('.lsh-countdown'), txt = pill && pill.querySelector('.cd-text'), btn = card.querySelector('.lsh-cta');
+  var pill = card.querySelector('.lsh-countdown'), txt = pill && pill.querySelector('.cd-text'), btn = card.querySelector('.lsh-cta'), rec = card.dataset.recording;
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function tick() {
     var now = new Date();
     if (now >= end) {
       card.classList.add('event-card--past');
-      if (txt) txt.textContent = 'This session has ended';
-      pill.classList.add('is-over'); pill.classList.remove('is-live');
-      if (btn) btn.textContent = 'Session ended';
+      if (pill) { pill.classList.add('is-over'); pill.classList.remove('is-live'); }
+      if (rec) {
+        if (txt) txt.textContent = 'Recording available';
+        if (btn) {
+          btn.textContent = 'View recording';
+          btn.href = rec; btn.target = '_blank'; btn.rel = 'noopener'; btn.classList.add('btn--rec');
+          btn.setAttribute('aria-label', 'View recording for Lift and Shift Happens: SQL Server Migration War Stories');
+        }
+      } else {
+        if (txt) txt.textContent = 'This session has ended';
+        if (btn) btn.textContent = 'Session ended';
+      }
       return;
     }
     if (now >= start) { if (txt) txt.textContent = 'Live now'; pill.classList.add('is-live'); return; }
@@ -1171,8 +1342,8 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="duo-stage">
       <svg class="duo-net" viewBox="0 0 360 300" aria-hidden="true" focusable="false"><g fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"><path d="M30 220 110 160 190 190 260 110 330 150M110 160 120 70 210 40 260 110M190 190 250 250 330 230M30 220 70 275M120 70 60 40M210 40 300 30M330 150 330 230"/><circle cx="260" cy="110" r="14" opacity=".7"/></g><g fill="#fff"><circle cx="30" cy="220" r="3.5"/><circle cx="110" cy="160" r="5"/><circle cx="190" cy="190" r="3.5"/><circle cx="260" cy="110" r="6"/><circle cx="330" cy="150" r="3.5"/><circle cx="120" cy="70" r="4"/><circle cx="210" cy="40" r="3.5"/><circle cx="250" cy="250" r="4"/><circle cx="330" cy="230" r="3.5"/><circle cx="70" cy="275" r="3"/><circle cx="60" cy="40" r="3"/><circle cx="300" cy="30" r="3"/></g></svg>
       <!-- data-start is UTC (2 PM Eastern); the script below shows each part's date and time in the visitor's time zone.
-           When a part's recording is posted, add data-recording="URL" to its card and it switches to "View recording". -->
-      <div class="event-card duo-panel duo-panel--1" data-type="Briefing" data-modality="Virtual" data-month="10" data-partner="ProArch" data-recording="https://www.proarch.com/events/webinar-ondemand-building-the-trusted-data-foundation-for-enterprise-agents" data-start="2026-10-28T18:00:00Z" data-search="build enterprise ai agents with fabric and foundry two-part webinar series proarch microsoft part 1 webinar 01 microsoft fabric building the data foundation for enterprise ai contract intelligence fragmented enterprise data ai-ready foundation copilots agents onelake lakehouse warehouse semantic models kpis relationships rules power bi copilot fabric data agents natural language governed foundation venkatesh rajupalepu swathi priya mannepalli briefing virtual webinar october 28 data analytics partner">
+           Both parts are filed under past events: data-past-recording keeps the "View recording" link but, unlike data-recording, lets "Hide past events" hide the band. -->
+      <div class="event-card duo-panel duo-panel--1" data-type="Briefing" data-modality="Virtual" data-month="10" data-partner="ProArch" data-past-recording="https://www.proarch.com/events/webinar-ondemand-building-the-trusted-data-foundation-for-enterprise-agents" data-start="2026-10-28T18:00:00Z" data-search="build enterprise ai agents with fabric and foundry two-part webinar series proarch microsoft part 1 webinar 01 microsoft fabric building the data foundation for enterprise ai contract intelligence fragmented enterprise data ai-ready foundation copilots agents onelake lakehouse warehouse semantic models kpis relationships rules power bi copilot fabric data agents natural language governed foundation venkatesh rajupalepu swathi priya mannepalli briefing virtual webinar october 28 data analytics partner">
         <div class="duo-top">
           <span class="duo-part">Part 1 of 2</span>
           <span class="duo-prod">Microsoft Fabric</span>
@@ -1199,7 +1370,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="card-actions"><a class="btn duo-cta" href="https://www.proarch.com/events/microsoft-fabric-foundry-ai-agents-webinar?utm_campaign=53802148-ProArch%20AI-Services&amp;utm_source=Microsoft%20Sellers&amp;utm_medium=Microsoft%20Sellers" target="_blank" rel="noopener" aria-label="Save my seat: register for Part 1, Building the Data Foundation for Enterprise AI">Save my seat <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="duo-bridge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="duo-arrow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a7a69"/><stop offset="1" stop-color="#4a35c4"/></linearGradient></defs><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="url(#duo-arrow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="event-card duo-panel duo-panel--2" data-type="Training" data-modality="Virtual" data-month="11" data-partner="ProArch" data-recording="https://www.proarch.com/events/microsoft-fabric-foundry-ai-agents-webinar-part-2" data-start="2026-11-18T19:00:00Z" data-search="build enterprise ai agents with fabric and foundry two-part webinar series proarch microsoft part 2 webinar 02 microsoft foundry turning enterprise data into an intelligent ai agent azure ai foundry fabric iq foundry agents semantic models ontologies fabric data agents business context enterprise knowledge tools governance identity security observability human approval governed actions venkatesh rajupalepu pj bhakta srinivas kasu training virtual webinar november 18 partner">
+      <div class="event-card duo-panel duo-panel--2" data-type="Training" data-modality="Virtual" data-month="11" data-partner="ProArch" data-past-recording="https://www.proarch.com/events/microsoft-fabric-foundry-ai-agents-webinar-part-2" data-start="2026-11-18T19:00:00Z" data-search="build enterprise ai agents with fabric and foundry two-part webinar series proarch microsoft part 2 webinar 02 microsoft foundry turning enterprise data into an intelligent ai agent azure ai foundry fabric iq foundry agents semantic models ontologies fabric data agents business context enterprise knowledge tools governance identity security observability human approval governed actions venkatesh rajupalepu pj bhakta srinivas kasu training virtual webinar november 18 partner">
         <div class="duo-top">
           <span class="duo-part">Part 2 of 2</span>
           <span class="duo-prod">Microsoft Foundry</span>
@@ -1251,7 +1422,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function tick() {
     var now = new Date();
     parts.forEach(function (x) {
-      var over = now >= x.end, live = !over && now >= x.start, rec = !!x.card.dataset.recording;
+      var over = now >= x.end, live = !over && now >= x.start, rec = !!(x.card.dataset.recording || x.card.dataset.pastRecording);
       if (over) x.card.classList.add('event-card--past');
       if (x.txt) {
         if (over) x.txt.textContent = rec ? 'On demand' : 'This session has ended';
@@ -1518,20 +1689,18 @@ document.addEventListener('DOMContentLoaded', function () {
       <p>Site Reliability Engineering, reimagined with agentic AI. This two-part series takes you from first principles to a hands-on technical deep dive — see how Azure SRE Agent investigates, diagnoses, and helps remediate incidents, and what it takes to run it responsibly in the enterprise.</p>
     </div>
     <div class="events events--pair">
-      <div class="event-card event-card--lite" data-type="Briefing" data-modality="Virtual" data-month="10" data-recording="https://microsoft-my.sharepoint.com/personal/jubryant_microsoft_com1/_layouts/15/stream.aspx?id=%2Fpersonal%2Fjubryant%5Fmicrosoft%5Fcom1%2FDocuments%2FRecordings%2FAzure%20SRE%20Agent%20Series%20Reliability%2C%20Reimagined%20with%20Agentic%20AI%20%2D%20Part%201%20%E2%80%94%20Azure%20SRE%20Agent%20Fundamentals%2D20261015%5F180229UTC%2DMeeting%20Recording%2Emp4&amp;referrer=StreamWebApp%2EWeb&amp;referrerScenario=AddressBarCopied%2Eview%2Eed5e7c96%2D1890%2D4115%2D9df0%2Dc4b1120ba972&amp;share=cQpQsjfbeWAMRakYdetfOEY%2DEgUD8OTq6%5FpibenRvWW6PX16ag" data-search="azure sre agent series reliability reimagined with agentic ai part 1 fundamentals site reliability engineering it operations incident investigation diagnosis remediation firefighting hybrid integrations security governance permissions consumption ben magazino harry arce dan kraft briefing virtual webinar october 15">
+      <div class="event-card event-card--lite" data-type="Briefing" data-modality="Virtual" data-month="10" data-recording="https://microsoft-my.sharepoint.com/personal/jubryant_microsoft_com1/_layouts/15/stream.aspx?id=%2Fpersonal%2Fjubryant%5Fmicrosoft%5Fcom1%2FDocuments%2FRecordings%2FAzure%20SRE%20Agent%20Series%20Reliability%2C%20Reimagined%20with%20Agentic%20AI%20%2D%20Part%201%20%E2%80%94%20Azure%20SRE%20Agent%20Fundamentals%2D20261015%5F180229UTC%2DMeeting%20Recording%2Emp4&amp;referrer=StreamWebApp%2EWeb&amp;referrerScenario=AddressBarCopied%2Eview%2Eed5e7c96%2D1890%2D4115%2D9df0%2Dc4b1120ba972&amp;share=cQpQsjfbeWAMRakYdetfOEY%2DEgUD8OTq6%5FpibenRvWW6PX16ag" data-search="azure sre agent series reliability reimagined with agentic ai part 1 fundamentals site reliability engineering it operations incident investigation diagnosis remediation firefighting hybrid integrations security governance permissions consumption ben magazino harry arce dan kraft briefing virtual webinar">
         <span class="event-tag tag-briefing">Azure Webinar</span>
         <div class="lite-series">Part 1 of 2 · <strong>Azure SRE Agent Series</strong></div>
         <h3>Azure SRE Agent Fundamentals</h3>
-        <div class="event-meta"><span class="icon">📅</span> <span class="event-time" data-start="2026-10-15T18:00:00Z" data-end="2026-10-15T19:15:00Z"></span></div>
         <div class="event-meta event-meta-sub"><span class="icon">💻</span> Virtual · 75 min · Ben Magazino, Harry Arce &amp; Dan Kraft</div>
         <p>An introduction to how agentic AI is reshaping IT operations and Site Reliability Engineering — moving teams from reactive firefighting to AI-assisted investigation, diagnosis, and recommended remediation. Watch the agent work an issue end to end, then explore responsible enterprise adoption: hybrid scenarios, integrations, security, governance, and choosing a strong first use case. Closes with live Q&amp;A.</p>
         <div class="card-actions"><a class="btn" href="https://msit.events.teams.microsoft.com/event/msit.11201954-bb9a-4d5a-a8bd-45d2fdf3d4a6@72f988bf-86f1-41af-91ab-2d7cd011db47?source=copyLinkOneEventsShareDialog" target="_blank" rel="noopener">Register</a></div>
       </div>
-      <div class="event-card event-card--lite" data-type="Training" data-modality="Virtual" data-month="10" data-recording="https://microsoft-my.sharepoint.com/personal/jubryant_microsoft_com1/_layouts/15/stream.aspx?id=%2Fpersonal%2Fjubryant%5Fmicrosoft%5Fcom1%2FDocuments%2FRecordings%2FAzure%20SRE%20Agent%20Series%20Reliability%2C%20Reimagined%20with%20Agentic%20AI%20%2D%20Part%202%20%E2%80%94%20Azure%20SRE%20Agent%20Technical%20Deep%20Dive%2D20261029%5F180305UTC%2DMeeting%20Recording%2Emp4&amp;referrer=StreamWebApp%2EWeb&amp;referrerScenario=AddressBarCopied%2Eview%2E244ffc62%2Dce98%2D441f%2Dbbe5%2D44ad517e93ee&amp;share=cQpX8WjhK667QaOEg132H2DDEgUDb1M5P2l3BOVtSjmGUp0gRw" data-search="azure sre agent series reliability reimagined with agentic ai part 2 technical deep dive architecture guardrails permissions networking data residency governance incident lifecycle detection investigation diagnosis remediation mcp servers apis scripts tools session insights human in the loop observability ben magazino harry arce dan kraft training virtual webinar october 29">
+      <div class="event-card event-card--lite" data-type="Training" data-modality="Virtual" data-month="10" data-recording="https://microsoft-my.sharepoint.com/personal/jubryant_microsoft_com1/_layouts/15/stream.aspx?id=%2Fpersonal%2Fjubryant%5Fmicrosoft%5Fcom1%2FDocuments%2FRecordings%2FAzure%20SRE%20Agent%20Series%20Reliability%2C%20Reimagined%20with%20Agentic%20AI%20%2D%20Part%202%20%E2%80%94%20Azure%20SRE%20Agent%20Technical%20Deep%20Dive%2D20261029%5F180305UTC%2DMeeting%20Recording%2Emp4&amp;referrer=StreamWebApp%2EWeb&amp;referrerScenario=AddressBarCopied%2Eview%2E244ffc62%2Dce98%2D441f%2Dbbe5%2D44ad517e93ee&amp;share=cQpX8WjhK667QaOEg132H2DDEgUDb1M5P2l3BOVtSjmGUp0gRw" data-search="azure sre agent series reliability reimagined with agentic ai part 2 technical deep dive architecture guardrails permissions networking data residency governance incident lifecycle detection investigation diagnosis remediation mcp servers apis scripts tools session insights human in the loop observability ben magazino harry arce dan kraft training virtual webinar">
         <span class="event-tag tag-training">Azure Webinar</span>
         <div class="lite-series">Part 2 of 2 · <strong>Azure SRE Agent Series</strong></div>
         <h3>Azure SRE Agent Technical Deep Dive</h3>
-        <div class="event-meta"><span class="icon">📅</span> <span class="event-time" data-start="2026-10-29T18:00:00Z" data-end="2026-10-29T19:15:00Z"></span></div>
         <div class="event-meta event-meta-sub"><span class="icon">💻</span> Virtual · 75 min · Ben Magazino, Harry Arce &amp; Dan Kraft</div>
         <p>A demonstration-driven deep dive into how Azure SRE Agent actually operates. Explore the architecture and guardrails that make it enterprise-ready — permissions, networking, data residency, and governance — then follow one incident through its full lifecycle. See how to extend the agent with MCP servers, APIs, and tools, and operationalize it day to day with human-in-the-loop review and Session Insights. Closes with live Q&amp;A.</p>
         <div class="card-actions"><a class="btn" href="https://msit.events.teams.microsoft.com/event/msit.9c9bc8ea-3cef-497e-b023-1c1153aec21b@72f988bf-86f1-41af-91ab-2d7cd011db47?source=copyLinkOneEventsShareDialog" target="_blank" rel="noopener">Register</a></div>
@@ -3732,9 +3901,9 @@ window.smecSessions = {
   var now = new Date();
   function isPast(s, e) { var c = e ? new Date(e) : new Date(s); return !isNaN(c.getTime()) && c < now; }
   document.querySelectorAll('.event-card--spotlight, .event-card--lite, .duo-panel').forEach(function (card) {
-    var rec = card.dataset.recording;
+    var rec = card.dataset.recording || card.dataset.pastRecording;
     var t = card.querySelector('.event-time[data-start]');
-    var past = t && isPast(t.dataset.start, t.dataset.end);
+    var past = (t && isPast(t.dataset.start, t.dataset.end)) || (card.classList.contains('duo-panel') && card.dataset.start && isPast(card.dataset.start, card.dataset.end));
     if (!rec && !past) return;
     card.classList.add('event-card--past');
     var btn = card.querySelector('.card-actions .btn');
