@@ -648,7 +648,7 @@
         <ul>
           <li>Full SQL Server instance running on a Windows or Linux VM in Azure</li>
           <li>You manage the OS, patching, backups, HA, and the SQL Server engine</li>
-          <li>Full SQL Server engine control; feature availability depends on the selected SQL Server version and edition</li>
+          <li>Full SQL Server engine control; feature availability depends on the OS, SQL Server version, and edition</li>
         </ul>
 
         <h4 class="vm-accent">Best For</h4>
@@ -661,8 +661,8 @@
         <ul>
           <li>Migrating on-prem SQL Server with zero code changes</li>
           <li>Workloads requiring OS-level access or custom agents</li>
-          <li>Apps using SQL Server features unavailable in PaaS (FILESTREAM, linked servers to non-SQL sources, etc.)</li>
-          <li>Running SSIS, SSRS, or SSAS alongside the engine</li>
+          <li>Apps using SQL Server features unavailable in PaaS (such as FILESTREAM or linked servers to non-SQL sources on Windows)</li>
+          <li>Running SSIS, SSRS, or SSAS alongside the engine on a compatible OS</li>
         </ul>
 
         <h4 class="vm-accent">Operational Profile</h4>
@@ -712,7 +712,7 @@
         <div class="meter-group">
           <div class="meter-label"><span>Your Management Effort</span><span>Low–Medium</span></div>
           <div class="meter"><div class="meter-fill mi-fill" style="width:35%"></div></div>
-          <div class="meter-label"><span>SQL Compatibility</span><span>Near 100%</span></div>
+          <div class="meter-label"><span>SQL Compatibility</span><span>High, with differences</span></div>
           <div class="meter"><div class="meter-fill mi-fill" style="width:95%"></div></div>
           <div class="meter-label"><span>Scaling Flexibility</span><span>Medium</span></div>
           <div class="meter"><div class="meter-fill mi-fill" style="width:60%"></div></div>
@@ -781,8 +781,8 @@
         <tbody>
           <tr>
             <td>SQL Server Compatibility</td>
-            <td><span class="check">✔ Full engine (version and edition dependent)</span></td>
-            <td><span class="check">✔ Near 100% with the latest SQL Server Enterprise Edition</span></td>
+            <td><span class="check">✔ Full engine control (OS, version and edition dependent)</span></td>
+            <td><span class="check">✔ High compatibility; feature and update policy differences apply</span></td>
             <td><span class="partial">◐ Most database-scoped features</span></td>
           </tr>
           <tr>
@@ -805,13 +805,13 @@
           </tr>
           <tr>
             <td>Linked Servers</td>
-            <td><span class="check">✔ Any provider</span></td>
+            <td><span class="partial">◐ Supported providers depend on OS</span></td>
             <td><span class="partial">◐ SQL Server, Azure SQL and Synapse SQL pools</span></td>
             <td><span class="no">✘ No</span></td>
           </tr>
           <tr>
             <td>CLR / .NET Integration</td>
-            <td><span class="check">✔ Unrestricted</span></td>
+            <td><span class="partial">◐ OS and SQL Server configuration restrictions apply</span></td>
             <td><span class="partial">◐ Assemblies from binary; restrictions apply</span></td>
             <td><span class="no">✘ No</span></td>
           </tr>
@@ -855,7 +855,7 @@
             <td>Serverless Tier</td>
             <td><span class="no">✘ No</span></td>
             <td><span class="no">✘ No</span></td>
-            <td><span class="check">✔ Yes (auto-pause in General Purpose; Hyperscale preview)</span></td>
+            <td><span class="check">✔ General Purpose and Hyperscale (Hyperscale auto-pause is preview)</span></td>
           </tr>
           <tr>
             <td>Geo-Replication</td>
@@ -865,7 +865,7 @@
           </tr>
           <tr>
             <td>Max Database Size</td>
-            <td>256 TB (disk dependent)</td>
+            <td>Up to 524,272 TB engine limit; VM and storage limits apply</td>
             <td>up to 32 TB (Next-gen GP)</td>
             <td>128 TB (Hyperscale)</td>
           </tr>
@@ -883,7 +883,7 @@
 
       <!-- Q1 -->
       <div class="flow-step">
-        <div class="flow-node flow-question">❶ Do you need OS-level access, SSIS/SSRS/SSAS, or unsupported SQL features?</div>
+        <div class="flow-node flow-question">❶ Do you need OS-level access, co-located SSIS/SSRS/SSAS, or SQL features unsupported in PaaS?</div>
         <div class="flow-branches">
           <div class="flow-branch">
             <div class="flow-connector"></div>
@@ -969,7 +969,7 @@
       <div class="scenario-card mi-border">
         <div class="sc-label">Azure SQL Managed Instance</div>
         <h3>Regulated Industry Migration</h3>
-        <p>A financial services firm needs VNet isolation, no public endpoints, and almost 100% SQL compatibility. Azure SQL Managed Instance checks every box with minimal re-architecture.</p>
+        <p>A financial services firm needs VNet isolation, no public endpoints, and high SQL Server compatibility. Azure SQL Managed Instance can be a fit after validating feature compatibility.</p>
       </div>
 
       <div class="scenario-card db-border">
@@ -1008,7 +1008,7 @@
           <li>vCores + service tier (GP, Next-gen GP, or BC)</li>
           <li>Storage (per GB provisioned)</li>
           <li>SQL license included (or AHB discount)</li>
-          <li>Backup storage (included up to 100% of instance size)</li>
+          <li>PITR backup storage included up to configured maximum data size; LTR is separate</li>
           <li>No OS/infra costs</li>
         </ul>
       </div>
