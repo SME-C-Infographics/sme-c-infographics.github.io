@@ -556,6 +556,7 @@
   .rsb-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px; border: 3px solid var(--rsb-ink); background: var(--rsb-yellow); color: var(--rsb-ink); font-family: var(--rsb-mono); font-size: 12.5px; font-weight: 700; box-shadow: 4px 4px 0 var(--rsb-ink); }
   .rsb-pill b { background: var(--rsb-ink); color: var(--rsb-yellow); padding: 3px 9px; font-size: 11.5px; letter-spacing: 0.08em; }
   .rsb-pill span { padding-right: 8px; letter-spacing: 0.02em; }
+  .rsb-pill .rsb-pill-w { padding-right: 0; }
   .rsb-title { margin: 28px 0 20px; font-family: var(--rsb-display); font-stretch: condensed; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.95; font-size: clamp(32px, 4.3vw, 52px); color: #fff; }
   .rsb-title .rsb-hl { display: inline-block; margin-top: 10px; padding: 3px 12px 0; color: var(--rsb-ink); background: var(--rsb-mint); border: 3px solid var(--rsb-ink); box-shadow: 1px 1px 0 var(--rsb-ink),2px 2px 0 var(--rsb-ink),3px 3px 0 var(--rsb-ink),4px 4px 0 var(--rsb-ink),5px 5px 0 var(--rsb-ink),6px 6px 0 var(--rsb-ink); transform: rotate(-1.5deg); }
   .rsb-lede { max-width: 700px; margin: 0 auto; font-size: 18px; line-height: 1.6; color: #e2d8ff; }
@@ -629,8 +630,18 @@
   .rsb-band .event-card.rsb-card--1 .event-tag { background: #86dcff; }
   .rsb-band .event-card.rsb-card--2 .event-tag { background: #ff6af2; }
   .rsb-band:not(:has(.event-card:not(.card-hidden))) { display: none; }
-  body.hide-past .rsb-band:not(:has(.event-card:not(.event-card--past))) { display: none; }
-  .rsb-band:has(.rsb-card--1.card-hidden) .rsb-card--2::before, body.hide-past .rsb-band:has(.rsb-card--1.event-card--past) .rsb-card--2::before { display: none; }
+  /* The webinar card turns into a recording when it ends and then stays: it is exempt from "Hide past events", so the band stays up too */
+  body.hide-past .rsb-card--1.event-card--past[data-recording]:not(.card-hidden) { display: flex; }
+  .rsb-foot [hidden] { display: none; }
+  .rsb-card--1.is-recording .rsb-when { display: none; }
+  .rsb-band .event-card.rsb-card--1.is-recording .event-tag { background: #ffe29a; }
+  .rsb-band .event-card--past.rsb-card--1 .btn.rsb-cta.btn--rec { background: var(--rsb-pink); color: var(--rsb-ink); box-shadow: 5px 5px 0 var(--rsb-ink); pointer-events: auto; cursor: pointer; }
+  .rsb-band .event-card--past.rsb-card--1 .btn.rsb-cta.btn--rec:hover { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--rsb-ink); }
+  .rsb-band .rsb-card--1 .btn.btn--rec::before { content: ''; flex: 0 0 auto; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+  /* once the roadshow dates have all passed (and past events are hidden) its closing line goes away */
+  body.hide-past .rsb-band:has(.rsb-card--2.event-card--past) .rsb-foot { display: none; }
+  body.hide-past .rsb-band:not(:has(.event-card:not(.event-card--past), .event-card[data-recording])) { display: none; }
+  .rsb-band:has(.rsb-card--1.card-hidden) .rsb-card--2::before, body.hide-past .rsb-band:has(.rsb-card--2.event-card--past) .rsb-card--2::before { display: none; }
   .rsb-band:has(.rsb-card--2.card-hidden) .rsb-flow, .rsb-band:has(.rsb-card--2.card-hidden) .rsb-foot { display: none; }
   @media (max-width: 920px) { .rsb-band .events.rsb-cards { gap: 52px; } .rsb-card--2::before { left: 50%; top: -52px; margin: 0 0 0 -26px; } .rsb-band .event-card.rsb-card { flex-basis: 100%; max-width: 620px; } }
   @media (max-width: 640px) { .rsb-band { padding: 44px 0 52px; background-size: 64px 64px; } .rsb-body { padding: 18px 16px 20px; } .rsb-step { font-size: 60px; } .rsb-body h3 { font-size: 26px; } .rsb-lede { font-size: 16px; } }
@@ -661,7 +672,7 @@
   .lsh-topics .lsh-ic { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; font-size: 15px; background: rgba(255,185,0,0.16); }
   .lsh-warn { margin: 0; max-width: 600px; padding: 4px 0 4px 16px; border-left: 3px solid #ffb900; font-size: 15px; line-height: 1.55; color: #ffe9b0; }
   .lsh-band .events { display: block; margin: 0; }
-  .event-card.event-card--lsh { position: relative; padding: 28px 28px 26px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: #fff; background: linear-gradient(90deg, #ffb900, #ff6b9d) top left / 100% 6px no-repeat, rgba(255,255,255,0.08); box-shadow: 0 30px 70px rgba(5,2,30,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .event-card.event-card--lsh { position: relative; padding: 36px 28px 26px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: #fff; background: linear-gradient(90deg, #ffb900, #ff6b9d) top left / 100% 6px no-repeat, rgba(255,255,255,0.08); box-shadow: 0 30px 70px rgba(5,2,30,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .event-card.event-card--lsh:hover { transform: none; box-shadow: 0 30px 70px rgba(5,2,30,0.55); }
   .event-card--lsh .lsh-date { position: absolute; top: -24px; right: 24px; width: 78px; text-align: center; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.4); }
   .event-card--lsh .lsh-date span { display: block; }
@@ -669,7 +680,7 @@
   .event-card--lsh .lsh-date .d { font-size: 34px; font-weight: 800; color: #1a1250; line-height: 1.1; padding-top: 4px; }
   .event-card--lsh .lsh-date .w { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #6b6890; padding-bottom: 7px; }
   .event-card--lsh .lsh-tag { background: rgba(255,185,0,0.16); color: #ffe29a; border: 1px solid rgba(255,185,0,0.4); }
-  .event-card--lsh .lite-series { font-size: 13px; color: #cfc9f0; margin-bottom: 14px; }
+  .event-card--lsh .lite-series { font-size: 13px; color: #cfc9f0; margin-bottom: 14px; padding-right: 92px; }
   .event-card--lsh .lite-series strong { color: #fff; font-weight: 700; }
   .lsh-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .lsh-countdown { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 0 0 16px; padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #ffe29a; background: rgba(255,185,0,0.14); border: 1px solid rgba(255,185,0,0.4); }
@@ -695,6 +706,43 @@
     .lsh-new { animation: lshGlow 2.4s ease-in-out infinite; }
     .lsh-countdown:not(.is-over) .cd-dot { animation: lshPulse 1.8s ease-out infinite; }
   }
+
+  /* SQL series band: episode 1 is the hero, episodes 2 and 3 sit in a row beneath it. Every card flips itself to "View recording" once it ends (see the SQL series script) */
+  .event-card--lsh.is-recording .lsh-date, .event-card--lsh.is-recording .lsh-when { display: none; }
+  .event-card--lsh.is-recording .lite-series { padding-right: 0; }
+  .lsh-more { margin-top: 52px; }
+  .lsh-more-head { display: flex; align-items: center; gap: 14px; margin: 0 0 34px; font-size: 12.5px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #ffe29a; }
+  .lsh-more-head span { color: #cfc9f0; font-weight: 600; letter-spacing: 0.4px; text-transform: none; font-size: 13.5px; }
+  .lsh-more-head::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,226,154,0.5), transparent); }
+  .lsh-band .lsh-more .events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; margin: 0; }
+  .event-card.event-card--lsh.lsh-ep { padding: 38px 26px 24px; }
+  .event-card.event-card--lsh .lsh-ep-title { margin: 0 0 12px; font-size: 25px; line-height: 1.15; font-weight: 800; letter-spacing: -0.4px; color: #fff; text-wrap: balance; }
+  .lsh-ep-title span { display: block; }
+  .lsh-ep-title .t1 { width: fit-content; background: linear-gradient(90deg, #ffb900 0%, #ffd966 55%, #ff9fc8 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding-bottom: 0.1em; }
+  .lsh-ep-title .t2 { font-size: 0.74em; font-weight: 700; line-height: 1.2; letter-spacing: -0.2px; color: #fff; }
+  .event-card.event-card--lsh .lsh-ep-hook { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: #dcd6f7; }
+  .lsh-ep .lsh-topics { grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 18px; max-width: none; }
+  .lsh-ep .lsh-topics li { padding: 7px 11px; font-size: 13px; }
+  .lsh-ep .lsh-topics .lsh-ic { width: 26px; height: 26px; font-size: 13px; }
+  .lsh-ep .lsh-presenter { margin-bottom: 18px; padding: 11px 14px; }
+  .lsh-ep .lsh-avatar { width: 42px; height: 42px; font-size: 14px; }
+  @media (max-width: 860px) { .lsh-band .lsh-more .events { grid-template-columns: minmax(0, 620px); justify-content: center; } }
+  @media (max-width: 640px) { .lsh-more { margin-top: 40px; } .event-card.event-card--lsh .lsh-ep-title { font-size: 22px; } }
+
+  /* SQL series, dynamic layout: the next episode that has not ended is the hero (copy on the left, ticket on the right); every other episode drops into the
+     "Also in the SQL series" row. When all three have ended the hero goes away and the three recordings sit side by side as equals (.lsh--all). */
+  .lsh-layout[hidden], .lsh-copy[hidden], .lsh-all-head[hidden], .lsh-more-head[hidden] { display: none !important; }
+  .lsh-layout:has(.event-card.card-hidden) { display: none; }
+  .lsh-more:not(:has(.event-card:not(.card-hidden))) { display: none; }
+  .event-card--lsh:not(.lsh-ep) .lsh-ep-hook, .event-card--lsh:not(.lsh-ep) .lsh-topics { display: none; }
+  .event-card--lsh:not(.lsh-ep) .lsh-ep-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .lsh-all-head { max-width: 760px; margin: 0 0 40px; }
+  .lsh-all-head .lsh-intro { margin-bottom: 0; }
+  .lsh-band.lsh--all .lsh-more { margin-top: 0; }
+  .lsh-band.lsh--all .lsh-more .events { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 22px; }
+  .lsh-band.lsh--all .event-card.event-card--lsh .lsh-ep-title { font-size: 22px; }
+  @media (max-width: 1060px) { .lsh-band.lsh--all .lsh-more .events { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .lsh-band.lsh--all .lsh-more .events { grid-template-columns: minmax(0, 620px); justify-content: center; } }
   @keyframes lshGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,185,0,0.55); } 50% { box-shadow: 0 0 0 7px rgba(255,185,0,0); } }
   @keyframes lshPulse { 0% { box-shadow: 0 0 0 0 rgba(255,185,0,0.6); } 80%, 100% { box-shadow: 0 0 0 9px rgba(255,185,0,0); } }
   .lsh-band:not(:has(.event-card:not(.card-hidden))) { display: none; }
@@ -1379,23 +1427,23 @@ document.addEventListener('DOMContentLoaded', function () {
 <section class="rsb-band" id="sql-data-agent-roadshow" aria-labelledby="rsb-title">
   <div class="container">
     <header class="rsb-head">
-      <span class="rsb-pill"><b>NEW</b><span>FABRIC × SQL DATA AGENTS · LIVE WEBINAR + 2027 ROADSHOW</span></span>
+      <span class="rsb-pill"><b>NEW</b><span>FABRIC × SQL DATA AGENTS · <span class="rsb-pill-w">LIVE WEBINAR</span> + 2027 ROADSHOW</span></span>
       <h2 class="rsb-title" id="rsb-title">Your SQL data knows the answer.<br><span class="rsb-hl">Now you can ask it.</span></h2>
-      <p class="rsb-lede">See how to keep SQL where it is, mirror it into <strong>Microsoft Fabric</strong>, and put a <strong>Data Agent</strong> to work answering real business questions with the data you already have. Watch it live, then build your own in person.</p>
+      <p class="rsb-lede">See how to keep SQL where it is, mirror it into <strong>Microsoft Fabric</strong>, and put a <strong>Data Agent</strong> to work answering real business questions with the data you already have. <span class="rsb-lede-w">Watch it live</span>, then build your own in person.</p>
       <ul class="rsb-flow" aria-label="How it works">
         <li>🗄️ Your SQL</li><li class="rsb-arrow" aria-hidden="true">→</li><li>🔁 Mirror</li><li class="rsb-arrow" aria-hidden="true">→</li><li>◈ Fabric</li><li class="rsb-arrow" aria-hidden="true">→</li><li>✨ Data Agent</li>
       </ul>
       <div class="rsb-nos" aria-label="What this is not"><span>No migration</span><span>No application rewrite</span><span>No big-bang project</span></div>
     </header>
-    <div class="events rsb-cards">
-      <div class="event-card rsb-card rsb-card--1" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-16T20:00:00Z" data-end="2026-12-16T21:00:00Z" data-search="your sql data knows the answer now you can ask it fabric sql data agents live webinar step 1 see it mirror sql into microsoft fabric data agent plain english business questions no migration cameron battagler principal architect microsoft teams briefing virtual webinar december 16 data analytics">
+    <div class="events events--pair rsb-cards">
+      <div class="event-card rsb-card rsb-card--1" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-16T20:00:00Z" data-end="2026-12-16T21:00:00Z" data-recording="https://msit.events.teams.microsoft.com/event/msit.ef7a9e7b-c1ad-46d8-b7e0-38aa8c84072d@72f988bf-86f1-41af-91ab-2d7cd011db47" data-search="your sql data knows the answer now you can ask it fabric sql data agents live webinar step 1 see it mirror sql into microsoft fabric data agent plain english business questions no migration cameron battagler principal architect microsoft teams briefing virtual webinar december 16 data analytics">
         <div class="rsb-bar"><span>STEP_1 · webinar.reg</span><span class="rsb-btns" aria-hidden="true"><i>_</i><i>✕</i></span></div>
         <div class="rsb-body">
           <div class="rsb-step" aria-hidden="true">01</div>
-          <span class="event-tag tag-briefing" style="align-self:flex-start">Live Webinar</span>
+          <span class="event-tag tag-briefing rsb-tag1" style="align-self:flex-start">Live Webinar</span>
           <h3>See it: SQL mirrored into Fabric, live</h3>
-          <div class="event-meta"><span class="icon">📅</span> <span class="event-time" data-start="2026-12-16T20:00:00Z" data-end="2026-12-16T21:00:00Z"></span></div>
-          <div class="event-meta event-meta-sub"><span class="icon">💻</span> Online · 60 min · Microsoft Teams · Free</div>
+          <div class="event-meta rsb-when"><span class="icon">📅</span> <span class="event-time" data-start="2026-12-16T20:00:00Z" data-end="2026-12-16T21:00:00Z"></span></div>
+          <div class="event-meta event-meta-sub"><span class="icon">💻</span> <span class="rsb-fmt">Online · 60 min · Microsoft Teams · Free</span></div>
           <ul class="rsb-list" aria-label="What you will see">
             <li>Live demo: SQL data mirrored into Fabric while your source system stays put</li>
             <li>A Data Agent answering real business questions in plain English</li>
@@ -1427,50 +1475,81 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>
     </div>
-    <p class="rsb-foot">✦ Step 1 = <b>see it</b>. Step 2 = <b>build it</b>. Seats are limited, so sign up for both. ✦</p>
+    <p class="rsb-foot"><span class="rsb-foot-live">✦ Step 1 = <b>see it</b>. Step 2 = <b>build it</b>. Seats are limited, so sign up for both. ✦</span><span class="rsb-foot-rec" hidden>✦ Step 1 = <b>watch the recording</b>. Step 2 = <b>build it</b>. Seats are limited, so join the waitlist. ✦</span></p>
   </div>
 </section>
 <script>
-/* Fabric x SQL Data Agents band: once the webinar has ended its button reads "Session ended" (the card then hides with the other past events) */
+/* Fabric x SQL Data Agents band: once the webinar has ended its button turns into "View recording" (linked to the webinar's event page, where the
+   recording is posted), the date drops off, and the card stays on the page (it is never hidden by "Hide past events"). Re-checked every minute. */
 (function () {
   var card = document.querySelector('.rsb-card--1');
   if (!card) return;
+  var rec = card.dataset.recording;
   function tick() {
     var end = new Date(card.dataset.end);
     if (isNaN(end.getTime()) || new Date() < end) return;
-    card.classList.add('event-card--past');
-    var btn = card.querySelector('.rsb-cta');
-    if (btn) btn.textContent = 'Session ended';
+    card.classList.add('event-card--past', 'is-recording');
+    var tag = card.querySelector('.rsb-tag1'), fmt = card.querySelector('.rsb-fmt'), btn = card.querySelector('.rsb-cta');
+    if (tag) tag.textContent = 'Webinar Recording';
+    if (fmt) fmt.textContent = 'On demand · 60 min · Microsoft Teams · Free';
+    if (btn) {
+      if (rec) {
+        btn.textContent = 'View recording';
+        btn.href = rec; btn.target = '_blank'; btn.rel = 'noopener'; btn.classList.add('btn--rec');
+        btn.setAttribute('aria-label', 'View recording of the Your SQL Data Knows the Answer webinar');
+      } else { btn.textContent = 'Session ended'; }
+    }
+    var pw = document.querySelector('.rsb-pill-w'); if (pw) pw.textContent = 'WEBINAR RECORDING';
+    var lw = document.querySelector('.rsb-lede-w'); if (lw) lw.textContent = 'Watch the recording';
+    var live = document.querySelector('.rsb-foot-live'), recd = document.querySelector('.rsb-foot-rec');
+    if (live) live.hidden = true; if (recd) recd.hidden = false;
   }
   tick(); setInterval(tick, 60000);
 })();
 </script>
 
-<section class="lsh-band" id="lift-and-shift-happens" aria-labelledby="lsh-title">
+<section class="lsh-band lsh--hero" id="lift-and-shift-happens" aria-label="SQL series with Cameron Battagler">
   <div class="container">
+    <div class="lsh-all-head" hidden>
+      <span class="lsh-eyebrow"><span class="lsh-new">On demand</span>SQL series · 3 episodes · Webinar recordings</span>
+      <h2 class="lsh-title"><span class="lsh-t1">The SQL series,</span> <span class="lsh-t2">on demand</span></h2>
+      <p class="lsh-intro">Cameron Battagler and Microsoft SQL product leaders on migration, Hyperscale and AI. Watch any episode, any time.</p>
+    </div>
     <div class="lsh-layout">
-      <div class="lsh-copy">
-        <span class="lsh-eyebrow"><span class="lsh-new">On demand</span>SQL series · Episode 1 · Webinar recording</span>
-        <h2 class="lsh-title" id="lsh-title"><span class="lsh-t1">Lift and Shift Happens:</span> <span class="lsh-t2">SQL Server Migration War Stories</span></h2>
+      <div class="lsh-copy" data-ep="1">
+        <span class="lsh-eyebrow"><span class="lsh-new">New</span>SQL series · Episode 1 · Live webinar</span>
+        <h2 class="lsh-title"><span class="lsh-t1">Lift and Shift Happens:</span> <span class="lsh-t2">SQL Server Migration War Stories</span></h2>
         <p class="lsh-intro">Every SQL Server migration plan looks great on a slide. Then someone finds the linked server nobody documented, a CLR assembly from 2009, and an Agent job that only runs on the last Tuesday of the quarter.</p>
         <p class="lsh-intro">Cameron Battagler sits down with <strong>David Pless</strong>, Principal Product Manager for SQL and Migration at Microsoft, to trade technical war stories from real migrations.</p>
-        <ul class="lsh-topics" aria-label="What we will cover">
-          <li><span class="lsh-ic" aria-hidden="true">🧭</span><span>Azure VMs, Managed Instance, SQL Database or Hyperscale: how to choose</span></li>
-          <li><span class="lsh-ic" aria-hidden="true">🧩</span><span>The compatibility gaps that cause the most trouble, and the workarounds</span></li>
-          <li><span class="lsh-ic" aria-hidden="true">🛠️</span><span>Unexpected tools for assessing SQL boxes</span></li>
-          <li><span class="lsh-ic" aria-hidden="true">📏</span><span>Right-sizing so you don’t overpay or underperform</span></li>
-          <li><span class="lsh-ic" aria-hidden="true">🔄</span><span>Online vs. offline cutover</span></li>
-          <li><span class="lsh-ic" aria-hidden="true">🚀</span><span>What modernization looks like once you land</span></li>
-        </ul>
+        <ul class="lsh-topics" aria-label="What we will cover"><li><span class="lsh-ic" aria-hidden="true">🧭</span><span>Azure VMs, Managed Instance, SQL Database or Hyperscale: how to choose</span></li><li><span class="lsh-ic" aria-hidden="true">🧩</span><span>The compatibility gaps that cause the most trouble, and the workarounds</span></li><li><span class="lsh-ic" aria-hidden="true">🛠️</span><span>Unexpected tools for assessing SQL boxes</span></li><li><span class="lsh-ic" aria-hidden="true">📏</span><span>Right-sizing so you don’t overpay or underperform</span></li><li><span class="lsh-ic" aria-hidden="true">🔄</span><span>Online vs. offline cutover</span></li><li><span class="lsh-ic" aria-hidden="true">🚀</span><span>What modernization looks like once you land</span></li></ul>
         <p class="lsh-warn"><strong>Fair warning:</strong> this is not a marketing slide session. It’s for DBAs, architects and engineers who want to get into the weeds. Bring your hardest questions and your weirdest SQL Server.</p>
       </div>
-      <div class="events">
-        <div class="event-card event-card--lsh" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-09T20:00:00Z" data-end="2026-12-09T21:00:00Z" data-recording="https://msit.events.teams.microsoft.com/event/msit.c4218463-23bb-4b4a-80b2-d4c7d49528ae@72f988bf-86f1-41af-91ab-2d7cd011db47" data-search="lift and shift happens sql server migration war stories sql series episode 1 david pless cameron battagler principal product manager sql migration azure vms managed instance sql database hyperscale compatibility gaps assessment right-sizing online offline cutover modernization dba architects engineers briefing virtual webinar recording on demand microsoft teams">
-          <span class="event-tag lsh-tag">Webinar Recording</span>
+      <div class="lsh-copy" data-ep="2" hidden>
+        <span class="lsh-eyebrow"><span class="lsh-new">New</span>SQL series · Episode 2 · Live webinar</span>
+        <h2 class="lsh-title"><span class="lsh-t1">Stop Sharding, Start Shipping:</span> <span class="lsh-t2">Building Your Next App on SQL Hyperscale</span></h2>
+        <p class="lsh-intro">Every new app starts small. Then it takes off and someone suggests sharding, and things get complicated fast.</p>
+        <p class="lsh-intro">Cameron Battagler sits down with <strong>Anna Hoffman</strong>, Principal Group Product Manager for SQL at Microsoft, to dig into why Hyperscale should be the default target for your next app.</p>
+        <ul class="lsh-topics" aria-label="What we will cover"><li><span class="lsh-ic" aria-hidden="true">🧱</span><span>What separating compute, log and page servers means for developers</span></li><li><span class="lsh-ic" aria-hidden="true">⚡</span><span>Near-instant backups, fast restores, and what named and geo-replicas let you do</span></li><li><span class="lsh-ic" aria-hidden="true">📈</span><span>Scaling for spiky workloads, and when serverless Hyperscale makes sense</span></li><li><span class="lsh-ic" aria-hidden="true">🧰</span><span>Anna’s favorite recent T-SQL features, like JSON and regular expressions</span></li><li><span class="lsh-ic" aria-hidden="true">🔌</span><span>Data API builder, REST calls from the database, and database-as-code in CI/CD</span></li><li><span class="lsh-ic" aria-hidden="true">🏗️</span><span>How she’d design a new SaaS app on Hyperscale, multi-tenancy included</span></li></ul>
+      </div>
+      <div class="lsh-copy" data-ep="3" hidden>
+        <span class="lsh-eyebrow"><span class="lsh-new">New</span>SQL series · Episode 3 · Live webinar</span>
+        <h2 class="lsh-title"><span class="lsh-t1">Calling Vector Control:</span> <span class="lsh-t2">Building AI Apps on SQL Hyperscale with Fewer Bugs</span></h2>
+        <p class="lsh-intro">Your AI app has an infestation. Embeddings in one database, business data in another, a sync job holding it all together, and an answer that’s confidently wrong. Time to call in the professionals.</p>
+        <p class="lsh-intro">Cameron Battagler sits down with <strong>Bob Ward</strong>, Principal PM Architect at Microsoft, to talk about SQL as an AI platform, not just a system of record.</p>
+        <ul class="lsh-topics" aria-label="What we will cover"><li><span class="lsh-ic" aria-hidden="true">🧬</span><span>The native vector data type, vector indexes and hybrid search</span></li><li><span class="lsh-ic" aria-hidden="true">🔗</span><span>A real RAG architecture with Hyperscale and Azure OpenAI</span></li><li><span class="lsh-ic" aria-hidden="true">🤖</span><span>Semantic Kernel, LangChain and AI agents acting on operational data safely</span></li><li><span class="lsh-ic" aria-hidden="true">🔄</span><span>Keeping embeddings fresh when your data changes</span></li><li><span class="lsh-ic" aria-hidden="true">⚖️</span><span>When to use SQL for vectors and when to use Azure AI Search</span></li><li><span class="lsh-ic" aria-hidden="true">🔒</span><span>Row-level security that carries through, so the AI only sees what each user may see</span></li></ul>
+        <p class="lsh-warn"><strong>Fair warning:</strong> no “AI will change everything” keynote here. It’s for developers and architects who want to know how it actually works and where it breaks.</p>
+      </div>
+      <div class="events lsh-hero-events">
+        <div class="event-card event-card--lsh" data-ep="1" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-11T17:00:00Z" data-end="2026-12-11T18:00:00Z" data-recording="https://msit.events.teams.microsoft.com/event/msit.c4218463-23bb-4b4a-80b2-d4c7d49528ae@72f988bf-86f1-41af-91ab-2d7cd011db47" data-search="lift and shift happens sql server migration war stories sql series episode 1 david pless cameron battagler principal product manager sql migration azure vms managed instance sql database hyperscale compatibility gaps assessment right-sizing online offline cutover modernization dba architects engineers briefing virtual webinar microsoft teams december 11 rescheduled">
+          <div class="lsh-date" aria-hidden="true"><span class="m">DEC</span><span class="d">11</span><span class="w">FRI</span></div>
+          <span class="event-tag lsh-tag">Live Webinar</span>
           <div class="lite-series">SQL series · <strong>Episode 1</strong></div>
-          <h3 class="lsh-sr">Lift and Shift Happens: SQL Server Migration War Stories</h3>
+          <h3 class="lsh-ep-title"><span class="t1">Lift and Shift Happens:</span><span class="t2">SQL Server Migration War Stories</span></h3>
           <div class="lsh-countdown"><span class="cd-dot" aria-hidden="true"></span><span class="cd-text">Registration open</span></div>
-          <div class="event-meta event-meta-sub"><span class="icon">💻</span> On demand · 60 min · Free, open to everyone</div>
+          <div class="event-meta lsh-when"><span class="icon">📅</span> <span class="event-time" data-start="2026-12-11T17:00:00Z" data-end="2026-12-11T18:00:00Z"></span></div>
+          <div class="event-meta event-meta-sub"><span class="icon">💻</span> <span class="lsh-fmt">Online · 60 min · Free, open to everyone</span></div>
+          <div class="lsh-ep-hook">Real migrations, real surprises: the linked server nobody documented, a CLR assembly from 2009, and an Agent job that only runs on the last Tuesday of the quarter.</div>
+          <ul class="lsh-topics" aria-label="What we will cover"><li><span class="lsh-ic" aria-hidden="true">🧭</span><span>How to choose: Azure VMs, Managed Instance, SQL Database or Hyperscale</span></li><li><span class="lsh-ic" aria-hidden="true">🧩</span><span>The compatibility gaps that cause the most trouble, and the workarounds</span></li><li><span class="lsh-ic" aria-hidden="true">📏</span><span>Right-sizing so you don’t overpay or underperform</span></li><li><span class="lsh-ic" aria-hidden="true">🔄</span><span>Online vs. offline cutover</span></li></ul>
           <div class="lsh-presenter">
             <span class="lsh-avatar" aria-hidden="true">DP</span>
             <div class="lsh-who"><b>David Pless</b><span>Principal Product Manager, SQL and Migration · Microsoft</span><span class="lsh-with">In conversation with Cameron Battagler</span></div>
@@ -1479,38 +1558,112 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>
     </div>
+    <div class="lsh-more">
+      <div class="lsh-more-head">Also in the SQL series <span>More episodes with Cameron Battagler</span></div>
+      <div class="events events--pair lsh-row">
+        <div class="event-card event-card--lsh lsh-ep" data-ep="2" data-type="Briefing" data-modality="Virtual" data-month="12" data-start="2026-12-16T19:00:00Z" data-end="2026-12-16T20:00:00Z" data-recording="https://msit.events.teams.microsoft.com/event/msit.42b9e1fd-f3a4-487a-8b92-b60038fb07a1@72f988bf-86f1-41af-91ab-2d7cd011db47" data-search="stop sharding start shipping building your next app on sql hyperscale sql series episode 2 anna hoffman cameron battagler principal group product manager hyperscale compute log page servers backups named replicas geo-replicas serverless t-sql json regular expressions data api builder database as code ci/cd multi-tenancy saas developers briefing virtual webinar microsoft teams december 16">
+          <div class="lsh-date" aria-hidden="true"><span class="m">DEC</span><span class="d">16</span><span class="w">WED</span></div>
+          <span class="event-tag lsh-tag">Live Webinar</span>
+          <div class="lite-series">SQL series · <strong>Episode 2</strong></div>
+          <h3 class="lsh-ep-title"><span class="t1">Stop Sharding, Start Shipping:</span><span class="t2">Building Your Next App on SQL Hyperscale</span></h3>
+          <div class="lsh-countdown"><span class="cd-dot" aria-hidden="true"></span><span class="cd-text">Registration open</span></div>
+          <div class="event-meta lsh-when"><span class="icon">📅</span> <span class="event-time" data-start="2026-12-16T19:00:00Z" data-end="2026-12-16T20:00:00Z"></span></div>
+          <div class="event-meta event-meta-sub"><span class="icon">💻</span> <span class="lsh-fmt">Online · 60 min · Free, open to everyone</span></div>
+          <div class="lsh-ep-hook">Every new app starts small. Then it takes off and someone suggests sharding. Why Hyperscale should be the default target for your next app.</div>
+          <ul class="lsh-topics" aria-label="What we will cover"><li><span class="lsh-ic" aria-hidden="true">🧱</span><span>What separating compute, log and page servers means for developers</span></li><li><span class="lsh-ic" aria-hidden="true">⚡</span><span>Near-instant backups, fast restores, named and geo-replicas</span></li><li><span class="lsh-ic" aria-hidden="true">📈</span><span>Scaling spiky workloads, and when serverless Hyperscale fits</span></li><li><span class="lsh-ic" aria-hidden="true">🏗️</span><span>How to design a new multi-tenant SaaS app on Hyperscale</span></li></ul>
+          <div class="lsh-presenter">
+            <span class="lsh-avatar" aria-hidden="true">AH</span>
+            <div class="lsh-who"><b>Anna Hoffman</b><span>Principal Group Product Manager, SQL · Microsoft</span><span class="lsh-with">In conversation with Cameron Battagler</span></div>
+          </div>
+          <div class="card-actions"><a class="btn lsh-cta" href="https://msit.events.teams.microsoft.com/event/msit.42b9e1fd-f3a4-487a-8b92-b60038fb07a1@72f988bf-86f1-41af-91ab-2d7cd011db47?source=copyLinkOneEventsShareDialog" target="_blank" rel="noopener" aria-label="Register for Stop Sharding, Start Shipping: Building Your Next App on SQL Hyperscale">Register now <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="event-card event-card--lsh lsh-ep" data-ep="3" data-type="Briefing" data-modality="Virtual" data-month="1" data-start="2027-01-12T20:00:00Z" data-end="2027-01-12T21:00:00Z" data-recording="https://msit.events.teams.microsoft.com/event/msit.d264777f-37d9-4c02-bb4a-8953727688f7@72f988bf-86f1-41af-91ab-2d7cd011db47" data-search="calling vector control building ai apps on sql hyperscale with fewer bugs sql series episode 3 bob ward cameron battagler principal pm architect vector data type vector indexes hybrid search rag azure openai semantic kernel langchain ai agents embeddings row-level security azure ai search developers architects briefing virtual webinar microsoft teams january 12">
+          <div class="lsh-date" aria-hidden="true"><span class="m">JAN</span><span class="d">12</span><span class="w">TUE</span></div>
+          <span class="event-tag lsh-tag">Live Webinar</span>
+          <div class="lite-series">SQL series · <strong>Episode 3</strong></div>
+          <h3 class="lsh-ep-title"><span class="t1">Calling Vector Control:</span><span class="t2">Building AI Apps on SQL Hyperscale with Fewer Bugs</span></h3>
+          <div class="lsh-countdown"><span class="cd-dot" aria-hidden="true"></span><span class="cd-text">Registration open</span></div>
+          <div class="event-meta lsh-when"><span class="icon">📅</span> <span class="event-time" data-start="2027-01-12T20:00:00Z" data-end="2027-01-12T21:00:00Z"></span></div>
+          <div class="event-meta event-meta-sub"><span class="icon">💻</span> <span class="lsh-fmt">Online · 60 min · Free, open to everyone</span></div>
+          <div class="lsh-ep-hook">Embeddings in one database, business data in another, and an answer that’s confidently wrong. SQL as an AI platform, not just a system of record.</div>
+          <ul class="lsh-topics" aria-label="What we will cover"><li><span class="lsh-ic" aria-hidden="true">🧬</span><span>Native vector type, vector indexes and hybrid search</span></li><li><span class="lsh-ic" aria-hidden="true">🔗</span><span>A real RAG architecture with Hyperscale and Azure OpenAI</span></li><li><span class="lsh-ic" aria-hidden="true">🤖</span><span>Semantic Kernel, LangChain and agents acting on data safely</span></li><li><span class="lsh-ic" aria-hidden="true">🔒</span><span>Row-level security that carries through to the AI</span></li></ul>
+          <div class="lsh-presenter">
+            <span class="lsh-avatar" aria-hidden="true">BW</span>
+            <div class="lsh-who"><b>Bob Ward</b><span>Principal PM Architect · Microsoft</span><span class="lsh-with">In conversation with Cameron Battagler</span></div>
+          </div>
+          <div class="card-actions"><a class="btn lsh-cta" href="https://msit.events.teams.microsoft.com/event/msit.d264777f-37d9-4c02-bb4a-8953727688f7@72f988bf-86f1-41af-91ab-2d7cd011db47?source=copyLinkOneEventsShareDialog" target="_blank" rel="noopener" aria-label="Register for Calling Vector Control: Building AI Apps on SQL Hyperscale with Fewer Bugs">Register now <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 <script>
-/* Lift and Shift Happens: the session has run, so the card shows as a recording ("View recording"); before the session it still counts down in the visitor's own time zone */
+/* SQL series (3 episodes): each card's date badge, time and countdown follow the visitor's own time zone. Layout is automatic: the next episode that has
+   not ended is the hero, every other episode sits in the "Also in the SQL series" row, and once all three have ended the hero goes away and the three
+   recordings are shown as equals. A finished episode's button becomes "View recording" (linked to its event page, where the recording is posted) and its
+   date drops off. Re-checked every minute, so nothing needs editing when an episode finishes. */
 (function () {
-  var card = document.querySelector('.event-card--lsh');
-  if (!card) return;
-  var start = new Date(card.dataset.start), end = new Date(card.dataset.end || card.dataset.start);
-  if (isNaN(start.getTime())) return;
-  var pill = card.querySelector('.lsh-countdown'), txt = pill && pill.querySelector('.cd-text'), btn = card.querySelector('.lsh-cta'), rec = card.dataset.recording;
+  var band = document.querySelector('.lsh-band');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.event-card--lsh'));
+  if (!band || !cards.length) return;
+  var layout = band.querySelector('.lsh-layout'), heroBox = band.querySelector('.lsh-hero-events'), rowBox = band.querySelector('.lsh-row');
+  var copies = Array.prototype.slice.call(band.querySelectorAll('.lsh-copy')), allHead = band.querySelector('.lsh-all-head'), moreHead = band.querySelector('.lsh-more-head');
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  var items = cards.map(function (card) {
+    var start = new Date(card.dataset.start), end = new Date(card.dataset.end || card.dataset.start);
+    if (isNaN(start.getTime())) return null;
+    var badge = card.querySelector('.lsh-date');
+    if (badge) {
+      badge.querySelector('.m').textContent = start.toLocaleDateString(undefined, { month: 'short' }).replace('.', '').toUpperCase();
+      badge.querySelector('.d').textContent = String(start.getDate());
+      badge.querySelector('.w').textContent = start.toLocaleDateString(undefined, { weekday: 'short' }).replace('.', '').toUpperCase();
+    }
+    var pill = card.querySelector('.lsh-countdown');
+    return { card: card, start: start, end: end, pill: pill, txt: pill && pill.querySelector('.cd-text'), btn: card.querySelector('.lsh-cta'), tag: card.querySelector('.lsh-tag'), fmt: card.querySelector('.lsh-fmt'), title: (card.querySelector('h3') || {}).textContent || 'this session' };
+  }).filter(Boolean).sort(function (a, b) { return a.start - b.start; });
+  function sameOrder(box, list) {
+    var cur = Array.prototype.slice.call(box.children);
+    return cur.length === list.length && cur.every(function (c, i) { return c === list[i]; });
+  }
+  function arrange(now) {
+    var hero = null;
+    for (var i = 0; i < items.length; i++) { if (now < items[i].end) { hero = items[i]; break; } }
+    band.classList.toggle('lsh--hero', !!hero);
+    band.classList.toggle('lsh--all', !hero);
+    layout.hidden = !hero; allHead.hidden = !!hero; moreHead.hidden = !hero;
+    copies.forEach(function (c) { c.hidden = !hero || c.dataset.ep !== hero.card.dataset.ep; });
+    var row = items.filter(function (x) { return x !== hero; }).map(function (x) { return x.card; });
+    items.forEach(function (x) { x.card.classList.toggle('lsh-ep', x !== hero); });
+    if (hero && hero.card.parentNode !== heroBox) heroBox.appendChild(hero.card);
+    if (!sameOrder(rowBox, row)) row.forEach(function (c) { rowBox.appendChild(c); });
+  }
   function tick() {
     var now = new Date();
-    if (now >= end) {
-      card.classList.add('event-card--past');
-      if (pill) { pill.classList.add('is-over'); pill.classList.remove('is-live'); }
-      if (rec) {
-        if (txt) txt.textContent = 'Recording available';
-        if (btn) {
-          btn.textContent = 'View recording';
-          btn.href = rec; btn.target = '_blank'; btn.rel = 'noopener'; btn.classList.add('btn--rec');
-          btn.setAttribute('aria-label', 'View recording for Lift and Shift Happens: SQL Server Migration War Stories');
+    items.forEach(function (x) {
+      var rec = x.card.dataset.recording;
+      if (now >= x.end) {
+        x.card.classList.add('event-card--past', 'is-recording');
+        x.pill.classList.add('is-over'); x.pill.classList.remove('is-live');
+        if (x.tag) x.tag.textContent = 'Webinar Recording';
+        if (x.fmt) x.fmt.textContent = 'On demand · 60 min · Free, open to everyone';
+        if (rec) {
+          if (x.txt) x.txt.textContent = 'Recording available';
+          if (x.btn) {
+            x.btn.textContent = 'View recording';
+            x.btn.href = rec; x.btn.target = '_blank'; x.btn.rel = 'noopener'; x.btn.classList.add('btn--rec');
+            x.btn.setAttribute('aria-label', 'View recording for ' + x.title);
+          }
+        } else {
+          if (x.txt) x.txt.textContent = 'This session has ended';
+          if (x.btn) x.btn.textContent = 'Session ended';
         }
-      } else {
-        if (txt) txt.textContent = 'This session has ended';
-        if (btn) btn.textContent = 'Session ended';
+        return;
       }
-      return;
-    }
-    if (now >= start) { if (txt) txt.textContent = 'Live now'; pill.classList.add('is-live'); return; }
-    var mins = Math.ceil((start - now) / 60000), d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
-    if (txt) txt.textContent = 'Starts in ' + (d > 0 ? plural(d, 'day', 'days') + ' ' + plural(h, 'hr', 'hrs') : h > 0 ? plural(h, 'hr', 'hrs') + ' ' + m + ' min' : m + ' min');
+      if (now >= x.start) { if (x.txt) x.txt.textContent = 'Live now'; x.pill.classList.add('is-live'); return; }
+      var mins = Math.ceil((x.start - now) / 60000), d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+      if (x.txt) x.txt.textContent = 'Starts in ' + (d >= 3 ? plural(d, 'day', 'days') : d > 0 ? plural(d, 'day', 'days') + ' ' + plural(h, 'hr', 'hrs') : h > 0 ? plural(h, 'hr', 'hrs') + ' ' + m + ' min' : m + ' min');
+    });
+    arrange(now);
   }
   tick();
   setInterval(tick, 60000);
