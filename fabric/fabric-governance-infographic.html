@@ -511,7 +511,7 @@
     <div class="cards">
       <div class="rec-card"><div class="card-accent" style="background:#8B5CF6"></div><div class="step-num" style="background:#8B5CF6">1</div><h4>Choose a Workspace Pattern</h4><p class="desc"><strong>Pattern A (Recommended):</strong> One workspace per data product — great for data mesh.<br><strong>Pattern B:</strong> Per medallion layer — for strict regulatory needs.<br><strong>Pattern C:</strong> Consolidated — only for small pilots.</p></div>
       <div class="rec-card"><div class="card-accent" style="background:#8B5CF6"></div><div class="step-num" style="background:#8B5CF6">2</div><h4>Naming Convention</h4><p class="desc">Format: <strong>{Domain} - {Layer/Purpose} - {Description} [{Env}]</strong><br>Example: <strong>Finance - Gold - Revenue Reporting [Prod]</strong><br>Enforce via automation, not email reminders.</p></div>
-      <div class="rec-card"><div class="card-accent" style="background:#8B5CF6"></div><div class="step-num" style="background:#8B5CF6">3</div><h4>Medallion Layers</h4><p class="desc"><strong>Bronze</strong> = raw ingestion (land as-is).<br><strong>Silver</strong> = cleansed and conformed.<br><strong>Gold</strong> = curated business models ready for consumption.<br>Each layer = its own workspace for access control.</p></div>
+      <div class="rec-card"><div class="card-accent" style="background:#8B5CF6"></div><div class="step-num" style="background:#8B5CF6">3</div><h4>Medallion Layers</h4><p class="desc"><strong>Bronze</strong> = raw ingestion (land as-is).<br><strong>Silver</strong> = cleansed and conformed.<br><strong>Gold</strong> = curated business models ready for consumption.<br>Separate workspaces per layer can provide access control and governance.</p></div>
       <div class="rec-card"><div class="card-accent" style="background:#8B5CF6"></div><div class="step-num" style="background:#8B5CF6">4</div><h4>Lifecycle Management</h4><p class="desc">Review workspaces <strong>quarterly</strong>.<br>Set an organization-defined inactivity threshold to <strong>archive</strong> unused workspaces.<br>Use Fabric's configurable retention period to recover or permanently remove deleted workspaces.<br>Automate notifications to owners.</p></div>
     </div>
 
@@ -621,7 +621,7 @@
       <div class="compare-column pitfall-column">
         <h3 class="column-title pitfall-title">⚠️ Common Pitfalls</h3>
         <div class="pitfall-item"><h4>One shared capacity for everything</h4><p>A single capacity means one runaway notebook can throttle everyone's reports. Separate at least by environment.</p></div>
-        <div class="pitfall-item"><h4>Ignoring the smoothing window</h4><p>Fabric smooths background job CU consumption over 24 hours (interactive jobs over a minimum of 5 minutes). Teams misread this as 'unlimited' until they hit rejection.</p></div>
+        <div class="pitfall-item"><h4>Ignoring the smoothing window</h4><p>For provisioned capacity, Fabric smooths background job CU consumption over 24 hours (interactive jobs over a minimum of 5 minutes). Teams misread this as 'unlimited' until they hit rejection.</p></div>
         <div class="pitfall-item"><h4>No cost visibility</h4><p>Without showback, teams lack visibility into the capacity costs of their workloads.</p></div>
         <div class="pitfall-item"><h4>Over-provisioning 'just in case'</h4><p>Starting with a larger SKU than the workload requires wastes capacity spend. Start small, monitor, and right-size.</p></div>
       </div>
@@ -631,7 +631,7 @@
     <div class="cards">
       <div class="rec-card"><div class="card-accent" style="background:#F59E0B"></div><div class="step-num" style="background:#F59E0B">1</div><h4>Capacity Topology</h4><p class="desc"><strong>Pattern 1:</strong> Single shared (NOT for prod).<br><strong>Pattern 2 (Recommended):</strong> Per domain — enables cost attribution.<br><strong>Pattern 3:</strong> Per workload type (interactive vs background).<br><strong>Pattern 4:</strong> Per environment + domain (enterprise).</p></div>
       <div class="rec-card"><div class="card-accent" style="background:#F59E0B"></div><div class="step-num" style="background:#F59E0B">2</div><h4>Monitor Before You Scale</h4><p class="desc">Deploy the <strong>Capacity Metrics app</strong> early.<br>Review <strong>weekly</strong>. Scale based on measured workload data, not guesses.</p></div>
-      <div class="rec-card"><div class="card-accent" style="background:#F59E0B"></div><div class="step-num" style="background:#F59E0B">3</div><h4>Smoothing vs Throttling</h4><p class="desc">Fabric smooths interactive operations over at least <strong>5 minutes</strong> (up to 64 minutes) and background operations over <strong>24 hours</strong>.<br>When future capacity is used up:<br><strong>1.</strong> At 10 minutes, new interactive operations are delayed 20 seconds.<br><strong>2.</strong> At 1 hour, new interactive operations are rejected.<br><strong>3.</strong> At 24 hours, all new requests are rejected.</p></div>
+      <div class="rec-card"><div class="card-accent" style="background:#F59E0B"></div><div class="step-num" style="background:#F59E0B">3</div><h4>Smoothing vs Throttling</h4><p class="desc">For provisioned capacity, Fabric smooths interactive operations over at least <strong>5 minutes</strong> (up to 64 minutes) and background operations over <strong>24 hours</strong>.<br>As future capacity is used up, new requests can be delayed or rejected at the <strong>10-minute, 1-hour, and 24-hour</strong> thresholds.<br>Some workloads have different throttling behavior; on-demand billing operates outside these provisioned-capacity rules.</p></div>
       <div class="rec-card"><div class="card-accent" style="background:#F59E0B"></div><div class="step-num" style="background:#F59E0B">4</div><h4>Showback First</h4><p class="desc">Start with <strong>showback</strong>: give each domain visibility into its CU consumption.<br>After stable usage patterns are established, consider transitioning to <strong>chargeback</strong> for cost accountability.</p></div>
     </div>
 
@@ -654,7 +654,7 @@
         <div class="good-item"><span class="check">✓</span><span>All data assets are classified by sensitivity tier</span></div>
         <div class="good-item"><span class="check">✓</span><span>DLP policies are active in enforcement mode with user-facing policy tips</span></div>
         <div class="good-item"><span class="check">✓</span><span>Data lineage is tracked end-to-end from source to report</span></div>
-        <div class="good-item"><span class="check">✓</span><span>Microsoft Purview provides unified governance across Fabric and other platforms</span></div>
+        <div class="good-item"><span class="check">✓</span><span>Fabric governance and Microsoft Purview security and compliance capabilities support the data estate</span></div>
         <div class="good-item"><span class="check">✓</span><span>Inbound Private Link and supported outbound private data-source connections are governed separately</span></div>
         <div class="good-item"><span class="check">✓</span><span>OneLake shortcuts and gateways are inventoried with credential rotation schedules</span></div>
       </div>
@@ -662,7 +662,7 @@
         <h3 class="column-title pitfall-title">⚠️ Common Pitfalls</h3>
         <div class="pitfall-item"><h4>DLP policies never reviewed</h4><p>Review policy matches in simulation before enforcement, and continue monitoring alerts after deployment.</p></div>
         <div class="pitfall-item"><h4>No data classification</h4><p>Without classification, you can't apply the right protection. A 'Highly Confidential' dataset and a public reference table get the same (lack of) protection.</p></div>
-        <div class="pitfall-item"><h4>Lineage gaps</h4><p>If data flows through external tools (ADF, Databricks) before landing in Fabric, built-in lineage breaks.</p></div>
+        <div class="pitfall-item"><h4>Lineage gaps</h4><p>Fabric lineage view shows workspace relationships and one upstream level outside the workspace. Review external processing and cross-workspace dependencies for gaps.</p></div>
         <div class="pitfall-item"><h4>OneLake shortcut sprawl</h4><p>Shortcuts can reference data in other workspaces or external sources. Govern access and dependencies to avoid hidden data relationships.</p></div>
       </div>
     </div>
@@ -671,7 +671,7 @@
     <div class="cards">
       <div class="rec-card"><div class="card-accent" style="background:#10B981"></div><div class="step-num" style="background:#10B981">1</div><h4>Classify at the Source</h4><p class="desc">Apply sensitivity labels when data <strong>enters Fabric (Bronze layer)</strong>.<br>Where supported, downstream items can inherit a more restrictive label when lineage relationships are created.<br>Don't wait until the Gold layer — <strong>by then, unclassified data may already have been exposed</strong>.</p></div>
       <div class="rec-card"><div class="card-accent" style="background:#10B981"></div><div class="step-num" style="background:#10B981">2</div><h4>DLP Rollout Strategy</h4><p class="desc">Run policies in <strong>simulation mode</strong> and review matches before enforcement.<br>After enforcement, monitor alerts and refine policies based on the results.</p></div>
-      <div class="rec-card"><div class="card-accent" style="background:#10B981"></div><div class="step-num" style="background:#10B981">3</div><h4>Purview Integration</h4><p class="desc">Fabric has built-in lineage, but <strong>Purview extends governance</strong> across Azure SQL, Databricks, Power BI, and external sources.<br>Register Fabric as a <strong>Purview source</strong> for unified catalog.</p></div>
+      <div class="rec-card"><div class="card-accent" style="background:#10B981"></div><div class="step-num" style="background:#10B981">3</div><h4>Fabric and Purview</h4><p class="desc">Use the <strong>OneLake catalog</strong> for Fabric governance and Microsoft Purview for security and compliance.<br>Purview Unified Catalog and classic data governance capabilities are retiring; plan the transition of existing governance solutions to Fabric.</p></div>
       <div class="rec-card"><div class="card-accent" style="background:#10B981"></div><div class="step-num" style="background:#10B981">4</div><h4>Separate Inbound and Outbound Controls</h4><p class="desc">Use <strong>Private Link</strong> to restrict inbound access to Fabric through private endpoints.<br>Use <strong>managed private endpoints</strong> for supported workloads that need private access to data sources.<br>Choose controls based on your network requirements and workload support.</p></div>
     </div>
 
@@ -693,7 +693,7 @@
         <h3 class="column-title good-title">✅ What Good Looks Like</h3>
         <div class="good-item"><span class="check">✓</span><span>Fabric artifacts are in Git with a branching strategy (main/develop/feature)</span></div>
         <div class="good-item"><span class="check">✓</span><span>Deployments go through a pipeline: Dev → Test → Prod with approval gates</span></div>
-        <div class="good-item"><span class="check">✓</span><span>The Capacity Metrics app tracks CU usage, refresh success, and query performance</span></div>
+        <div class="good-item"><span class="check">✓</span><span>The Capacity Metrics app tracks CU usage, throttling, and operation details</span></div>
         <div class="good-item"><span class="check">✓</span><span>Change management requires documented rationale and peer review</span></div>
         <div class="good-item"><span class="check">✓</span><span>Automated testing validates data quality before production deployment</span></div>
         <div class="good-item"><span class="check">✓</span><span>Monitoring dashboards provide proactive alerting, not reactive firefighting</span></div>
@@ -702,7 +702,7 @@
         <h3 class="column-title pitfall-title">⚠️ Common Pitfalls</h3>
         <div class="pitfall-item"><h4>No version control</h4><p>Editing directly in the Fabric portal means no history, no rollback, no code review.</p></div>
         <div class="pitfall-item"><h4>Manual deployments</h4><p>Copy-pasting between Dev and Prod introduces human error. Missed configurations, wrong connection strings.</p></div>
-        <div class="pitfall-item"><h4>Metrics app not deployed</h4><p>The Capacity Metrics app is free and gives you CU consumption, throttling events, and refresh success rates.</p></div>
+        <div class="pitfall-item"><h4>Metrics app not deployed</h4><p>The Capacity Metrics app helps you investigate CU consumption, throttling events, and operation status.</p></div>
         <div class="pitfall-item"><h4>No testing for data</h4><p>Code gets unit tests; data gets nothing. Without data validation, bad data silently flows to production.</p></div>
       </div>
     </div>
@@ -712,7 +712,7 @@
       <div class="rec-card"><div class="card-accent" style="background:#0EA5E9"></div><div class="step-num" style="background:#0EA5E9">1</div><h4>Start with Deployment Pipelines</h4><p class="desc">Fabric's built-in <strong>Deployment Pipelines</strong> are the easiest way to promote content.<br><strong>Dev → Test → Prod</strong> with no code required.<br>Great for BI teams getting started.</p></div>
       <div class="rec-card"><div class="card-accent" style="background:#0EA5E9"></div><div class="step-num" style="background:#0EA5E9">2</div><h4>Graduate to fabric-cicd</h4><p class="desc">For engineering teams, the <strong>fabric-cicd Python library</strong> enables code-first deployments.<br>Use <strong>parameter.yml</strong> for environment configs.<br>Use <strong>deploy.yml</strong> to map environments to target workspaces.</p></div>
       <div class="rec-card"><div class="card-accent" style="background:#0EA5E9"></div><div class="step-num" style="background:#0EA5E9">3</div><h4>Git Integration</h4><p class="desc">Connect workspaces to <strong>Azure DevOps or GitHub</strong>.<br>Use <strong>feature branches</strong> for development, <strong>PRs</strong> for review, and <strong>main branch</strong> for production.<br>Sync is explicit — <strong>commit</strong> workspace changes and <strong>update</strong> from Git yourself, or automate it with the Git REST APIs.</p></div>
-      <div class="rec-card"><div class="card-accent" style="background:#0EA5E9"></div><div class="step-num" style="background:#0EA5E9">4</div><h4>Monitor Proactively</h4><p class="desc">Deploy <strong>Capacity Metrics app</strong>. Set alerts for:<br><strong>CU utilization</strong> &gt; 80%<br><strong>Refresh failure rate</strong> &gt; 5%<br><strong>Query duration</strong> &gt; SLA threshold<br>Review weekly — don't wait for user complaints.</p></div>
+      <div class="rec-card"><div class="card-accent" style="background:#0EA5E9"></div><div class="step-num" style="background:#0EA5E9">4</div><h4>Monitor Proactively</h4><p class="desc">Use the <strong>Capacity Metrics app</strong> to investigate capacity usage and throttling.<br>For alerts, use <strong>Fabric capacity overview events</strong> or <strong>capacity operation events</strong>; the app itself doesn't send alerts.<br>Set thresholds to suit your operational needs and review regularly.</p></div>
     </div>
 
     <a href="https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration" target="_blank" class="learn-more-btn">📖 Learn More on Microsoft Learn →</a>
