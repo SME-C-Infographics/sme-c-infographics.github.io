@@ -1527,7 +1527,7 @@ footer a:hover { text-decoration: underline; }
     <p class="lead">Microsoft Defender for Cloud brings posture management, workload protection, and unified SecOps into one connected experience, so you can innovate faster without compromising on security.</p>
     <div class="hero-cta">
       <a href="#overview" class="btn btn-primary">Start Learning <span class="hero-arrow">→</span></a>
-      <a href="#trial" class="btn btn-secondary">Try Free for 30 Days</a>
+      <a href="#trial" class="btn btn-secondary">Explore the Free Trial</a>
     </div>
   </div>
 </header>
@@ -1657,17 +1657,17 @@ footer a:hover { text-decoration: underline; }
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
             Attack Path Analysis
           </div>
-          <h3>See exactly how an attacker would move through your environment</h3>
-          <p>Rather than flooding you with thousands of isolated alerts, Defender for Cloud builds a cloud security graph — a live map of how resources, identities, and data relate — and uses it to surface only the paths a real adversary could exploit.</p>
+          <h3>See potential attack paths through your environment</h3>
+          <p>Rather than treating security issues in isolation, Defender for Cloud builds a cloud security graph showing how resources, identities, and data relate, and uses it to identify potential exploitable paths.</p>
           <div class="ap-bullets">
             <div class="ap-bullet"><span class="ap-bullet-dot">1</span><span><strong>Graph-based analysis</strong> continuously models relationships between resources, identities, network exposure, and data.</span></div>
-            <div class="ap-bullet"><span class="ap-bullet-dot">2</span><span><strong>Chained risk scoring</strong> ranks paths by the blast radius at the end, not the severity of any single finding.</span></div>
+            <div class="ap-bullet"><span class="ap-bullet-dot">2</span><span><strong>Contextual risk prioritization</strong> considers factors such as internet exposure, permissions, and lateral movement.</span></div>
             <div class="ap-bullet"><span class="ap-bullet-dot">3</span><span><strong>Remediation guidance</strong> identifies recommendations to address the attack path.</span></div>
           </div>
         </div>
 
         <div class="ap-flow-wrap">
-          <div class="ap-flow-label">Example: Internet → Sensitive Database in 3 hops</div>
+          <div class="ap-flow-label">Illustrative example: Internet → Sensitive Database in 3 hops</div>
           <div class="ap-flow">
             <!-- Node 1 -->
             <div class="ap-node">
@@ -1784,11 +1784,11 @@ footer a:hover { text-decoration: underline; }
             <span class="plan-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
             Defender for Servers
           </h3>
-          <p>Protects Windows and Linux machines across Azure, AWS (EC2), GCP (Compute Engine), and on-premises via Azure Arc. Offered in two plans: <strong>Plan 1</strong> for entry-level EDR via native Defender for Endpoint integration, and <strong>Plan 2</strong> which adds agentless scanning, file integrity monitoring, JIT access, and more. The Log Analytics/AMA agents are no longer used for most plan features; agentless scanning and MDE replace them for those scenarios, while AMA remains supported for the 500-MB data-ingestion benefit. AWS, GCP, and on-premises servers require Azure Arc for onboarding.</p>
+          <p>Protects Windows and Linux machines across Azure, AWS (EC2), GCP (Compute Engine), and on-premises. Offered in two plans: <strong>Plan 1</strong> for entry-level EDR via native Defender for Endpoint integration, and <strong>Plan 2</strong> which adds agentless scanning, file integrity monitoring, JIT access, and more. Feature availability and prerequisites vary by environment. The Log Analytics/AMA agents are no longer used for most plan features; agentless scanning and MDE replace them for those scenarios, while AMA remains supported for the 500-MB data-ingestion benefit. Azure Arc is recommended for non-Azure servers to access the full set of features; on-premises servers can also be onboarded directly through Defender for Endpoint with limited Plan 2 capabilities.</p>
           <div class="capability-list">
             <div class="capability"><div><strong>Native Defender for Endpoint integration</strong><span>Auto-onboarded EDR, integrated alerts &amp; incidents, and software inventory discovery across Azure, AWS, and GCP.</span></div></div>
             <div class="capability"><div><strong>Agentless machine scanning </strong><span>Scans software inventory, vulnerabilities, secrets, and malware with no endpoint agent required.</span></div></div>
-            <div class="capability"><div><strong>File integrity monitoring </strong><span>Detects changes to critical system files and registry keys — available on Azure, AWS, and GCP.</span></div></div>
+            <div class="capability"><div><strong>File integrity monitoring </strong><span>Detects changes to critical system files and registry keys — available on Azure, AWS, and GCP; AWS and GCP machines require Azure Arc.</span></div></div>
             <div class="capability"><div><strong>Just-in-time VM access </strong><span>Reduces attack surface by granting on-demand port access on Azure and AWS.</span></div></div>
           </div>
           <div class="platform-chips">
@@ -2119,7 +2119,7 @@ footer a:hover { text-decoration: underline; }
             <div class="capability"><div><strong>Posture management</strong><span>Continuous monitoring across cloud APIs, Kubernetes APIs, and workloads.</span></div></div>
             <div class="capability"><div><strong>Vulnerability assessment</strong><span>Agentless assessment of supported registry images, running containers, and Kubernetes nodes. Scan and discovery schedules vary.</span></div></div>
             <div class="capability"><div><strong>Runtime threat protection</strong><span>60+ Kubernetes-aware analytics mapped to MITRE ATT&CK.</span></div></div>
-            <div class="capability"><div><strong>Supply chain security</strong><span>Gated deployment rules block risky images from reaching production.</span></div></div>
+            <div class="capability"><div><strong>Supply chain security</strong><span>Configurable gated deployment rules can audit or block images that don't meet your vulnerability policy.</span></div></div>
           </div>
           <div class="platform-chips">
             <span class="platform-chip azure">AKS</span>
@@ -2136,6 +2136,7 @@ footer a:hover { text-decoration: underline; }
               <span class="coverage-pill">Vulnerability assessment</span>
               <span class="coverage-pill">Runtime threat protection</span>
               <span class="coverage-pill">Software supply chain</span>
+              <span class="coverage-pill">Deployment &amp; monitoring</span>
             </div>
           </div>
           <div class="coverage-layer">
@@ -2310,10 +2311,11 @@ footer a:hover { text-decoration: underline; }
         <div>
           <span class="trial-eyebrow">Free 30-Day Trial</span>
           <h2>Start protecting your cloud in minutes</h2>
-          <p class="lead">Enable Defender for Cloud on your Azure subscription and get a 30-day trial for each newly enabled Azure Defender plan, subject to plan usage limits. AWS accounts and GCP projects each receive one trial regardless of plan.</p>
+          <p class="lead">In the Azure portal, eligible newly enabled Azure plans receive a 30-day trial, subject to plan usage limits. AWS accounts and GCP projects each receive one trial regardless of plan. In the Defender portal, the trial for eligible environments requires opt-in and follows different eligibility rules.</p>
           <ul class="trial-features">
-            <li><span class="check-icon">✓</span>30-day trial for each newly enabled Azure Defender plan</li>
-            <li><span class="check-icon">✓</span>Trials can end when a plan's usage limit is reached</li>
+            <li><span class="check-icon">✓</span>30-day trial for eligible plans and environments</li>
+            <li><span class="check-icon">✓</span>Azure portal trials can end when a plan's usage limit is reached</li>
+            <li><span class="check-icon">✓</span>Azure-managed Defender for Storage malware scanning is charged during the trial</li>
             <li><span class="check-icon">✓</span>Native Azure integration; agent requirements vary by feature</li>
             <li><span class="check-icon">✓</span>Flexible pricing: pay-as-you-go or commitment tiers</li>
             <li><span class="check-icon">✓</span>Your account team helps with onboarding & setup</li>
@@ -2440,11 +2442,11 @@ const quizData = [
     options: [
       "Azure only",
       "AWS only",
-      "Azure, AWS, GCP, and on-premises via Azure Arc",
+      "Azure, AWS, GCP, and on-premises",
       "On-premises only"
     ],
     correct: 2,
-    explain: "Defender for Cloud supports Azure, AWS, GCP, and on-premises resources. AWS, GCP, and on-premises servers require Azure Arc for onboarding."
+    explain: "Defender for Cloud supports Azure, AWS, GCP, and on-premises resources. Azure Arc is recommended for non-Azure servers; on-premises servers can also be onboarded directly through Defender for Endpoint with limited Plan 2 capabilities."
   },
   {
     q: "Why are Attack Paths more useful than a list of severity scores?",
@@ -2483,12 +2485,12 @@ const quizData = [
     q: "What's included in the Defender for Cloud free trial?",
     options: [
       "14 days of limited access",
-      "A 30-day trial for each newly enabled Azure plan, subject to plan usage limits",
+      "A 30-day trial for eligible plans and environments, with terms that vary by portal",
       "Access to Defender for Servers only",
       "No trial is available"
     ],
     correct: 1,
-    explain: "Each newly enabled Azure plan gets a 30-day trial, which can end earlier if the plan's usage limit is reached. AWS accounts and GCP projects each receive one trial regardless of plan."
+    explain: "Azure portal trials are subject to plan usage limits; AWS accounts and GCP projects each receive one trial regardless of plan. Defender portal trials require opt-in for eligible environments. Azure-managed Defender for Storage malware scanning is charged during the trial."
   }
 ];
 
