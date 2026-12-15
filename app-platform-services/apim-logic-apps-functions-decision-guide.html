@@ -790,7 +790,7 @@
             </tbody>
           </table>
 
-          <div class="card-section-title">Auth Default</div>
+          <div class="card-section-title">Recommended Backend Identity</div>
           <div class="auth-pill">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             Managed Identity (system or user-assigned)
@@ -879,10 +879,10 @@
             </tbody>
           </table>
 
-          <div class="card-section-title">Auth Default</div>
+          <div class="card-section-title">Recommended Connection Identity</div>
           <div class="auth-pill">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Managed Identity (system or user-assigned; not supported in Hybrid)
+            Managed Identity (system or user-assigned; Hybrid managed API connections do not support it)
           </div>
 
           <div class="card-section-title">Conversation Trigger</div>
@@ -955,14 +955,14 @@
             <thead><tr><th>Plan</th><th>VNet</th><th>Cold start</th><th>Key unlock</th></tr></thead>
             <tbody>
               <tr><td><span class="sku-name">Consumption</span></td><td>None</td><td>Yes</td><td>Simplest entry; event-driven</td></tr>
-              <tr><td><span class="sku-name">Flex Consumption</span></td><td>Yes (included)</td><td>Optional (always-ready, add'l cost)</td><td><strong>Recommended new serverless</strong></td></tr>
+              <tr><td><span class="sku-name">Flex Consumption</span></td><td>Yes (included)</td><td>Reduced with always-ready (add'l cost)</td><td><strong>Recommended new serverless</strong></td></tr>
               <tr><td><span class="sku-name">Premium (EP)</span></td><td>Yes</td><td>None (warm)</td><td>Latency-sensitive, high-throughput</td></tr>
               <tr><td><span class="sku-name">Dedicated (ASP)</span></td><td>Yes</td><td>Use Always On</td><td>Predictable cost, App Service features</td></tr>
               <tr><td><span class="sku-name">Container Apps (ACA)</span></td><td>Yes</td><td>Configurable</td><td>KEDA, Dapr, GPU, microservices</td></tr>
             </tbody>
           </table>
 
-          <div class="card-section-title">Auth Default</div>
+          <div class="card-section-title">Recommended Resource Identity</div>
           <div class="auth-pill">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             Managed Identity (system or user-assigned)
@@ -1119,7 +1119,7 @@
           </tr>
           <tr>
             <td><span class="dim-label">Event-driven fit</span></td>
-            <td>Event Grid integration for lifecycle events</td>
+            <td>Event Grid integration for lifecycle events (not available in v2 tiers)</td>
             <td>Trigger-based workflows; connectors as event sources</td>
             <td>Native: queues, blobs, Event Hubs, Cosmos DB, timers, HTTP, MCP</td>
           </tr>
@@ -1138,7 +1138,7 @@
           <tr>
             <td><span class="dim-label">Managed identity</span></td>
             <td>Yes — system &amp; user-assigned</td>
-            <td>System &amp; user-assigned (Consumption and Standard); connector restrictions apply. Hybrid: not supported</td>
+            <td>System &amp; user-assigned (Consumption and Standard); connector restrictions apply. Hybrid managed API connections do not support managed identity</td>
             <td>Yes — system &amp; user-assigned</td>
           </tr>
           <tr>
@@ -1375,7 +1375,7 @@
             <li class="yes">Managed identity</li>
             <li class="yes">1,400+ connectors</li>
             <li class="no">Agent Loop: Preview only</li>
-            <li class="no">No local dev / VS Code</li>
+            <li class="no">Agentic workflows: portal only</li>
           </ul>
           <span class="sku-pill" style="background:var(--card-bg);color:var(--text-sec)">Low-cost entry; not for prod agentic</span>
         </div>
@@ -1517,7 +1517,7 @@
         <div class="anti-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
         </div>
-        <div class="anti-text"><strong>Treating Logic Apps Consumption like Standard.</strong> No VNet, Agent Loop is preview-only, pay-per-action billing, and no VS Code local development. Choosing Consumption for production agentic workloads is an architecture risk.</div>
+        <div class="anti-text"><strong>Treating Logic Apps Consumption like Standard.</strong> No VNet integration, Agent Loop is preview-only, pay-per-action billing, and agentic workflows require the portal. Choosing Consumption for production agentic workloads is an architecture risk.</div>
       </div>
       <div class="anti-item" role="listitem">
         <div class="anti-icon" aria-hidden="true">
@@ -1668,7 +1668,7 @@
         <div class="tl-dot tl-dot-gray" aria-hidden="true"></div>
         <div class="tl-date" style="color:var(--text-sec)">March 15, 2026 — Passed</div>
         <div class="tl-title">APIM — Trusted Service Connectivity Retirement</div>
-        <div class="tl-desc">Trusted connectivity from the APIM gateway to Azure Storage, Key Vault, Key Vault Managed HSM, Service Bus, Event Hubs, and Container Registry is retired. Instances created on or after Dec 1, 2025 already don't support it. This retirement took effect March 15, 2026 — if not yet migrated to Private Link, VNet line-of-sight, or subnet allowlisting, connectivity is already failing. Check Azure Advisor for impact assessment. <strong>Note:</strong> APIs in APIM Workspaces are not affected by this retirement, as workspace APIs do not support managed identity for backend connectivity.</div>
+        <div class="tl-desc">Trusted connectivity from the APIM gateway to Azure Storage, Key Vault, Key Vault Managed HSM, Service Bus, Event Hubs, and Container Registry is retired. Instances created on or after Dec 1, 2025 already don't support it. This retirement took effect March 15, 2026 — if not yet migrated to Private Link, VNet line-of-sight, or subnet allowlisting, connectivity is already failing. Check Azure Advisor for impact assessment. <strong>Note:</strong> Verify workspace gateway connectivity: Microsoft Learn's retirement and workspace documentation differ on managed identity support for workspace APIs.</div>
       </div>
 
       <div class="tl-item" role="listitem">
@@ -1689,7 +1689,7 @@
         <div class="tl-dot tl-dot-blue" aria-hidden="true"></div>
         <div class="tl-date">March 15, 2027</div>
         <div class="tl-title">APIM — Built-in Analytics Dashboard Retirement</div>
-        <div class="tl-desc">The built-in analytics dashboard in API Management is retired. Migrate analytics to Azure Monitor workbooks for equivalent and enhanced observability. Plan migration before renewal discussions that include observability requirements.</div>
+        <div class="tl-desc">The built-in analytics dashboard in API Management retires on March 15, 2027. Migrate analytics to Azure Monitor workbooks for equivalent and enhanced observability. Plan migration before renewal discussions that include observability requirements.</div>
       </div>
 
       <div class="tl-item" role="listitem">
@@ -1706,11 +1706,11 @@
         <div class="tl-desc">
           <ul style="margin:6px 0 0 16px;font-size:12px;color:var(--text-sec);line-height:1.7">
             <li><strong>Logic Apps Agent Loop — Consumption:</strong> Preview with portal-only authoring and fixed model selection. Expect GA promotion with Standard parity over time.</li>
-            <li><strong>Logic Apps Remote MCP Servers (Standard):</strong> Preview. Exposes workflows as MCP tool endpoints via API Center. High customer demand; likely to move to GA.</li>
+            <li><strong>Logic Apps Remote MCP Servers (Standard):</strong> Preview. Exposes workflows as MCP tool endpoints that can be registered for discovery in API Center. High customer demand; likely to move to GA.</li>
             <li><strong>Logic Apps multi-agent handoff (Standard):</strong> Preview. Watch for GA alongside broader Agent Loop feature graduation.</li>
             <li><strong>Durable Task for Microsoft Agent Framework:</strong> Preview. Multi-agent orchestration with OpenAI SDK. Watch for GA alongside Agent Framework GA.</li>
             <li><strong>Durable Task Scheduler — SKU availability:</strong> Check current Dedicated and Consumption availability and regional support in the <a href="https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler" target="_blank" rel="noopener">scheduler documentation</a>; don't infer release status from the billing model.</li>
-            <li><strong>AI Gateway:</strong> Public preview — a separate managed product for model and MCP traffic, distinct from API Management's AI gateway capabilities. Preview regions: East US 2 and Sweden Central.</li>
+            <li><strong>AI Gateway:</strong> Public preview — a separate managed product for model and MCP traffic, distinct from API Management's AI gateway capabilities. Check the <a href="https://learn.microsoft.com/en-us/azure/ai-gateway/region-availability" target="_blank" rel="noopener">current regional availability</a> before deployment.</li>
             <li><strong>APIM v2 feature parity gaps:</strong> Multi-region deployment, backup/restore, self-hosted gateway, and static IP remain unavailable in the v2 tiers. Multiple custom domain names for the gateway are now supported in Premium v2 (still unavailable in Basic v2 and Standard v2). Monitor Azure updates for roadmap items.</li>
           </ul>
         </div>
