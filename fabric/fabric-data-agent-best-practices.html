@@ -448,7 +448,7 @@
         <div class="card">
           <div class="card-accent" style="background:var(--success);"></div>
           <h3>✅ What It Does</h3>
-          <p>User-approved visual responses that trigger for specific questions. Stored at the <strong>semantic model level</strong>, they work across any agent using the same model.</p>
+          <p>User-approved visual responses that trigger for specific questions. Stored at the <strong>semantic model level</strong>, they work across any agent using the same model. The data agent uses the visual's properties to guide DAX generation; it doesn't return the visual itself.</p>
           <ul>
             <li>Checks for exact or semantic match <em>before</em> generating a new response</li>
             <li>Uses visual properties (columns, measures, filters) to guide DAX generation</li>
@@ -552,14 +552,14 @@
             <li><strong>Business terms:</strong> "quarter", "SKU", "NPS"</li>
             <li><strong>Abbreviations:</strong> "MAU" = Monthly Active Users</li>
           </ul><br>
-          <strong>Where:</strong> Cross-source definitions → agent-level instructions. Source-specific definitions → data-source instructions when supported. For semantic models, use Prep for AI → AI Instructions.
+          <strong>Where:</strong> Cross-source definitions → agent-level instructions. For SQL sources, definitions for individual objects → schema object descriptions; rules spanning objects → data-source instructions. For semantic models, use Prep for AI → AI Instructions.
         </div></div>
       </div>
 
       <div class="acc-item">
         <div class="acc-header"><span>5 &nbsp; Use Leading Words to Nudge Query Generation</span><span class="chevron">&#9660;</span></div>
         <div class="acc-body"><div class="acc-body-inner">
-          Include SQL/DAX/KQL syntax fragments in data-source instructions to guide the model:<br><br>
+          For sources that support data-source instructions, include SQL or KQL syntax fragments to guide the model:<br><br>
           <em>Less effective:</em> "Find products containing 'bike'."<br>
           <em>Better:</em> "Find products containing 'bike' — <code>LIKE '%bike%'</code>"<br><br>
           These hints help the model recognize the correct pattern-matching, filter, or join logic.
@@ -584,29 +584,28 @@
         <div class="acc-body"><div class="acc-body-inner">
           Describe the agent's role, expected behavior, tone, and how it handles different query types. Include use cases, preferred data sources, and fallback behavior.<br><br>
           <strong>Litmus test:</strong> <em>"Would someone unfamiliar with these data sources know which to use and how?"</em> If not, add the missing context.<br><br>
-          Structure with sections: <strong>Tone &amp; Style</strong>, <strong>General Knowledge</strong>, <strong>Data Source Descriptions</strong>, <strong>When Asked About…</strong> routing.
+          Structure with sections: <strong>Objective</strong>, <strong>Data sources</strong>, <strong>Key terminology</strong>, and <strong>Response guidelines</strong>.
         </div></div>
       </div>
 
       <div class="acc-item">
         <div class="acc-header"><span>8 &nbsp; Provide Detailed Data Source Instructions</span><span class="chevron">&#9660;</span></div>
         <div class="acc-body"><div class="acc-body-inner">
-          Guide the agent in forming accurate queries by defining:<br>
+          For supported data sources, guide the agent in forming accurate queries by defining:<br>
           <ul style="margin-top:8px;">
             <li>Purpose of the data source and which questions it answers</li>
             <li>Required columns to include in responses</li>
             <li><strong>Join logic</strong> between tables</li>
-            <li>Typical <strong>value formats</strong> (abbreviations vs. full names)</li>
-            <li><strong>Example values:</strong> e.g., State uses "CA", "NY", "TX"</li>
+            <li>Cross-object business rules and default filters</li>
           </ul><br>
-          <strong>Remember:</strong> If valid values aren't evident from the schema, document representative values to help the agent construct filters.
+          <strong>Remember:</strong> For SQL sources, document individual objects and their expected values (e.g., State uses "CA", "NY", "TX") in schema object descriptions. Semantic models don't support data-source instructions; use Prep for AI instead.
         </div></div>
       </div>
 
       <div class="acc-item">
         <div class="acc-header"><span>9 &nbsp; Use Example Queries for Complex Logic</span><span class="chevron">&#9660;</span></div>
         <div class="acc-body"><div class="acc-body-inner">
-          For data sources that support example queries, they act as templates the agent generalizes from. The agent retrieves relevant examples to guide query generation.<br><br>
+          For data sources that support example queries, the agent retrieves relevant question-and-query examples to guide query generation. Semantic models use verified answers instead.<br><br>
           Focus on queries involving:<br>
           <ul style="margin-top:8px;">
             <li>Filtering &amp; joins</li>
@@ -679,10 +678,7 @@ to get useful employee details.</code>
 Always include: EmployeeID, EmployeeName,
 EmploymentStatus, JobTitle, DepartmentName.
 Join on EmployeeID. Filter for most
-recent records.
-
-Values: Status = "Active", "On Leave"
-State = "CA", "NY", "TX"</code>
+recent records.</code>
       </div>
     </div>
 
