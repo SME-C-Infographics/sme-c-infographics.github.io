@@ -1183,7 +1183,7 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
 <!-- smec-favicon v1 -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <!-- smec-accuracy v1 -->
-<meta name="smec:last-accuracy-check" content="2026-11-12">
+<meta name="smec:last-accuracy-check" content="2026-12-17">
 <style>/* smec-back-btn v2 */
 .smec-back-btn { position: fixed; bottom: 16px; left: 16px; z-index: 9999;
   box-sizing: border-box;
@@ -1420,28 +1420,28 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
       <div class="feature-showcase">
         <div class="feature-text">
           <h3>High Availability with Zone Redundancy</h3>
-          <p>Availability Zones are separated groups of datacenters inside a single Azure region, each with independent power, cooling, and networking. Zone redundancy uses <strong>synchronous</strong> replication across availability zones within the region. When a zone fails, a continuously synchronized replica takes over automatically.</p>
+          <p>Availability Zones are separated groups of datacenters inside a single Azure region, each with independent power, cooling, and networking. Zone redundancy uses <strong>synchronous</strong> data replication across zones. General Purpose uses zone-redundant storage with stateless compute failover; Business Critical and Premium use database replicas; Hyperscale distributes redundancy across its components.</p>
           <div class="feature-metrics">
             <div class="metric-chip"><div class="m-label">RTO</div><div class="m-value">Typically &lt; 30s</div></div>
             <div class="metric-chip"><div class="m-label">RPO</div><div class="m-value">0</div></div>
             <div class="metric-chip"><div class="m-label">Scope</div><div class="m-value">Zone</div></div>
           </div>
           <ul class="feature-list">
-            <li>Synchronous replication: every committed write exists on a replica before it completes, designed to deliver zero committed data loss on HA failover</li>
-            <li>This RPO of zero applies only to in-region HA failover. PITR restores to a chosen point within its retention window; geo-restore typically has an RPO of minutes or hours, depending on backup size</li>
+            <li>Synchronous data replication across zones is designed to deliver zero committed data loss on HA failover</li>
+            <li>This zero RPO protects against in-region zone failures. Planned geo-failover also avoids data loss by synchronizing first while the primary is accessible; forced geo-failover can lose unreplicated data</li>
             <li>Failover is transparent to the application, but use retry logic to recover from transient connection drops</li>
             <li>Zone redundancy can provide a higher availability SLA</li>
-            <li>Available in supported regions and service tiers</li>
+            <li>Available in supported regions for General Purpose, Business Critical, Hyperscale, and Premium; not Basic or Standard</li>
           </ul>
         </div>
         <div class="diagram">
-          <span class="diagram-title">Zone-Redundant Topology</span>
+          <span class="diagram-title">Example: Business Critical / Premium</span>
           <div class="zone-vis">
             <div class="zone-box"><div class="zone-label">Zone 1</div><div class="zone-icon">🗄️</div><div class="zone-status">● ACTIVE</div></div>
             <div class="zone-box"><div class="zone-label">Zone 2</div><div class="zone-icon">🗄️</div><div class="zone-status">● REPLICA</div></div>
             <div class="zone-box"><div class="zone-label">Zone 3</div><div class="zone-icon">🗄️</div><div class="zone-status">● REPLICA</div></div>
           </div>
-          <div class="zone-region-label">Single Azure Region · Synchronous Replication</div>
+          <div class="zone-region-label">Single Azure Region · Two or Three Zones</div>
         </div>
       </div>
     </div>
@@ -1451,16 +1451,16 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
       <div class="feature-showcase">
         <div class="feature-text">
           <h3>Automated Backups</h3>
-          <p>Backups are created automatically on a schedule. You can't turn them off, and you don't need to configure them.</p>
+          <p>Backups are created automatically. You can't turn them off, and you don't need to configure them. The schedule below applies to non-Hyperscale tiers; Hyperscale uses storage snapshots.</p>
           <div class="feature-metrics">
             <div class="metric-chip"><div class="m-label">Full</div><div class="m-value">Weekly</div></div>
             <div class="metric-chip"><div class="m-label">Differential</div><div class="m-value">12 / 24h</div></div>
             <div class="metric-chip"><div class="m-label">Log</div><div class="m-value">~10 min</div></div>
           </div>
           <ul class="feature-list">
-            <li>New databases use geo-redundant storage (GRS) by default, replicated to a paired region</li>
+            <li>Geo-redundant storage (GRS), replicated to a paired region, is the service default; the portal's Development preset selects LRS instead</li>
             <li>Backup storage options include LRS, ZRS, GRS, and GZRS, subject to service-tier and region support</li>
-            <li>Business Critical tier: backups taken from a secondary replica</li>
+            <li>Business Critical tier: backups usually use a secondary replica, falling back to the primary if a secondary backup fails</li>
             <li>Hyperscale uses storage snapshots for near-instant backup regardless of size</li>
           </ul>
         </div>
@@ -1497,26 +1497,26 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
       <div class="feature-showcase">
         <div class="feature-text">
           <h3>Point-in-Time Restore &amp; Long-Term Retention</h3>
-          <p>PITR creates a new database reflecting the state of your data at any chosen moment inside the retention window. LTR holds weekly, monthly, and yearly full backups for compliance needs.</p>
+          <p>PITR creates a new database at a chosen point between the earliest restore point and the latest log backup point, not the current moment. LTR retains selected weekly, monthly, and yearly backups for compliance needs.</p>
           <div class="feature-metrics">
             <div class="metric-chip"><div class="m-label">PITR Default</div><div class="m-value">7 days</div></div>
-            <div class="metric-chip"><div class="m-label">PITR Max</div><div class="m-value">Up to 35 days</div></div>
+            <div class="metric-chip"><div class="m-label">PITR Max (Basic: 7)</div><div class="m-value">Up to 35 days</div></div>
             <div class="metric-chip"><div class="m-label">LTR Max</div><div class="m-value">10 years</div></div>
           </div>
           <ul class="feature-list">
-            <li>Restore to the exact point before a corrupting event</li>
+            <li>Choose an available restore point before a corrupting event</li>
             <li>Restore a deleted database if the logical server still exists</li>
             <li>LTR supports immutable backups for compliance</li>
             <li>Restores create a new database; the original stays intact</li>
           </ul>
         </div>
         <div class="diagram">
-          <span class="diagram-title">Restore To Any Moment</span>
+          <span class="diagram-title">Choose An Available Restore Point</span>
           <div style="padding: 40px 10px 10px;">
             <div style="position: relative; height: 80px;">
               <div style="position: absolute; top: 40px; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #0078d4, #50e6ff); border-radius: 2px;"></div>
               <div style="position: absolute; top: 30px; left: 0; font-size: 10px; color: var(--muted); font-weight: 600;">-35 days</div>
-              <div style="position: absolute; top: 30px; right: 0; font-size: 10px; color: var(--muted); font-weight: 600;">now</div>
+              <div style="position: absolute; top: 30px; right: 0; font-size: 10px; color: var(--muted); font-weight: 600;">latest log backup</div>
               <div style="position: absolute; top: 20px; left: 60%; width: 50px; height: 50px; background: var(--grad-1); border-radius: 50%; box-shadow: 0 8px 20px rgba(0, 120, 212, 0.4); display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; animation: bob 2s ease-in-out infinite;">⏱</div>
             </div>
             <p style="text-align: center; font-size: 13px; color: var(--muted); margin-top: 30px;">Select a point inside the retention window to create a restored database.</p>
@@ -1573,7 +1573,7 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
           <h3>Failover Groups</h3>
           <p>A declarative layer built on top of Active Geo-Replication. It groups one or many databases on a server and manages them as a single failover unit, with stable listener endpoints that survive failover. Your application connection strings remain constant across failovers.</p>
           <div class="feature-metrics">
-            <div class="metric-chip"><div class="m-label">RTO</div><div class="m-value">Typically &lt; 60s</div></div>
+            <div class="metric-chip"><div class="m-label">RTO (customer-managed)</div><div class="m-value">Typically &lt; 60s</div></div>
             <div class="metric-chip"><div class="m-label">Endpoints</div><div class="m-value">Stable</div></div>
             <div class="metric-chip"><div class="m-label">Databases</div><div class="m-value">Many</div></div>
           </div>
@@ -1612,11 +1612,11 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
       <div class="feature-showcase">
         <div class="feature-text">
           <h3>Geo-Restore</h3>
-          <p>Recover from a regional outage by restoring a database from geo-replicated backups to any existing server in any Azure region. Your safety net when nothing else is configured.</p>
+          <p>Recover from a regional outage by restoring a database from geo-replicated backups to an existing server in any Azure region within the same subscription. Your safety net when no active geo-replication is configured.</p>
           <div class="feature-metrics">
             <div class="metric-chip"><div class="m-label">RTO</div><div class="m-value">Minutes–hours</div></div>
             <div class="metric-chip"><div class="m-label">RPO</div><div class="m-value">Minutes–hours</div></div>
-            <div class="metric-chip"><div class="m-label">Setup</div><div class="m-value">None</div></div>
+            <div class="metric-chip"><div class="m-label">Requires</div><div class="m-value">GRS / GZRS</div></div>
           </div>
           <ul class="feature-list">
             <li>Enabled by default when backups use GRS or GZRS storage</li>
@@ -1685,7 +1685,7 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
           <div class="redundancy-dot remote">R2</div>
           <div class="redundancy-dot remote">R3</div>
         </div>
-        <p>Three local copies plus three copies in a paired region, with data copied asynchronously between regions. Default for new databases. Enables geo-restore.</p>
+        <p>Three local copies plus three copies in a paired region, with data copied asynchronously between regions. Service default, but the portal's Development preset selects LRS. Enables geo-restore.</p>
       </div>
       <div class="redundancy-card recommended">
         <h4>GZRS<small>Geo-Zone-Redundant Storage</small></h4>
@@ -1697,7 +1697,7 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
           <div class="redundancy-dot remote">R2</div>
           <div class="redundancy-dot remote">R3</div>
         </div>
-        <p>ZRS primary + GRS paired region. Microsoft's recommendation for applications requiring maximum consistency, durability, availability, performance, and DR resilience.</p>
+        <p>Three zone-distributed copies in the primary region, asynchronously copied to three copies at one physical location in the paired region. Microsoft recommends GZRS for maximum durability, availability, and DR resilience.</p>
       </div>
     </div>
   </div>
@@ -1725,7 +1725,7 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
       </div>
       <div class="table-row">
         <div class="label">Prior setup required</div>
-        <div><span class="pill pill-fast">None (on by default with GRS/GZRS)</span></div>
+        <div><span class="pill pill-fast">GRS/GZRS backups + target server</span></div>
         <div><span class="pill pill-med">Yes, configured per database</span></div>
       </div>
       <div class="table-row">
@@ -1763,7 +1763,7 @@ footer p { font-size: 14px; margin-bottom: 20px; max-width: 600px; margin-left: 
     <div class="section-header reveal">
       <span class="section-eyebrow">Stronger Together</span>
       <h2 class="section-title">Failover Groups: Active Geo-Replication, Amplified</h2>
-      <p class="section-desc">Active Geo-Replication handles the data. Failover Groups handle everything else: stable endpoints, multi-database orchestration, and policy-driven failover decisions. Same sub-60-second RTO, far less operational friction.</p>
+      <p class="section-desc">Active Geo-Replication handles the data. Failover Groups add stable endpoints, multi-database orchestration, and policy-driven failover decisions. Customer-managed failover typically has a sub-60-second RTO; Microsoft-managed failover has a minimum one-hour grace period, not a recovery deadline.</p>
     </div>
 
     <div class="enhance-grid reveal">
@@ -1983,7 +1983,7 @@ const featureCatalog = {
     tag: 'STORAGE'
   },
   readOnlyListener: {
-    name: 'Use the read-only listener for read-scale',
+    name: 'Use readable secondaries for read-scale',
     priority: 'suggested',
     tag: 'PERFORMANCE'
   }
@@ -1997,13 +1997,13 @@ function buildRecommendations() {
 
   recs.backupsPitr = {
     ...featureCatalog.backupsPitr,
-    why: 'Automated backups run for every Azure SQL Database and cover human error, accidental deletes, and corruption. PITR restores to any point in your retention window (up to 35 days).'
+    why: 'Automated backups run for every Azure SQL Database and cover human error, accidental deletes, and corruption. PITR restores to an available point through the latest log backup, within your retention window (up to 35 days; 7 for Basic).'
   };
 
   if (a.downtime === 'seconds' || a.downtime === 'minute' || a.dataloss === 'zero') {
     recs.zoneRedundancy = {
       ...featureCatalog.zoneRedundancy,
-      why: 'Zone redundancy uses synchronous replication across availability zones within the region. When a zone fails, the database switches to a continuously synchronized replica. Use retry logic to recover from transient connection drops. This zero RPO guarantee applies only to in-region HA failover, not to backup-based recovery like PITR or geo-restore.'
+      why: 'Zone redundancy synchronously replicates data across zones within a region, using tier-specific storage and compute architectures. Available in supported regions for General Purpose, Business Critical, Hyperscale, and Premium, not Basic or Standard. Use retry logic for transient connection drops. Zero RPO for zone failures does not imply zero loss during forced regional failover or backup-based recovery.'
     };
   }
 
@@ -2012,7 +2012,7 @@ function buildRecommendations() {
   if (hasReplicationDriver && wantsFG) {
     recs.failoverGroups = {
       ...featureCatalog.failoverGroups,
-      why: 'Failover Groups bundle multi-database failover and stable listener endpoints on top of Active Geo-Replication. Microsoft-managed failover is only for widespread regional outages and has a minimum one-hour grace period.'
+      why: 'Failover Groups bundle multi-database failover and stable listener endpoints on top of Active Geo-Replication. Microsoft-managed failover is only for widespread regional outages and has a minimum one-hour grace period, not a recovery deadline; it might execute only in extreme circumstances.'
     };
   } else if (hasReplicationDriver && wantsIsolated) {
     recs.geoReplication = {
@@ -2024,7 +2024,7 @@ function buildRecommendations() {
   if (a.region === 'safety') {
     recs.geoRestore = {
       ...featureCatalog.geoRestore,
-      why: 'A slower regional recovery in exchange for zero setup. Geo-Restore is enabled by default when backups use GRS or GZRS storage.'
+      why: 'A slower regional recovery without pre-provisioned geo-replicas. Geo-Restore requires GRS or GZRS backups and an existing target server in the same subscription; the portal Development preset uses LRS instead.'
     };
     if (!recs.gzrs) {
       recs.gzrs = {
@@ -2037,7 +2037,7 @@ function buildRecommendations() {
   if (a.region === 'active' && a.dataloss === 'zero' && !recs.gzrs) {
     recs.gzrs = {
       ...featureCatalog.gzrs,
-      why: 'Maximum backup durability. GZRS combines zone-level resilience in the primary region with cross-region async replication.'
+      why: 'GZRS improves backup durability through zone-level resilience and cross-region async replication. Neither GZRS nor asynchronous geo-replication guarantees zero data loss during forced regional failover; this plan does not satisfy a strict zero-loss regional requirement.'
     };
   }
 
