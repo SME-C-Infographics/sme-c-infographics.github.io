@@ -723,7 +723,7 @@ section{padding:80px 20px}
             <h4>✓ Pros</h4>
             <ul>
               <li>Simplest, fastest to deploy</li>
-              <li>Lowest-cost SKU in the v2 family</li>
+              <li>Production-ready tier with support for network-isolated backends</li>
               <li><code>ip-filter</code> policy works at global, workspace, product, API, or operation scope</li>
               <li>No VNet, subnet, or NSG planning required</li>
             </ul>
@@ -808,7 +808,7 @@ section{padding:80px 20px}
           <div class="scenario-block cons">
             <h4>✕ Cons</h4>
             <ul>
-              <li>Inbound NSG rules <strong>do not apply</strong> on integration (only injection)</li>
+              <li>Inbound NSG rules <strong>do not apply</strong> to Standard v2 integration</li>
               <li>No full VNet injection — the gateway itself isn't in your VNet</li>
               <li>DNS resolution must be planned (private DNS zones)</li>
               <li>Two subnets needed: one for integration, one for the Private Endpoint</li>
@@ -828,9 +828,9 @@ section{padding:80px 20px}
 
               <div class="step"><div class="step-num-circle">3</div><div class="step-body"><strong>Attach the NSG and add outbound rules</strong><p>Open the NSG → <strong>Subnets</strong> → <strong>Associate</strong> with <code>apim-integration-subnet</code>. An NSG <strong>must</strong> be associated with the integration subnet.</p>
               <p class="step-detail">Allow outbound TCP/443 to the <code>AzureKeyVault</code> service tag, as required by APIM. Add other outbound rules needed for the gateway to reach your backends.</p>
-              <p class="step-detail">Inbound NSG rules are not enforced for v2 integration. To enforce inbound NSG, use injection (Scenario 4).</p></div></div>
+              <p class="step-detail">Inbound NSG rules are not enforced for Standard v2 integration. They apply to Premium v2 integration and injection.</p></div></div>
 
-              <div class="step"><div class="step-num-circle">4</div><div class="step-body"><strong>Create the APIM instance with Private Endpoint + Integration</strong><p>Create resource → API Management → Pricing tier <strong>Standard v2</strong>.</p>
+              <div class="step"><div class="step-num-circle">4</div><div class="step-body"><strong>Create the APIM instance with Private Endpoint + Integration</strong><p>Create resource → API Management → Name <code>demo-apim-internal</code> → Pricing tier <strong>Standard v2</strong>.</p>
               <p class="step-detail"><strong>Networking tab</strong> → choose <em>Inbound private link and/or outbound virtual network integration</em>.<br>• <strong>Private Endpoint</strong>: Name <code>apim-private-ep</code>, Sub-resource <strong>Gateway</strong>, VNet <code>demo-vnet</code>, Subnet <code>apim-private-endpoint-subnet</code>, integrate with private DNS zone <code>privatelink.azure-api.net</code> (default).<br>• <strong>Outbound VNet Integration</strong>: select <code>demo-vnet</code> + <code>apim-integration-subnet</code>.</p></div></div>
 
               <div class="step"><div class="step-num-circle">5</div><div class="step-body"><strong>Disable public network access</strong><p>You can only do this <strong>after</strong> the Private Endpoint is configured. Instance → <strong>Deployment + infrastructure</strong> → <strong>Network</strong> → <strong>Edit</strong> → under <strong>Inbound features</strong>, select <strong>Disable</strong> for public network access.</p></div></div>
@@ -1034,14 +1034,14 @@ curl https://demo-apim-injected.azure-api.net/echo/resource</pre>
         </thead>
         <tbody>
           <tr><td>Public gateway by default</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
-          <tr><td>Private gateway access</td><td>Private Endpoint + disable public network access</td><td>VNet injection at creation</td></tr>
+          <tr><td>Private gateway access</td><td>Private Endpoint + disable public network access</td><td>Private Endpoint + disable public network access, or VNet injection at creation</td></tr>
           <tr><td>Outbound VNet integration</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
           <tr><td>Inbound Private Endpoint</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
           <tr><td>Full VNet injection</td><td><span class="cross">✕</span></td><td><span class="check">✓</span> <span class="partial">(creation time only)</span></td></tr>
           <tr><td>Integration subnet delegation</td><td><code>Microsoft.Web/serverFarms</code></td><td><code>Microsoft.ApiManagement/service</code></td></tr>
           <tr><td>Injection subnet delegation</td><td>N/A</td><td><code>Microsoft.ApiManagement/service</code></td></tr>
           <tr><td>Switch injection ↔ integration</td><td>N/A</td><td><span class="cross">✕</span> <span class="partial">cannot switch</span></td></tr>
-          <tr><td>Inbound NSG enforcement (integration)</td><td><span class="cross">✕</span></td><td><span class="cross">✕</span></td></tr>
+          <tr><td>Inbound NSG enforcement (integration)</td><td><span class="cross">✕</span></td><td><span class="check">✓</span></td></tr>
           <tr><td>Inbound NSG enforcement (injection)</td><td>N/A</td><td><span class="check">✓</span></td></tr>
           <tr><td>Availability zones (optional at creation in supported regions)</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
           <tr><td>Min subnet / recommended</td><td>/27 min · /24 recommended</td><td>/27 min · /24 recommended</td></tr>
@@ -1102,7 +1102,7 @@ curl https://demo-apim-injected.azure-api.net/echo/resource</pre>
       </div>
       <div class="security-item warn reveal">
         <h4>🛡️ Inbound NSG Rules</h4>
-        <p>Apply only when full VNet injection is in place — meaning Premium v2 injected at creation time. Inbound NSG does <strong>not</strong> apply to integration on either tier.</p>
+        <p>Apply to Premium v2 integration and injection. Inbound NSG rules do <strong>not</strong> apply to Standard v2 integration.</p>
       </div>
       <div class="security-item danger reveal">
         <h4>🚫 Disable Public Access</h4>
@@ -1126,7 +1126,7 @@ curl https://demo-apim-injected.azure-api.net/echo/resource</pre>
       <div class="tree-branches">
         <div class="tree-branch">
           <span class="branch-label">YES</span>
-          <div class="tree-node">Need NSG inbound enforcement &amp; OK with Premium pricing?</div>
+          <div class="tree-node">Need full VNet injection &amp; OK with Premium pricing?</div>
           <div class="tree-branches">
             <div class="tree-branch">
               <span class="branch-label">YES</span>
@@ -1140,7 +1140,7 @@ curl https://demo-apim-injected.azure-api.net/echo/resource</pre>
         </div>
         <div class="tree-branch">
           <span class="branch-label">NO</span>
-          <div class="tree-node">Need more than 10 units, VNet injection, or another Premium v2 feature?</div>
+          <div class="tree-node">Need more than 10 units or another Premium v2 feature?</div>
           <div class="tree-branches">
             <div class="tree-branch">
               <span class="branch-label">YES</span>
