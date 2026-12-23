@@ -1231,7 +1231,7 @@ body .duo-band::before, body .duo-band::after, body .spotlight::before, body .sp
 <script>
 /* Seam blender: see the #seam-style note. Re-runs whenever a filter changes (bands can hide), when the color scheme flips, and every minute. */
 (function () {
-  var SEL = 'section.rsb-band, section.lsh-band, section.aira-band, section.sqlx-band, section.duo-band, section.ghs-band, section.spotlight-lite, section.spotlight';
+  var SEL = 'section.rsb-band, section.lsh-band, section.nsq-band, section.aira-band, section.sqlx-band, section.duo-band, section.ghs-band, section.spotlight-lite, section.spotlight';
   var PAL = ['236,72,153', '139,108,246', '0,164,239', '20,200,170'], XS = ['82%', '16%'];
   var VARS = ['--seam-in', '--seam-end', '--bt-c', '--bt-x', '--bt-a', '--bb-c', '--bb-x', '--bb-a', '--st-h', '--sb-h'];
   function lum(h) { h = (h || '').trim(); if (h.charAt(0) !== '#') return null; if (h.length === 4) h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3]; var n = parseInt(h.slice(1), 16); if (isNaN(n)) return null; var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; }
@@ -1279,7 +1279,6 @@ body .duo-band::before, body .duo-band::after, body .spotlight::before, body .sp
 })();
 </script>
 <style id="ms-logo-style">.ms-lockup{margin:0 0 22px;line-height:0}.ms-logo{height:30px;width:auto;display:block;overflow:visible;filter:drop-shadow(0 1px 8px rgba(0,0,0,.35))}.ms-logo .ms-word{fill:#fff;animation:msWord .9s cubic-bezier(.2,.7,.2,1) .95s both}.ms-logo rect{transform-box:fill-box;transform-origin:center;animation:msPop .7s cubic-bezier(.2,.9,.3,1.25) both}.ms-logo rect:nth-of-type(1){animation-delay:.10s}.ms-logo rect:nth-of-type(2){animation-delay:.30s}.ms-logo rect:nth-of-type(3){animation-delay:.50s}.ms-logo rect:nth-of-type(4){animation-delay:.70s}@keyframes msPop{0%{opacity:0;transform:translateY(-14px) scale(.4)}100%{opacity:1;transform:none}}@keyframes msWord{0%{opacity:0;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}@media (max-width:600px){.ms-lockup{margin-bottom:16px}.ms-logo{height:24px}}@media (prefers-reduced-motion:reduce){.ms-logo .ms-word,.ms-logo rect{animation:none}}</style>
-<style id="lsh-resched-style">.lsh-resched{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:calc(100% + 28px);margin:14px 0 18px -14px;padding:11px 12px;transform:rotate(-3deg);transform-origin:center;background:linear-gradient(180deg,#e0262f 0%,#b9141f 100%);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 4px #b9141f,inset 0 0 0 5px rgba(255,255,255,.55),0 10px 22px rgba(0,0,0,.45)}.lsh-resched-t{font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;font-weight:900;font-size:18px;letter-spacing:6px;text-transform:uppercase;line-height:1;white-space:nowrap;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}.lsh-resched[hidden]{display:none}.event-card--past .lsh-resched,.is-recording .lsh-resched{display:none}@media (prefers-reduced-motion:no-preference){.lsh-resched{animation:lshStamp .55s cubic-bezier(.2,.9,.3,1.3) both}}@keyframes lshStamp{0%{opacity:0;transform:rotate(-3deg) scale(1.35)}100%{opacity:1;transform:rotate(-3deg) scale(1)}}</style>
 <style id="rsb-when-fix">.rsb-band .event-card.rsb-card .event-meta.rsb-when,.rsb-band .event-card.rsb-card .event-meta.rsb-when .event-time,.rsb-band .event-card.rsb-card .event-meta.rsb-when .icon{color:#fff !important}</style>
 </head>
 <body>
@@ -1544,11 +1543,10 @@ document.addEventListener('DOMContentLoaded', function () {
         <p class="lsh-warn"><strong>Fair warning:</strong> no “AI will change everything” keynote here. It’s for developers and architects who want to know how it actually works and where it breaks.</p>
       </div>
       <div class="events lsh-hero-events">
-        <div class="event-card event-card--lsh" data-ep="1" data-type="Briefing" data-modality="Virtual" data-month="1" data-start="2027-01-06T17:00:00Z" data-end="2027-01-06T18:00:00Z" data-recording="https://msit.events.teams.microsoft.com/event/msit.c4218463-23bb-4b4a-80b2-d4c7d49528ae@72f988bf-86f1-41af-91ab-2d7cd011db47" data-search="lift and shift happens sql server migration war stories sql series episode 1 david pless cameron battagler principal product manager sql migration azure vms managed instance sql database hyperscale compatibility gaps assessment right-sizing online offline cutover modernization dba architects engineers briefing virtual webinar microsoft teams january 6 rescheduled">
+        <div class="event-card event-card--lsh" data-ep="1" data-type="Briefing" data-modality="Virtual" data-month="1" data-start="2027-01-06T17:00:00Z" data-end="2027-01-06T18:00:00Z" data-recording="https://msit.events.teams.microsoft.com/event/msit.c4218463-23bb-4b4a-80b2-d4c7d49528ae@72f988bf-86f1-41af-91ab-2d7cd011db47" data-search="lift and shift happens sql server migration war stories sql series episode 1 david pless cameron battagler principal product manager sql migration azure vms managed instance sql database hyperscale compatibility gaps assessment right-sizing online offline cutover modernization dba architects engineers briefing virtual webinar microsoft teams january 6">
           <div class="lsh-date" aria-hidden="true"><span class="m">DEC</span><span class="d">11</span><span class="w">FRI</span></div>
           <span class="event-tag lsh-tag">Live Webinar</span>
           <div class="lite-series">SQL series · <strong>Episode 1</strong></div>
-          <div class="lsh-resched" role="note"><span class="lsh-resched-t">Rescheduled</span></div>
           <h3 class="lsh-ep-title"><span class="t1">Lift and Shift Happens:</span><span class="t2">SQL Server Migration War Stories</span></h3>
           <div class="lsh-countdown"><span class="cd-dot" aria-hidden="true"></span><span class="cd-text">Registration open</span></div>
           <div class="event-meta lsh-when"><span class="icon">📅</span> <span class="event-time" data-start="2027-01-06T17:00:00Z" data-end="2027-01-06T18:00:00Z"></span></div>
@@ -1675,13 +1673,211 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
+<!-- NoSQL workshops band (Azure Cosmos DB by Quadrant + Azure DocumentDB by MAQ Software). Copy, dates and topics come from the two
+     EventIQ registration pages (read 2026-12-23). -->
+<style id="nsq-style">
+.nsq-band { --seam-out: #071a2e; position: relative; isolation: isolate; overflow: hidden; border-bottom: 0; scroll-margin-top: 124px; padding: 72px 0 76px; color: #fff; background: radial-gradient(760px 520px at 12% 30%, rgba(98,76,255,.30), transparent 66%), radial-gradient(760px 520px at 90% 70%, rgba(0,210,150,.22), transparent 66%), linear-gradient(180deg, #071426 0%, #08203a 55%, #071a2e 100%); }
+.nsq-band::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5; background-image: radial-gradient(1.2px 1.2px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 110px, #9fd8ff, transparent), radial-gradient(1.4px 1.4px at 160px 60px, #fff, transparent); background-size: 190px 170px; }
+.nsq-head { text-align: center; max-width: 780px; margin: 0 auto 40px; }
+.nsq-eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.07); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+.nsq-eyebrow b { padding: 4px 10px; border-radius: 999px; background: linear-gradient(90deg, #50e6ff, #4ff0b0); color: #04121f; letter-spacing: 1px; }
+.nsq-band .nsq-title { margin: 18px 0 12px; font-size: clamp(34px, 5.2vw, 56px); line-height: 1.06; font-weight: 800; letter-spacing: -1px; color: #fff; }
+.nsq-title span { background: linear-gradient(90deg, #50e6ff, #a78bfa 45%, #4ff0b0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nsq-band .nsq-lede { margin: 0; font-size: 17px; line-height: 1.65; color: #cfe0f5; }
+.nsq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 30px; align-items: stretch; max-width: 1140px; margin: 0 auto; }
+
+.nsq-band .event-card.nsq-card { position: relative; padding: 0; overflow: hidden; border-radius: 22px; color: #fff; border: 1px solid transparent; transition: transform .25s ease, box-shadow .25s ease; }
+.nsq-band .event-card.nsq-card.card-hidden { display: none; }
+body.hide-past .nsq-band .event-card.nsq-card.event-card--past { display: none; }
+.nsq-band .event-card.nsq-card--cosmos { --a: #50e6ff; --b: #a78bfa; background: linear-gradient(180deg, #111a4a, #0b1030) padding-box, linear-gradient(140deg, #50e6ff, #7c5cff 45%, rgba(124,92,255,.15)) border-box; box-shadow: 0 24px 60px rgba(40,20,140,.45); }
+.nsq-band .event-card.nsq-card--docdb { --a: #4ff0b0; --b: #ffd166; background: linear-gradient(180deg, #06302b, #041a1c) padding-box, linear-gradient(140deg, #4ff0b0, #0f9f7a 45%, rgba(255,209,102,.45)) border-box; box-shadow: 0 24px 60px rgba(0,90,70,.45); }
+.nsq-band .event-card.nsq-card:hover { transform: translateY(-8px); }
+.nsq-band .event-card.nsq-card--cosmos:hover { box-shadow: 0 34px 80px rgba(100,80,255,.60); }
+.nsq-band .event-card.nsq-card--docdb:hover { box-shadow: 0 34px 80px rgba(0,190,140,.45); }
+
+.nsq-stage { position: relative; height: 290px; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.10); }
+.nsq-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nsq-card--cosmos .nsq-stage { background: radial-gradient(360px 240px at 50% 52%, rgba(80,120,255,.38), transparent 72%), linear-gradient(180deg, #070b24, #121a50); }
+.nsq-card--docdb .nsq-stage { background: linear-gradient(rgba(79,240,176,.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(79,240,176,.07) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(380px 260px at 40% 50%, rgba(0,200,140,.28), transparent 72%), linear-gradient(180deg, #021413, #063b32); }
+.nsq-date { position: absolute; top: 16px; right: 16px; z-index: 3; width: 76px; border-radius: 14px; overflow: hidden; background: #fff; color: #0b1030; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+.nsq-date span { display: block; font-weight: 800; }
+.nsq-date .m { padding: 5px 0; font-size: 12px; letter-spacing: 2px; background: var(--a); }
+.nsq-date .d { font-size: 32px; line-height: 1.15; padding-top: 3px; }
+.nsq-date .w { font-size: 10px; letter-spacing: 1.6px; color: #5b6275; padding-bottom: 6px; }
+.nsq-chip { position: absolute; z-index: 2; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: rgba(8,14,40,.78); border: 1px solid var(--a); color: #fff; box-shadow: 0 0 18px rgba(80,230,255,.25); }
+
+.nsq-arc { fill: none; stroke: #50e6ff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 7 9; }
+.nsq-pin { fill: #4ff0b0; }
+.nsq-ping { fill: none; stroke: #4ff0b0; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+
+.nsq-code { position: absolute; left: 22px; top: 22px; width: min(78%, 370px); z-index: 1; border-radius: 12px; background: #06100f; border: 1px solid rgba(79,240,176,.35); box-shadow: 14px 14px 0 -1px #0a2a25, 14px 14px 0 0 rgba(79,240,176,.28), 28px 28px 0 -1px #0c332c, 28px 28px 0 0 rgba(79,240,176,.18); overflow: hidden; }
+.nsq-code-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #0d201d; font: 600 11px/1 Consolas, "Cascadia Code", monospace; color: #8fb9ad; }
+.nsq-code-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff6b6b; }
+.nsq-code-bar i:nth-child(2) { background: #ffd166; } .nsq-code-bar i:nth-child(3) { background: #4ff0b0; margin-right: 8px; }
+.nsq-code pre { position: relative; margin: 0; padding: 12px 14px 14px; font: 12.5px/1.7 Consolas, "Cascadia Code", monospace; color: #d8efe8; white-space: pre; }
+.nsq-code .k { color: #7fdcff; } .nsq-code .s { color: #ffd166; } .nsq-code .n { color: #4ff0b0; }
+.nsq-scan { position: absolute; left: 0; right: 0; top: 36px; height: 26px; background: linear-gradient(180deg, transparent, rgba(79,240,176,.28), transparent); pointer-events: none; }
+.nsq-card--docdb .nsq-chip--q { left: 22px; bottom: 14px; box-shadow: 0 0 18px rgba(79,240,176,.3); background: rgba(3,24,20,.92); }
+.nsq-card--docdb .nsq-chip--m { right: 14px; bottom: 56px; border-color: var(--b); color: #ffe4a8; background: rgba(3,24,20,.92); }
+
+.nsq-body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
+.nsq-partner { font-size: 12.5px; color: #b9c7e4; margin-bottom: 8px; }
+.nsq-partner a { color: var(--a); font-weight: 700; text-decoration: none; }
+.nsq-partner a:hover { text-decoration: underline; }
+.nsq-band .nsq-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; color: #fff; }
+.nsq-band .nsq-card h3 em { display: block; font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--a); margin-bottom: 6px; }
+.nsq-band .nsq-card p.nsq-hook { margin: 0 0 16px; font-size: 14.5px; line-height: 1.6; color: #d3def2; }
+.nsq-topics { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nsq-topics li { padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+.nsq-topics li.hot { border-color: var(--b); background: rgba(167,139,250,.20); }
+.nsq-steps { list-style: none; margin: 0 0 18px; padding: 0; counter-reset: nsq; }
+.nsq-steps li { counter-increment: nsq; position: relative; padding: 0 0 9px 38px; font-size: 13.5px; font-weight: 600; line-height: 24px; }
+.nsq-steps li::before { content: counter(nsq); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #04201a; background: var(--a); }
+.nsq-steps li:not(:last-child)::after { content: ""; position: absolute; left: 11.5px; top: 25px; bottom: 1px; width: 1px; background: rgba(79,240,176,.45); }
+.nsq-band .nsq-card p.nsq-who { margin: 0 0 18px; font-size: 12.5px; line-height: 1.55; color: #a9bbdd; }
+.nsq-foot { margin-top: auto; }
+.nsq-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; margin-bottom: 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--b); border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); }
+.nsq-pill i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.nsq-when { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.nsq-fmt { font-size: 13px; color: #b9c7e4; margin-bottom: 16px; }
+.nsq-band .nsq-card .nsq-cta { display: block; width: 100%; box-sizing: border-box; text-align: center; padding: 15px 18px; border-radius: 12px; font-size: 16px; font-weight: 800; text-decoration: none; color: #04121f; background: linear-gradient(90deg, #50e6ff, #a78bfa); box-shadow: 0 10px 26px rgba(80,230,255,.28); transition: filter .2s ease, box-shadow .2s ease; }
+.nsq-band .nsq-card--docdb .nsq-cta { background: linear-gradient(90deg, #4ff0b0, #ffd166); box-shadow: 0 10px 26px rgba(79,240,176,.28); }
+.nsq-band .nsq-card .nsq-cta:hover { filter: brightness(1.1); }
+.nsq-band .nsq-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.nsq-band:not(:has(.event-card:not(.card-hidden))) { display: none; }
+body.hide-past .nsq-band:not(:has(.event-card:not(.card-hidden):not(.event-card--past))) { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nsq-arc { animation: nsqDash 1.4s linear infinite; }
+  .nsq-ping { animation: nsqPing 2.2s ease-out infinite; }
+  .nsq-scan { animation: nsqScan 4.2s ease-in-out infinite; }
+  .nsq-card--cosmos .nsq-chip { animation: nsqFloat 5s ease-in-out infinite; }
+  .nsq-card--docdb .nsq-code { animation: nsqFloat 7s ease-in-out infinite; }
+}
+@keyframes nsqDash { to { stroke-dashoffset: -32; } }
+@keyframes nsqPing { 0% { opacity: 1; transform: scale(.5); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes nsqScan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(150px); } }
+@keyframes nsqFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (max-width: 600px) {
+  .nsq-band { padding: 52px 0 56px; }
+  .nsq-eyebrow { font-size: 10px; letter-spacing: 1px; gap: 8px; }
+  .nsq-eyebrow b { white-space: nowrap; }
+  .nsq-body { padding: 20px 18px 22px; }
+  .nsq-code { left: 12px; width: 72%; }
+  .nsq-code pre { font-size: 11px; padding: 10px; }
+  .nsq-date { width: 62px; top: 10px; right: 8px; }
+  .nsq-date .d { font-size: 26px; }
+  .nsq-chip { font-size: 11px; padding: 5px 9px; }
+  .nsq-card--docdb .nsq-chip--q { left: 12px; }
+}
+</style>
+<section class="nsq-band" id="nosql-workshops" aria-labelledby="nsq-title">
+  <div class="container">
+    <header class="nsq-head">
+      <span class="nsq-eyebrow"><b>Hands-on</b>Partner-led NoSQL workshops · Jan 2027</span>
+      <h2 class="nsq-title" id="nsq-title">Think outside <span>the rows.</span></h2>
+      <p class="nsq-lede">Two free, virtual workshops, back to back. Build globally distributed AI apps on <strong>Azure Cosmos DB</strong>, then take documents to a RAG pipeline on <strong>Azure DocumentDB</strong>.</p>
+    </header>
+    <div class="nsq-grid">
+
+      <div class="event-card nsq-card nsq-card--cosmos" data-type="Workshop" data-modality="Virtual" data-month="1" data-partner="Quadrant Technologies" data-start="2027-01-19T15:00:00Z" data-end="2027-01-19T23:00:00Z" data-search="azure cosmos db by quadrant technologies workshop think outside the rows nosql data modeling application development sdks performance cost optimization global distribution high availability security operations vector search semantic retrieval memory rag generative ai developers solution architects data engineers cloud architects virtual january 19 partner free">
+        <div class="nsq-stage" aria-hidden="true">
+          <svg viewBox="0 0 520 290" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <defs>
+              <radialGradient id="nsqPlanet" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#8ff3ff"/><stop offset=".35" stop-color="#2f8cf0"/><stop offset=".75" stop-color="#3a2bb0"/><stop offset="1" stop-color="#140d55"/></radialGradient>
+              <clipPath id="nsqClip"><circle cx="260" cy="148" r="86"/></clipPath>
+            </defs>
+            <circle cx="260" cy="148" r="104" fill="none" stroke="#50e6ff" stroke-opacity=".14" stroke-width="14"/>
+            <circle cx="260" cy="148" r="86" fill="url(#nsqPlanet)"/>
+            <g clip-path="url(#nsqClip)" fill="none" stroke="#fff" stroke-opacity=".22">
+              <ellipse cx="260" cy="148" rx="30" ry="86"/><ellipse cx="260" cy="148" rx="62" ry="86"/>
+              <ellipse cx="260" cy="148" rx="86" ry="26"/><ellipse cx="260" cy="148" rx="86" ry="60"/><path d="M260 62V234M174 148H346"/>
+            </g>
+            <path class="nsq-arc" d="M212 128Q250 70 300 112"/><path class="nsq-arc" d="M300 112Q352 150 290 190"/><path class="nsq-arc" d="M290 190Q232 196 212 128"/>
+            <g><circle class="nsq-ping" cx="212" cy="128" r="8"/><circle class="nsq-pin" cx="212" cy="128" r="4.5"/><circle class="nsq-ping" cx="300" cy="112" r="8" style="animation-delay:.7s"/><circle class="nsq-pin" cx="300" cy="112" r="4.5"/><circle class="nsq-ping" cx="290" cy="190" r="8" style="animation-delay:1.4s"/><circle class="nsq-pin" cx="290" cy="190" r="4.5"/></g>
+            <g fill="none" stroke-width="1.3">
+              <path id="nsqO1" d="M100 148a160 46 0 1 0 320 0a160 46 0 1 0 -320 0" transform="rotate(-18 260 148)" stroke="#a78bfa" stroke-opacity=".7"/>
+              <path id="nsqO2" d="M112 148a148 40 0 1 0 296 0a148 40 0 1 0 -296 0" transform="rotate(24 260 148)" stroke="#50e6ff" stroke-opacity=".45"/>
+            </g>
+            <g transform="rotate(-18 260 148)"><circle r="7" fill="#ffd166"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#nsqO1x"/></animateMotion></circle></g>
+            <g transform="rotate(24 260 148)"><circle r="5" fill="#4ff0b0"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#nsqO2x"/></animateMotion></circle></g>
+            <defs><path id="nsqO1x" d="M100 148a160 46 0 1 0 320 0a160 46 0 1 0 -320 0"/><path id="nsqO2x" d="M112 148a148 40 0 1 0 296 0a148 40 0 1 0 -296 0"/></defs>
+          </svg>
+          <span class="nsq-chip" style="left:16px;top:22px">🌍 Multi-region</span>
+          <span class="nsq-chip" style="left:22px;bottom:20px;animation-delay:1.6s">🧬 Vector Search</span>
+          <span class="nsq-chip" style="right:18px;bottom:30px;animation-delay:3s">🤖 RAG + memory</span>
+          <div class="nsq-date"><span class="m">JAN</span><span class="d">19</span><span class="w">TUE</span></div>
+        </div>
+        <div class="nsq-body">
+          <div class="nsq-partner">Workshop by <a class="partner-link" href="https://www.quadranttechnologies.com" target="_blank" rel="noopener">Quadrant Technologies</a></div>
+          <h3><em>Azure Cosmos DB</em>Build at planet scale</h3>
+          <p class="nsq-hook">Get hands-on designing, building and optimizing cloud-native apps on Azure Cosmos DB, from data modeling and SDKs to performance, cost and global distribution. Then make those apps smarter with AI: vector search, semantic retrieval, memory and retrieval-augmented generation (RAG).</p>
+          <ul class="nsq-topics" aria-label="Key topics"><li>NoSQL data modeling</li><li>Cosmos DB SDKs</li><li>Performance &amp; cost</li><li>Global distribution &amp; HA</li><li>Security &amp; operations</li><li class="hot">Vector Search</li><li class="hot">Memory &amp; RAG for GenAI</li></ul>
+          <p class="nsq-who"><strong>For:</strong> developers, solution and cloud architects, data engineers and technical decision makers building modern, AI-powered apps.</p>
+          <div class="nsq-foot">
+            <div class="nsq-pill"><i aria-hidden="true"></i><span class="nsq-count">Registration open</span></div>
+            <div class="nsq-when">📅 <span class="event-time" data-start="2027-01-19T15:00:00Z" data-end="2027-01-19T23:00:00Z">Tue, Jan 19, 2027 · 9:00 AM – 5:00 PM CST</span></div>
+            <div class="nsq-fmt">💻 Virtual · Free · Hands-on</div>
+            <div class="card-actions"><a class="btn nsq-cta" href="https://eventiq.azurewebsites.net/events/6f6e9eff-dd30-41ca-b4c6-ef88dcab1817/register" target="_blank" rel="noopener" aria-label="Register for the Azure Cosmos DB workshop by Quadrant Technologies">Register now <span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card nsq-card nsq-card--docdb" data-type="Workshop" data-modality="Virtual" data-month="1" data-partner="MAQ Software" data-start="2027-01-20T15:00:00Z" data-end="2027-01-20T23:00:00Z" data-search="azure documentdb mongodb compatible hands-on workshop maq software think outside the rows nosql data modeling performance data migration vector full-text hybrid search rag pipeline virtual january 20 partner free">
+        <div class="nsq-stage" aria-hidden="true">
+          <div class="nsq-code">
+            <div class="nsq-code-bar"><i></i><i></i><i></i>order.json</div>
+<pre>{
+  <span class="k">"_id"</span>: <span class="s">"order-1001"</span>,
+  <span class="k">"customer"</span>: <span class="s">"Contoso"</span>,
+  <span class="k">"items"</span>: [{ <span class="k">"sku"</span>: <span class="s">"A7"</span>, <span class="k">"qty"</span>: <span class="n">3</span> }],
+  <span class="k">"notes"</span>: <span class="s">"rush delivery"</span>,
+  <span class="k">"embedding"</span>: [<span class="n">0.12</span>, <span class="n">-0.48</span>, <span class="n">0.91</span>, …]
+}</pre>
+            <div class="nsq-scan"></div>
+          </div>
+          <span class="nsq-chip nsq-chip--q">🔎 Hybrid search: vector + full-text</span>
+          <span class="nsq-chip nsq-chip--m">MongoDB compatible</span>
+          <div class="nsq-date"><span class="m">JAN</span><span class="d">20</span><span class="w">WED</span></div>
+        </div>
+        <div class="nsq-body">
+          <div class="nsq-partner">Workshop by <a class="partner-link" href="https://www.maqsoftware.com" target="_blank" rel="noopener">MAQ Software</a></div>
+          <h3><em>Azure DocumentDB (MongoDB compatible)</em>From documents to RAG in a day</h3>
+          <p class="nsq-hook">Spend a full day with your hands on the keyboard in Azure DocumentDB. Get into your lab environment, model your data for performance and migrate it over. Then search it three ways (vector, full-text and hybrid) and put it all to work in a RAG pipeline you build yourself.</p>
+          <ol class="nsq-steps" aria-label="Workshop agenda"><li>Introduction and environment access</li><li>Data modeling and performance</li><li>Data migration</li><li>Vector, full-text and hybrid search</li><li>RAG pipeline</li></ol>
+          <div class="nsq-foot">
+            <div class="nsq-pill"><i aria-hidden="true"></i><span class="nsq-count">Registration open</span></div>
+            <div class="nsq-when">📅 <span class="event-time" data-start="2027-01-20T15:00:00Z" data-end="2027-01-20T23:00:00Z">Wed, Jan 20, 2027 · 9:00 AM – 5:00 PM CST</span></div>
+            <div class="nsq-fmt">💻 Virtual · Free · Hands-on</div>
+            <div class="card-actions"><a class="btn nsq-cta" href="https://eventiq.azurewebsites.net/events/07ecc4ea-71d0-47d2-96ec-f4bb881cd090/register" target="_blank" rel="noopener" aria-label="Register for the Azure DocumentDB hands-on workshop by MAQ Software">Register now <span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 <script>
-/* Rescheduled banner on SQL series Episode 1: hides itself once the episode has ended. */
-(function(){
-  var card=document.querySelector('.event-card--lsh[data-ep="1"]'); if(!card) return;
-  var b=card.querySelector('.lsh-resched'); if(!b) return;
-  function chk(){ b.hidden = new Date() >= new Date(card.dataset.end); }
-  chk(); setInterval(chk,60000);
+/* NoSQL workshops: countdown per card; a finished workshop is marked past so "Hide past events" drops it. */
+(function () {
+  var band = document.getElementById('nosql-workshops');
+  if (!band) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    Array.prototype.forEach.call(band.querySelectorAll('svg'), function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+  }
+  function tick() {
+    var now = new Date();
+    Array.prototype.forEach.call(band.querySelectorAll('.nsq-card'), function (card) {
+      var start = new Date(card.dataset.start), end = new Date(card.dataset.end);
+      var txt = card.querySelector('.nsq-count'), btn = card.querySelector('.nsq-cta');
+      if (now >= end) { card.classList.add('event-card--past'); txt.textContent = 'This workshop has ended'; btn.textContent = 'Session ended'; return; }
+      var days = Math.round((new Date(start.getFullYear(), start.getMonth(), start.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      txt.textContent = days > 1 ? 'Starts in ' + days + ' days' : days === 1 ? 'Starts tomorrow' : 'Happening today';
+    });
+  }
+  tick();
+  setInterval(tick, 60000);
 })();
 </script>
 
